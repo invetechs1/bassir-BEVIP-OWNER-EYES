@@ -175,6 +175,7 @@
     // === 7 · الإعدادات ===
     { id: 'project-settings', title: 'إعدادات المشروع', icon: '⚙️', sec: 'الإعدادات', roles: ['admin', 'consultant', 'project_manager'], render: VH.renderPhases },
     { id: 'users', title: 'المستخدمون والصلاحيات', icon: '👥', sec: 'الإعدادات', roles: ['admin', 'owner_rep'], render: VR.renderUsers },
+    { id: 'team', title: 'فريق العمل', icon: '👥', sec: 'الإعدادات', roles: ['consultant', 'project_manager'], render: VR.renderTeam },
     { id: 'system-settings', title: 'إعدادات النظام', icon: '🔧', sec: 'الإعدادات', roles: ['admin'], render: VR.renderSystem },
 
     // === الإدارة (أدمن/ممثل المالك) ===
@@ -189,6 +190,7 @@
     { id: 'submittals-c', title: 'تقديماتي', icon: '📋', sec: 'أعمالي', roles: ['contractor'], render: VM.renderSubmissions },
     { id: 'handover-c', title: 'ملاحظاتي وضماناتي', icon: '🏁', sec: 'أعمالي', roles: ['contractor'], render: VH.renderHandover },
     { id: 'documents-c', title: 'مستنداتي', icon: '📚', sec: 'أعمالي', roles: ['contractor'], render: VR.renderArchive },
+    { id: 'team-c', title: 'فريق العمل', icon: '👥', sec: 'أعمالي', roles: ['contractor'], render: VR.renderTeam },
 
     // === بصير بزنس (مالك المنصّة) ===
     { id: 'biz-overview', title: 'لوحة المنصّة', icon: '📊', sec: 'بصير بزنس', roles: ['platform_admin', 'admin'], render: VP.renderPlatformOverview },

@@ -268,11 +268,24 @@
       { id: 'U1', username: 'admin',      password: 'admin123',   name: 'مدير النظام',                    role: 'admin', email: 'admin@bassir.app', phone: '0500000001', notifyEmail: true, notifyWhatsapp: false },
       { id: 'U2', username: 'owner',      password: 'owner123',   name: 'م. عبدالله الراشد',              role: 'owner', projectIds: ['P1', 'P2'], email: 'owner@bassir.app', phone: '0500000002', notifyEmail: true, notifyWhatsapp: true },
       { id: 'U3', username: 'rep',        password: 'rep123',     name: 'م. سالم الحربي (ممثل المالك)',   role: 'owner_rep', email: 'rep@bassir.app', phone: '0500000003', notifyEmail: true, notifyWhatsapp: false },
-      { id: 'U4', username: 'consultant', password: 'consult123', name: 'م. خالد العمران (الاستشاري)',    role: 'consultant', email: 'consultant@bassir.app', phone: '0500000004', notifyEmail: true, notifyWhatsapp: true },
-      { id: 'U5', username: 'cont-str',   password: 'cont123',    name: 'شركة الإعمار الحديثة',           role: 'contractor', contractorId: 'C1', email: 'str@bassir.app', phone: '0500000005', notifyEmail: true, notifyWhatsapp: true },
-      { id: 'U6', username: 'cont-arch',  password: 'cont123',    name: 'مؤسسة البناء المعماري',          role: 'contractor', contractorId: 'C2', email: 'arch@bassir.app', phone: '0500000006', notifyEmail: true, notifyWhatsapp: true },
-      { id: 'U7', username: 'cont-elec',  password: 'cont123',    name: 'شركة الطاقة المتحدة',            role: 'contractor', contractorId: 'C3', email: 'elec@bassir.app', phone: '0500000007', notifyEmail: true, notifyWhatsapp: false },
-      { id: 'U8', username: 'pm',         password: 'pm123',      name: 'م. سلطان الحربي (مدير المشروع)', role: 'project_manager', projectIds: ['P1'], email: 'pm@bassir.app', phone: '0500000008', notifyEmail: true, notifyWhatsapp: true }
+      { id: 'U4', username: 'consultant', password: 'consult123', name: 'م. خالد العمران (الاستشاري)',    role: 'consultant', orgRole: 'pm', discipline: 'structural', email: 'consultant@bassir.app', phone: '0500000004', notifyEmail: true, notifyWhatsapp: true },
+      { id: 'U5', username: 'cont-str',   password: 'cont123',    name: 'شركة الإعمار الحديثة',           role: 'contractor', contractorId: 'C1', orgRole: 'pm', discipline: 'structural', email: 'str@bassir.app', phone: '0500000005', notifyEmail: true, notifyWhatsapp: true },
+      { id: 'U6', username: 'cont-arch',  password: 'cont123',    name: 'مؤسسة البناء المعماري',          role: 'contractor', contractorId: 'C2', orgRole: 'pm', discipline: 'architectural', email: 'arch@bassir.app', phone: '0500000006', notifyEmail: true, notifyWhatsapp: true },
+      { id: 'U7', username: 'cont-elec',  password: 'cont123',    name: 'شركة الطاقة المتحدة',            role: 'contractor', contractorId: 'C3', orgRole: 'pm', discipline: 'electrical', email: 'elec@bassir.app', phone: '0500000007', notifyEmail: true, notifyWhatsapp: false },
+      { id: 'U8', username: 'pm',         password: 'pm123',      name: 'م. سلطان الحربي (مدير المشروع)', role: 'project_manager', orgRole: 'pm', projectIds: ['P1'], email: 'pm@bassir.app', phone: '0500000008', notifyEmail: true, notifyWhatsapp: true },
+
+      // ====== فرق العمل الداخلية (مهندسو التخصص + مراقب الوثائق + حاسب الكميات) ======
+      // مبدأ الحوكمة: أعضاء الفريق الداخليون يراجعون/يجهّزون داخل تخصصهم، ولا يرسلون خارجياً أبداً —
+      // الإرسال الخارجي حصري لمدير المشروع (orgRole='pm'). يُشتق انتماء العضو من دوره الأساسي:
+      // استشاري → عبر projectIds، مقاول → عبر contractorId.
+      // فريق الاستشاري (دار العمران) — تحت م. خالد العمران
+      { id: 'U10', username: 'con-mech', password: 'team123', name: 'م. ريم القحطاني (مهندسة ميكانيكا/تكييف)', role: 'consultant', orgRole: 'engineer', discipline: 'hvac',       projectIds: ['P1'], email: 'mech@bassir.app', phone: '0500000010', notifyEmail: true, notifyWhatsapp: false },
+      { id: 'U11', username: 'con-elec', password: 'team123', name: 'م. فهد المطيري (مهندس كهرباء)',          role: 'consultant', orgRole: 'engineer', discipline: 'electrical', projectIds: ['P1'], email: 'celec@bassir.app', phone: '0500000011', notifyEmail: true, notifyWhatsapp: false },
+      { id: 'U12', username: 'con-dc',   password: 'team123', name: 'أ. نورة السبيعي (مراقبة وثائق)',         role: 'consultant', orgRole: 'dc',       discipline: '',           projectIds: ['P1'], email: 'cdc@bassir.app',  phone: '0500000012', notifyEmail: true, notifyWhatsapp: false },
+      // فريق المقاول (شركة الإعمار الحديثة C1) — تحت حساب المقاول
+      { id: 'U13', username: 'c1-eng',   password: 'team123', name: 'م. ماجد الشهري (مهندس موقع إنشائي)',    role: 'contractor', contractorId: 'C1', orgRole: 'engineer', discipline: 'structural', email: 'c1eng@bassir.app', phone: '0500000013', notifyEmail: true, notifyWhatsapp: false },
+      { id: 'U14', username: 'c1-qs',    password: 'team123', name: 'أ. تركي العتيبي (حاسب كميات)',          role: 'contractor', contractorId: 'C1', orgRole: 'qs',       discipline: '',           email: 'c1qs@bassir.app',  phone: '0500000014', notifyEmail: true, notifyWhatsapp: false },
+      { id: 'U15', username: 'c1-dc',    password: 'team123', name: 'أ. هند الدوسري (مراقبة وثائق)',         role: 'contractor', contractorId: 'C1', orgRole: 'dc',       discipline: '',           email: 'c1dc@bassir.app',  phone: '0500000015', notifyEmail: true, notifyWhatsapp: false }
     ];
 
     // ============ اعتمادات المخططات (Shop Drawings) ============
@@ -839,7 +852,7 @@
     db.users.push({ id: 'U9', username: 'biz', password: 'biz123', name: 'بصير بزنس — مالك المنصّة', role: 'platform_admin', email: 'business@bassir.app', phone: '0550000000', notifyEmail: true, notifyWhatsapp: false });
 
     // زوّار صفحة الهبوط (دخلوا النظام ولم يشترِ بعضهم) — لقياس التحويل ونمو النظام
-    db.meta = { seq: 1000, seededAt: '2026-07-18', version: 23, docSeq: docSeq, invSeq: invSeq, landingVisits: 342 };
+    db.meta = { seq: 1000, seededAt: '2026-07-18', version: 24, docSeq: docSeq, invSeq: invSeq, landingVisits: 342 };
 
     return db;
   }

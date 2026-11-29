@@ -514,6 +514,7 @@
             '<td>' + pill(r.status) + '</td>' +
             '<td class="num small">' + ((it.revisions || []).length + 1) + '</td>' +
             '<td><div class="flex" style="gap:6px;flex-wrap:wrap">' + window.DrawingViewer.btn(it) +
+            (it.status === 'draft' && VS.isOrgPM(ctx) ? '<button class="btn sm" data-submitdraft="' + i + '">📤 ' + I18n.t('إرسال خارجي') + '</button>' : '') +
             '<button class="btn ghost sm" data-hist="' + i + '">🕓 ' + I18n.t('السجل') + '</button>' +
             (VS.canManage(ctx) ? '<button class="btn ghost sm" data-subedit="' + i + '">✏️</button>' : '') +
             (VS.canDelete(ctx, r.col) ? '<button class="btn danger sm" data-subdel="' + i + '">🗑️</button>' : '') +
@@ -541,6 +542,17 @@
     });
     el.querySelectorAll('[data-hist]').forEach(function (b) {
       b.addEventListener('click', function () { historyModal(ctx, rows[Number(b.getAttribute('data-hist'))]); });
+    });
+    el.querySelectorAll('[data-submitdraft]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        const r = rows[Number(b.getAttribute('data-submitdraft'))];
+        if (!confirm(I18n.t('إرسال هذه المسودة رسمياً للطرف الآخر؟ بعد الإرسال لا يمكن التراجع.'))) return;
+        try {
+          await Api.submitDraft({ collection: r.col, id: r.item.id });
+          toast('✅ ' + I18n.t('أُرسل التقديم رسمياً وأُشعر الاستشاري'));
+          ctx.refresh();
+        } catch (e) { toast(e.message, true); }
+      });
     });
     el.querySelectorAll('[data-subedit]').forEach(function (b) {
       b.addEventListener('click', function () {

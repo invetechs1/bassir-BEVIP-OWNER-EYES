@@ -194,6 +194,7 @@ function verifyToken(token) {
   const u = db.users.find(function (x) { return x.id === payload.uid; });
   if (!u) return null;
   return { id: u.id, username: u.username, name: u.name, role: u.role, contractorId: u.contractorId || null,
+    orgRole: u.orgRole || null, discipline: u.discipline || null,
     projectIds: u.projectIds && u.projectIds.length ? u.projectIds : null };
 }
 
@@ -573,6 +574,16 @@ const server = http.createServer(async function (req, res) {
     }
     if (u === '/api/actions/resubmit' && req.method === 'POST') {
       return json(res, 200, core.resubmit(user, await readBody(req)));
+    }
+    // ===== حوكمة الفريق: التوجيه الداخلي، التوصية الفنية، الإرسال الخارجي للمسودات =====
+    if (u === '/api/actions/assign-submittal' && req.method === 'POST') {
+      return json(res, 200, core.assignSubmittal(user, await readBody(req)));
+    }
+    if (u === '/api/actions/internal-review' && req.method === 'POST') {
+      return json(res, 200, core.internalReview(user, await readBody(req)));
+    }
+    if (u === '/api/actions/submit-draft' && req.method === 'POST') {
+      return json(res, 200, core.submitDraft(user, await readBody(req)));
     }
     if (u === '/api/actions/notify-read' && req.method === 'POST') {
       return json(res, 200, core.markNotificationsRead(user));

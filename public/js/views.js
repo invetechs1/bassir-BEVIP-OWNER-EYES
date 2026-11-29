@@ -487,6 +487,7 @@
      فيبقى المعنى واضحاً لمن لا يميّز الأحمر عن الأخضر (~1 من 12) وعند الطباعة أبيض/أسود. */
   const STATUS = {
     // دورة الاعتماد / المعاملات
+    draft: ['مسودة داخلية', 'p-muted', '✎'],
     pending: ['قيد المراجعة', 'p-info', '●'],
     under_review: ['قيد المراجعة', 'p-info', '●'],
     approved: ['معتمد', 'p-ok', '✓'],
@@ -2190,6 +2191,31 @@
   ];
   /** هل يملك المستخدم الحالي صلاحية تعديل/إدارة عامة (ليست خاصة بمقاول) */
   function canManage(ctx) { return MANAGE_ROLES.indexOf(ctx.U.role) !== -1; }
+
+  // ====== حوكمة الفريق (واجهة) — مطابقة لـ shared/api-core.js ======
+  const INTERNAL_ORG_ROLES = ['engineer', 'dc', 'qs'];
+  const ORG_ROLE_META = {
+    pm:       { ar: 'مدير المشروع', en: 'Project Manager', icon: '👔' },
+    engineer: { ar: 'مهندس تخصص',   en: 'Discipline Engineer', icon: '🧑‍🔧' },
+    dc:       { ar: 'مراقب وثائق',  en: 'Document Controller', icon: '🗂️' },
+    qs:       { ar: 'حاسب كميات',   en: 'Quantity Surveyor', icon: '🧮' }
+  };
+  function isInternalMember(u) { return !!u && INTERNAL_ORG_ROLES.indexOf(u.orgRole) !== -1; }
+  /** مدير مشروع جهته (المخوَّل بالإرسال/القرار الخارجي) — يشمل حسابات الجهة القديمة بلا orgRole */
+  function isOrgPM(ctx) {
+    const u = ctx.U; if (!u) return false;
+    return (u.role === 'consultant' || u.role === 'project_manager' || u.role === 'contractor') && !isInternalMember(u);
+  }
+  function orgRoleLabel(orgRole) {
+    const m = ORG_ROLE_META[orgRole]; if (!m) return '';
+    return m.icon + ' ' + (I18n.getLang && I18n.getLang() === 'en' ? m.en : m.ar);
+  }
+  /** أعضاء فريق المستخدم الحالي (نفس الجهة) */
+  function myTeam(ctx) {
+    const u = ctx.U;
+    if (u.role === 'contractor') return (ctx.S.users || []).filter(function (x) { return x.role === 'contractor' && x.contractorId === u.contractorId; });
+    return (ctx.S.users || []).filter(function (x) { return x.role === 'consultant'; });
+  }
   /** هل يُظهَر زر الحذف لهذا المستخدم على هذه المجموعة — يطابق قاعدة الخادم تماماً */
   function canDelete(ctx, collection) {
     if (ctx.U.role === 'admin') return true;
@@ -2261,6 +2287,7 @@
     thresholds: thresholdsOf, DEFAULT_THRESHOLDS: DEFAULT_THRESHOLDS,
     summarize: summarize, STATUS: STATUS, esc: esc, att: att,
     canManage: canManage, canDelete: canDelete, openGenericEdit: openGenericEdit, genericDelete: genericDelete,
+    isInternalMember: isInternalMember, isOrgPM: isOrgPM, orgRoleLabel: orgRoleLabel, myTeam: myTeam, ORG_ROLE_META: ORG_ROLE_META, INTERNAL_ORG_ROLES: INTERNAL_ORG_ROLES,
     CITY_COORDS: CITY_COORDS, projectLatLng: projectLatLng, mapStatus: mapStatus,
     projectsMapHtml: projectsMapHtml, wireProjectsMap: wireProjectsMap,
     ZONE_NAMES: ZONES.map(function (z) { return z.name; }),

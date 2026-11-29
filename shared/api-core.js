@@ -24,6 +24,21 @@
   // الردود/المناقشة على أي طلب — تخص المقاول صاحب الطلب فقط (تُرشَّح مثل بقية مجموعاته)
   const CONTRACTOR_OWNED = APPROVAL_COLLECTIONS.concat(TECH_FILTERED, ['comments']);
 
+  // ====== الحوكمة الداخلية للفرق (الأدوار الفرعية داخل جهة الاستشاري/المقاول) ======
+  // لكل حساب داخل الجهة حقلان: orgRole و discipline.
+  //   orgRole = 'pm'       → مدير المشروع: الوحيد المخوَّل بالإرسال والقرار الخارجي.
+  //   orgRole = 'engineer' → مهندس تخصص: يراجع/يجهّز داخل تخصصه فقط، لا يرسل خارجياً.
+  //   orgRole = 'dc'       → مراقب وثائق: يرى ويرتّب، لا يرسل خارجياً.
+  //   orgRole = 'qs'       → حاسب كميات: يجهّز المستخلصات كمسودات، لا يرسل خارجياً.
+  // حسابات الجهة القديمة بلا orgRole تُعامَل كمدير مشروع (توافق خلفي كامل).
+  // الحقول الداخلية (التوجيه + التوصية) التي لا يجوز أن تتسرّب للطرف الآخر مع أي تقديم:
+  const INTERNAL_ORG_ROLES = ['engineer', 'dc', 'qs'];
+  // مداولة الاستشاري الداخلية (توجيه + توصية فنية) — لا تُرسَل مع التقديم للطرف الآخر (المقاول/المالك)
+  const CONSULTANT_INTERNAL_FIELDS = ['assignedTo', 'assignedToName', 'assignedDiscipline', 'assignedBy', 'assignedDate', 'internalReview', 'internalHistory'];
+  function isInternalMember(user) {
+    return !!user && INTERNAL_ORG_ROLES.indexOf(user.orgRole) !== -1;
+  }
+
   // بادئة الترقيم التلقائي لكل مجموعة تحمل رقم مرجع — يُولَّد دائماً من الخادم
   // لضمان عدم التكرار، ولا يُعتمد على أي قيمة يرسلها العميل لهذا الحقل مطلقاً.
   const REF_PREFIX = {
@@ -201,6 +216,7 @@
       const sessionUser = {
         id: u.id, username: u.username, name: u.name, role: u.role,
         contractorId: u.contractorId || null,
+        orgRole: u.orgRole || null, discipline: u.discipline || null,
         projectIds: u.projectIds && u.projectIds.length ? u.projectIds : null
       };
       audit(sessionUser, 'login', 'دخول إلى النظام');
@@ -303,7 +319,8 @@
           });
         }
         s.messages = [];
-        s.users = [];
+        // المقاول يرى أعضاء فريقه فقط (نفس مقاوله) — لإدارة الفريق ومعرفة من جهّز كل مسودة
+        s.users = (db.users || []).filter(function (u) { return u.role === 'contractor' && u.contractorId === cid; }).map(stripPassword);
         // التسليم: المقاول يرى ما يخصه فقط (ملاحظاته وضماناته وحوادثه)
         s.punchList = (db.punchList || []).filter(function (x) { return x.contractorId === cid; });
         s.warranties = (db.warranties || []).filter(function (x) { return x.contractorId === cid; });
@@ -360,7 +377,38 @@
         s.tenantInvoices = db.tenantInvoices || [];
         s.platformStats = platformStats();
       }
+
+      // حوكمة الفريق: (1) المسودات الداخلية تظهر لفريق جهتها فقط؛ (2) مداولة الاستشاري الداخلية
+      // (التوجيه/التوصية) تُحجب عن المقاول والمالك فلا تتسرّب قبل القرار النهائي.
+      sanitizeTeamGovernance(s, user);
+
       return s;
+    }
+
+    /** يطبّق حوكمة الفريق على لقطة الحالة قبل إرسالها للمستخدم */
+    function sanitizeTeamGovernance(s, user) {
+      const role = user.role;
+      const seesInternal = role === 'consultant' || role === 'project_manager' || role === 'admin';
+      const ownContractorId = role === 'contractor' ? user.contractorId : null;
+      APPROVAL_COLLECTIONS.forEach(function (col) {
+        if (!Array.isArray(s[col])) return;
+        s[col] = s[col].filter(function (it) {
+          if (it.status !== 'draft') return true;
+          if (role === 'admin') return true;
+          if (ownContractorId) return it.contractorId === ownContractorId; // فريق المقاول يرى مسوداته
+          if (seesInternal) return !it.contractorId;                       // فريق الاستشاري يرى مسوداته هو فقط
+          return false;                                                     // غيرهم لا يرى أي مسودة غير مُرسَلة
+        }).map(function (it) {
+          if (seesInternal) return it;
+          // المقاول/المالك: نسخة بلا حقول مداولة الاستشاري الداخلية (لا تتسرّب قبل القرار)
+          let leaks = false;
+          for (let i = 0; i < CONSULTANT_INTERNAL_FIELDS.length; i++) { if (CONSULTANT_INTERNAL_FIELDS[i] in it) { leaks = true; break; } }
+          if (!leaks) return it;
+          const copy = Object.assign({}, it);
+          CONSULTANT_INTERNAL_FIELDS.forEach(function (k) { delete copy[k]; });
+          return copy;
+        });
+      });
     }
 
     function assertCanCreate(user, collection) {
@@ -401,6 +449,7 @@
       const notif = {
         id: nextId('NT'), time: nowStr(), kind: kind, text: text,
         role: target.role || null, contractorId: target.contractorId || null,
+        userId: target.userId || null,
         collection: refCollection || null, refId: refId || null, projectId: projectId, readBy: []
       };
       db.notifications.unshift(notif);
@@ -416,6 +465,7 @@
      * مدير المشروع يعامَل كمكافئ للاستشاري في استقبال إشعارات الدور 'consultant' */
     function notifyTargets(target) {
       return (db.users || []).filter(function (u) {
+        if (target.userId) return u.id === target.userId;
         if (target.contractorId) return u.role === 'contractor' && u.contractorId === target.contractorId;
         if (target.role) return u.role === target.role || u.role === 'admin' || (target.role === 'consultant' && u.role === 'project_manager');
         return false;
@@ -424,6 +474,7 @@
 
     function myNotifications(user) {
       return (db.notifications || []).filter(function (n) {
+        if (n.userId) return user.id === n.userId;
         if (n.contractorId) return user.role === 'contractor' && user.contractorId === n.contractorId;
         if (n.role) return user.role === n.role || user.role === 'admin' || (n.role === 'consultant' && user.role === 'project_manager');
         return false;
@@ -461,7 +512,44 @@
       return myProfile(user);
     }
 
+    /** هل هذا إنشاء عضو فريق داخلي بواسطة مدير مشروع جهته؟ (مسار لامركزي بديل عن الأدمن/ممثل المالك) */
+    function isTeamMemberCreate(user, data) {
+      if (!data || INTERNAL_ORG_ROLES.indexOf(data.orgRole) === -1) return false;
+      if (isInternalMember(user)) return false; // العضو الداخلي لا يُنشئ حسابات
+      return user.role === 'contractor' || user.role === 'consultant' || user.role === 'project_manager';
+    }
+
+    /** مدير المشروع يضيف عضو فريق ضمن جهته فقط (الربط يُفرَض من حساب المدير، لا من مُدخل العميل) */
+    function createTeamMember(user, data) {
+      const orgRole = data.orgRole;
+      const name = (data.name || '').trim();
+      const username = (data.username || '').trim();
+      if (!name || !username) throw err('أدخل الاسم واسم المستخدم', 400);
+      if ((db.users || []).some(function (u) { return u.username === username; })) throw err('اسم المستخدم مستخدم بالفعل', 409);
+      const member = {
+        id: nextId('US'), username: username, name: name, orgRole: orgRole,
+        discipline: data.discipline || '',
+        email: (data.email || '').trim(), phone: (data.phone || '').trim(),
+        notifyEmail: data.notifyEmail !== false, notifyWhatsapp: !!(data.phone && data.notifyWhatsapp)
+      };
+      if (user.role === 'contractor') {
+        member.role = 'contractor';
+        member.contractorId = user.contractorId; // جهته فقط — لا يختار مقاولاً آخر
+      } else {
+        member.role = 'consultant';
+        if (user.projectIds && user.projectIds.length) member.projectIds = user.projectIds.slice();
+      }
+      const plain = data.password || genPassword();
+      if (pwd.hash) Object.assign(member, pwd.hash(plain));
+      else member.password = plain;
+      db.users.push(member);
+      audit(user, 'create', 'إضافة عضو فريق: ' + name + ' (' + orgRole + (member.discipline ? '/' + member.discipline : '') + ')');
+      persist();
+      return Object.assign(stripPassword(member), { password: plain }); // تُعرض مرة واحدة فقط
+    }
+
     function createItem(user, collection, data) {
+      if (collection === 'users' && isTeamMemberCreate(user, data)) return createTeamMember(user, data);
       assertCanCreate(user, collection);
       // مدير المشروع دور مقصور دائماً على مشروع واحد بالتصميم — يُرفَض إنشاؤه بلا مشروع محدَّد
       // (وإلا فسيصبح بلا نطاق ويرى كل المشاريع، عكس الغرض من الدور تماماً)
@@ -555,10 +643,19 @@
           }
         });
       }
+      // عضو داخلي (مهندس/DC/حاسب كميات): كل تقديم اعتماد يُنشأ كـ«مسودة داخلية» لا تصل الطرف الآخر —
+      // الإرسال الخارجي حصري لمدير المشروع عبر submitDraft. يبقى التقديم ظاهراً لفريق الجهة فقط.
+      if (isInternalMember(user) && APPROVAL_COLLECTIONS.indexOf(collection) !== -1) {
+        item.status = 'draft';
+        item.draftBy = user.id;
+        item.draftByName = user.name;
+        if (!item.discipline && user.discipline) item.discipline = user.discipline;
+        if (item.history && item.history.length) item.history[0].status = 'draft';
+      }
       db[collection] = db[collection] || []; // احتياط لأي مجموعة جديدة لم تُهيَّأ صراحةً في seed-data.js
       db[collection].push(item);
-      // إشعار المكتب الفني بكل تقديم جديد من مقاول
-      if (user.role === 'contractor' &&
+      // إشعار المكتب الفني بكل تقديم جديد من مقاول — عدا المسودات الداخلية التي لم تُرسل بعد
+      if (user.role === 'contractor' && item.status !== 'draft' &&
           (APPROVAL_COLLECTIONS.indexOf(collection) !== -1 || collection === 'rfis' || collection === 'rfps')) {
         pushNotification({ role: 'consultant' }, 'submit',
           '📥 تقديم جديد: ' + labelOf(collection, item) + ' — من ' + user.name, collection, item.id);
@@ -654,6 +751,22 @@
     }
 
     function deleteItem(user, collection, id) {
+      // مدير المشروع يحذف أعضاء فريقه الداخليين فقط (نفس جهته) — مسار لامركزي بموازاة الأدمن/ممثل المالك
+      if (collection === 'users' && !isInternalMember(user)) {
+        const target = (db.users || []).find(function (x) { return x.id === id; });
+        if (target && isInternalMember(target)) {
+          const sameOrg =
+            (user.role === 'contractor' && target.role === 'contractor' && target.contractorId === user.contractorId) ||
+            ((user.role === 'consultant' || user.role === 'project_manager') && target.role === 'consultant');
+          if (sameOrg) {
+            const idx = db.users.findIndex(function (x) { return x.id === id; });
+            audit(user, 'delete', labelOf('users', db.users[idx]));
+            db.users.splice(idx, 1);
+            persist();
+            return { ok: true };
+          }
+        }
+      }
       const broadDelete = BROAD_DELETE_COLLECTIONS.indexOf(collection) !== -1 && BROAD_DELETE_ROLES.indexOf(user.role) !== -1;
       const narrowDelete = user.role === 'admin' || (user.role === 'owner_rep' && collection === 'users');
       if (!broadDelete && !narrowDelete) {
@@ -680,12 +793,17 @@
       const isReviewer = user.role === 'consultant' || user.role === 'project_manager' || user.role === 'admin';
       const isOwnerRep = user.role === 'owner_rep';
       const baseline = BASELINE_COLLECTIONS.indexOf(collection) !== -1;
+      // حوكمة الفريق: القرار الخارجي حصري لمدير المشروع — العضو الداخلي (مهندس/DC/حاسب كميات)
+      // يسجّل توصية داخلية عبر internalReview، ولا يصدر قراراً خارجياً يصل المقاول/المالك أبداً
+      if (isInternalMember(user)) throw err('القرار الخارجي صلاحية مدير المشروع فقط — سجّل توصيتك الداخلية عبر «توصية الفريق»', 403);
       // ممثل المالك يشارك في اعتماد تعديلات خط الأساس فقط (جدول الكميات/الجدول الزمني)
       if (!isReviewer && !(isOwnerRep && baseline)) throw err('قرار الاعتماد صلاحية الاستشاري', 403);
       if (APPROVAL_COLLECTIONS.indexOf(collection) === -1) throw err('هذه المجموعة ليست ضمن دورة الاعتماد', 400);
       if (['approved', 'approved_notes', 'rejected'].indexOf(status) === -1) throw err('حالة غير صالحة', 400);
       const item = db[collection].find(function (x) { return x.id === id; });
       if (!item) throw err('الطلب غير موجود', 404);
+      // مسودة داخلية لم تُرسل بعد — لا تقبل قراراً خارجياً حتى يرسلها مدير مشروع الطرف الآخر
+      if (item.status === 'draft') throw err('هذا التقديم مسودة داخلية لم تُرسَل بعد', 400);
       if (!item.history) item.history = [];
       if (!item.reviewStartDate) item.reviewStartDate = item.date;
 
@@ -852,6 +970,100 @@
       pushNotification({ role: 'consultant' }, 'resubmit',
         '🔄 أُعيد التقديم بنسخة معدلة: ' + labelOf(collection, item) + ' — من ' + user.name, collection, item.id);
       audit(user, 'update', 'إعادة تقديم نسخة معدلة — ' + labelOf(collection, item));
+      persist();
+      return item;
+    }
+
+    /** وسم توصية مقروء */
+    function recLabel(rec) {
+      return rec === 'approve' ? 'يوصي بالاعتماد' : rec === 'approve_notes' ? 'اعتماد مع ملاحظات' : 'يوصي بالإرجاع';
+    }
+
+    /**
+     * توجيه داخلي: مدير مشروع الاستشاري يُسند تقديماً (قيد المراجعة الخارجية) لمهندس التخصص المختص
+     * داخل فريقه ليراجعه فنياً ويعطي توصيته. لا يغيّر الحالة الخارجية (تبقى pending) ولا يصل المقاول.
+     * opts: { collection, id, assignedTo (userId), discipline? }
+     */
+    function assignSubmittal(user, opts) {
+      const collection = opts.collection, id = opts.id;
+      if (APPROVAL_COLLECTIONS.indexOf(collection) === -1) throw err('هذه المجموعة ليست ضمن دورة الاعتماد', 400);
+      if (isInternalMember(user) || ['consultant', 'project_manager', 'admin'].indexOf(user.role) === -1) {
+        throw err('التوجيه الداخلي صلاحية مدير مشروع الاستشاري', 403);
+      }
+      const item = (db[collection] || []).find(function (x) { return x.id === id; });
+      if (!item) throw err('الطلب غير موجود', 404);
+      if (item.status === 'draft') throw err('لا يمكن توجيه مسودة لم تُرسَل بعد', 400);
+      const eng = (db.users || []).find(function (u) { return u.id === opts.assignedTo; });
+      if (!eng || eng.role !== 'consultant' || !isInternalMember(eng)) throw err('اختر مهندساً داخلياً من فريق الاستشاري', 400);
+      item.assignedTo = eng.id;
+      item.assignedToName = eng.name;
+      item.assignedDiscipline = opts.discipline || eng.discipline || '';
+      item.assignedBy = user.name;
+      item.assignedDate = todayStr();
+      item.internalReview = null; // توصية جديدة ستُسجَّل بعد التوجيه
+      item.internalHistory = item.internalHistory || [];
+      item.internalHistory.push({ action: 'assign', by: user.name, to: eng.name, discipline: item.assignedDiscipline, date: todayStr() });
+      pushNotification({ userId: eng.id }, 'assign',
+        '🧭 أُسند إليك للمراجعة الفنية: ' + labelOf(collection, item) + ' — من ' + user.name, collection, item.id);
+      audit(user, 'assign', 'توجيه داخلي لـ' + eng.name + ' — ' + labelOf(collection, item));
+      persist();
+      return item;
+    }
+
+    /**
+     * توصية داخلية: عضو الفريق (مهندس التخصص غالباً) يسجّل توصيته على تقديم أُسند إليه. تصل مدير
+     * المشروع فقط، ولا تغيّر الحالة الخارجية ولا تصل الطرف الآخر. المدير وحده يصدر القرار النهائي.
+     * opts: { collection, id, recommendation (approve|approve_notes|reject), notes? }
+     */
+    function internalReview(user, opts) {
+      const collection = opts.collection, id = opts.id, rec = opts.recommendation;
+      if (APPROVAL_COLLECTIONS.indexOf(collection) === -1) throw err('هذه المجموعة ليست ضمن دورة الاعتماد', 400);
+      if (!isInternalMember(user)) throw err('التوصية الداخلية خاصة بأعضاء الفريق — المدير يصدر القرار الخارجي مباشرة', 403);
+      if (['approve', 'approve_notes', 'reject'].indexOf(rec) === -1) throw err('توصية غير صالحة', 400);
+      const item = (db[collection] || []).find(function (x) { return x.id === id; });
+      if (!item) throw err('الطلب غير موجود', 404);
+      item.internalReview = { recommendation: rec, notes: opts.notes || '', by: user.name, byId: user.id, discipline: user.discipline || '', date: todayStr() };
+      item.internalHistory = item.internalHistory || [];
+      item.internalHistory.push({ action: 'recommend', by: user.name, recommendation: rec, notes: opts.notes || '', date: todayStr() });
+      // تصل مدير مشروع الجهة: الاستشاري عبر دور consultant؛ المقاول عبر contractorId
+      if (user.role === 'consultant') {
+        pushNotification({ role: 'consultant' }, 'recommend',
+          '🧪 توصية فنية من ' + user.name + ' على ' + labelOf(collection, item) + ': ' + recLabel(rec), collection, item.id);
+      } else if (user.role === 'contractor' && user.contractorId) {
+        pushNotification({ contractorId: user.contractorId }, 'recommend',
+          '🧪 توصية داخلية من ' + user.name + ' على ' + labelOf(collection, item), collection, item.id);
+      }
+      audit(user, 'recommend', 'توصية داخلية (' + rec + ') — ' + labelOf(collection, item));
+      persist();
+      return item;
+    }
+
+    /**
+     * إرسال خارجي: مدير المشروع يحوّل مسودة داخلية جهّزها أحد أعضاء فريقه إلى تقديم رسمي يصل الطرف
+     * الآخر (يصبح pending لدى المراجع). حصري لمدير المشروع — العضو الداخلي لا يرسل خارجياً.
+     * opts: { collection, id, file? }
+     */
+    function submitDraft(user, opts) {
+      const collection = opts.collection, id = opts.id;
+      if (APPROVAL_COLLECTIONS.indexOf(collection) === -1) throw err('هذه المجموعة ليست ضمن دورة الاعتماد', 400);
+      if (isInternalMember(user)) throw err('الإرسال الخارجي صلاحية مدير المشروع فقط', 403);
+      if (['contractor', 'consultant', 'project_manager', 'admin'].indexOf(user.role) === -1) throw err('غير مصرح بالإرسال', 403);
+      const item = (db[collection] || []).find(function (x) { return x.id === id; });
+      if (!item) throw err('المسودة غير موجودة', 404);
+      if (item.status !== 'draft') throw err('هذا التقديم ليس مسودة — تم إرساله سابقاً', 400);
+      // المدير يرسل فقط مسودات جهته (المقاول مقيَّد بمقاوله)
+      if (user.role === 'contractor' && item.contractorId !== user.contractorId) throw err('لا تملك صلاحية إرسال هذه المسودة', 403);
+      if (opts.file) item.file = opts.file;
+      item.status = 'pending';
+      item.date = todayStr();
+      item.submittedBy = user.name;
+      item.history = item.history || [];
+      item.history.push({ status: 'submitted', by: user.name, role: user.role, date: todayStr(), notes: item.draftByName ? 'جهّزها: ' + item.draftByName : '' });
+      if (user.role === 'contractor') {
+        pushNotification({ role: 'consultant' }, 'submit',
+          '📥 تقديم جديد: ' + labelOf(collection, item) + ' — من ' + user.name + (item.draftByName ? ' (إعداد ' + item.draftByName + ')' : ''), collection, item.id);
+      }
+      audit(user, 'submit', 'إرسال خارجي — ' + labelOf(collection, item));
       persist();
       return item;
     }
@@ -1363,6 +1575,10 @@
       deleteItem: deleteItem,
       review: review,
       resubmit: resubmit,
+      assignSubmittal: assignSubmittal,
+      internalReview: internalReview,
+      submitDraft: submitDraft,
+      isInternalMember: isInternalMember,
       markNotificationsRead: markNotificationsRead,
       updateProfile: updateProfile,
       myProfile: myProfile,

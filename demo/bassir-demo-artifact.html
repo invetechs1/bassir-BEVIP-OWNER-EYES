@@ -805,11 +805,24 @@ textarea.inp { resize: vertical; min-height: 80px; }
       { id: 'U1', username: 'admin',      password: 'admin123',   name: 'مدير النظام',                    role: 'admin', email: 'admin@bassir.app', phone: '0500000001', notifyEmail: true, notifyWhatsapp: false },
       { id: 'U2', username: 'owner',      password: 'owner123',   name: 'م. عبدالله الراشد',              role: 'owner', projectIds: ['P1', 'P2'], email: 'owner@bassir.app', phone: '0500000002', notifyEmail: true, notifyWhatsapp: true },
       { id: 'U3', username: 'rep',        password: 'rep123',     name: 'م. سالم الحربي (ممثل المالك)',   role: 'owner_rep', email: 'rep@bassir.app', phone: '0500000003', notifyEmail: true, notifyWhatsapp: false },
-      { id: 'U4', username: 'consultant', password: 'consult123', name: 'م. خالد العمران (الاستشاري)',    role: 'consultant', email: 'consultant@bassir.app', phone: '0500000004', notifyEmail: true, notifyWhatsapp: true },
-      { id: 'U5', username: 'cont-str',   password: 'cont123',    name: 'شركة الإعمار الحديثة',           role: 'contractor', contractorId: 'C1', email: 'str@bassir.app', phone: '0500000005', notifyEmail: true, notifyWhatsapp: true },
-      { id: 'U6', username: 'cont-arch',  password: 'cont123',    name: 'مؤسسة البناء المعماري',          role: 'contractor', contractorId: 'C2', email: 'arch@bassir.app', phone: '0500000006', notifyEmail: true, notifyWhatsapp: true },
-      { id: 'U7', username: 'cont-elec',  password: 'cont123',    name: 'شركة الطاقة المتحدة',            role: 'contractor', contractorId: 'C3', email: 'elec@bassir.app', phone: '0500000007', notifyEmail: true, notifyWhatsapp: false },
-      { id: 'U8', username: 'pm',         password: 'pm123',      name: 'م. سلطان الحربي (مدير المشروع)', role: 'project_manager', projectIds: ['P1'], email: 'pm@bassir.app', phone: '0500000008', notifyEmail: true, notifyWhatsapp: true }
+      { id: 'U4', username: 'consultant', password: 'consult123', name: 'م. خالد العمران (الاستشاري)',    role: 'consultant', orgRole: 'pm', discipline: 'structural', email: 'consultant@bassir.app', phone: '0500000004', notifyEmail: true, notifyWhatsapp: true },
+      { id: 'U5', username: 'cont-str',   password: 'cont123',    name: 'شركة الإعمار الحديثة',           role: 'contractor', contractorId: 'C1', orgRole: 'pm', discipline: 'structural', email: 'str@bassir.app', phone: '0500000005', notifyEmail: true, notifyWhatsapp: true },
+      { id: 'U6', username: 'cont-arch',  password: 'cont123',    name: 'مؤسسة البناء المعماري',          role: 'contractor', contractorId: 'C2', orgRole: 'pm', discipline: 'architectural', email: 'arch@bassir.app', phone: '0500000006', notifyEmail: true, notifyWhatsapp: true },
+      { id: 'U7', username: 'cont-elec',  password: 'cont123',    name: 'شركة الطاقة المتحدة',            role: 'contractor', contractorId: 'C3', orgRole: 'pm', discipline: 'electrical', email: 'elec@bassir.app', phone: '0500000007', notifyEmail: true, notifyWhatsapp: false },
+      { id: 'U8', username: 'pm',         password: 'pm123',      name: 'م. سلطان الحربي (مدير المشروع)', role: 'project_manager', orgRole: 'pm', projectIds: ['P1'], email: 'pm@bassir.app', phone: '0500000008', notifyEmail: true, notifyWhatsapp: true },
+
+      // ====== فرق العمل الداخلية (مهندسو التخصص + مراقب الوثائق + حاسب الكميات) ======
+      // مبدأ الحوكمة: أعضاء الفريق الداخليون يراجعون/يجهّزون داخل تخصصهم، ولا يرسلون خارجياً أبداً —
+      // الإرسال الخارجي حصري لمدير المشروع (orgRole='pm'). يُشتق انتماء العضو من دوره الأساسي:
+      // استشاري → عبر projectIds، مقاول → عبر contractorId.
+      // فريق الاستشاري (دار العمران) — تحت م. خالد العمران
+      { id: 'U10', username: 'con-mech', password: 'team123', name: 'م. ريم القحطاني (مهندسة ميكانيكا/تكييف)', role: 'consultant', orgRole: 'engineer', discipline: 'hvac',       projectIds: ['P1'], email: 'mech@bassir.app', phone: '0500000010', notifyEmail: true, notifyWhatsapp: false },
+      { id: 'U11', username: 'con-elec', password: 'team123', name: 'م. فهد المطيري (مهندس كهرباء)',          role: 'consultant', orgRole: 'engineer', discipline: 'electrical', projectIds: ['P1'], email: 'celec@bassir.app', phone: '0500000011', notifyEmail: true, notifyWhatsapp: false },
+      { id: 'U12', username: 'con-dc',   password: 'team123', name: 'أ. نورة السبيعي (مراقبة وثائق)',         role: 'consultant', orgRole: 'dc',       discipline: '',           projectIds: ['P1'], email: 'cdc@bassir.app',  phone: '0500000012', notifyEmail: true, notifyWhatsapp: false },
+      // فريق المقاول (شركة الإعمار الحديثة C1) — تحت حساب المقاول
+      { id: 'U13', username: 'c1-eng',   password: 'team123', name: 'م. ماجد الشهري (مهندس موقع إنشائي)',    role: 'contractor', contractorId: 'C1', orgRole: 'engineer', discipline: 'structural', email: 'c1eng@bassir.app', phone: '0500000013', notifyEmail: true, notifyWhatsapp: false },
+      { id: 'U14', username: 'c1-qs',    password: 'team123', name: 'أ. تركي العتيبي (حاسب كميات)',          role: 'contractor', contractorId: 'C1', orgRole: 'qs',       discipline: '',           email: 'c1qs@bassir.app',  phone: '0500000014', notifyEmail: true, notifyWhatsapp: false },
+      { id: 'U15', username: 'c1-dc',    password: 'team123', name: 'أ. هند الدوسري (مراقبة وثائق)',         role: 'contractor', contractorId: 'C1', orgRole: 'dc',       discipline: '',           email: 'c1dc@bassir.app',  phone: '0500000015', notifyEmail: true, notifyWhatsapp: false }
     ];
 
     // ============ اعتمادات المخططات (Shop Drawings) ============
@@ -1376,7 +1389,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
     db.users.push({ id: 'U9', username: 'biz', password: 'biz123', name: 'بصير بزنس — مالك المنصّة', role: 'platform_admin', email: 'business@bassir.app', phone: '0550000000', notifyEmail: true, notifyWhatsapp: false });
 
     // زوّار صفحة الهبوط (دخلوا النظام ولم يشترِ بعضهم) — لقياس التحويل ونمو النظام
-    db.meta = { seq: 1000, seededAt: '2026-07-18', version: 23, docSeq: docSeq, invSeq: invSeq, landingVisits: 342 };
+    db.meta = { seq: 1000, seededAt: '2026-07-18', version: 24, docSeq: docSeq, invSeq: invSeq, landingVisits: 342 };
 
     return db;
   }
@@ -1411,6 +1424,21 @@ textarea.inp { resize: vertical; min-height: 80px; }
   const TECH_INTERNAL = ['meetings', 'correspondence'];
   // الردود/المناقشة على أي طلب — تخص المقاول صاحب الطلب فقط (تُرشَّح مثل بقية مجموعاته)
   const CONTRACTOR_OWNED = APPROVAL_COLLECTIONS.concat(TECH_FILTERED, ['comments']);
+
+  // ====== الحوكمة الداخلية للفرق (الأدوار الفرعية داخل جهة الاستشاري/المقاول) ======
+  // لكل حساب داخل الجهة حقلان: orgRole و discipline.
+  //   orgRole = 'pm'       → مدير المشروع: الوحيد المخوَّل بالإرسال والقرار الخارجي.
+  //   orgRole = 'engineer' → مهندس تخصص: يراجع/يجهّز داخل تخصصه فقط، لا يرسل خارجياً.
+  //   orgRole = 'dc'       → مراقب وثائق: يرى ويرتّب، لا يرسل خارجياً.
+  //   orgRole = 'qs'       → حاسب كميات: يجهّز المستخلصات كمسودات، لا يرسل خارجياً.
+  // حسابات الجهة القديمة بلا orgRole تُعامَل كمدير مشروع (توافق خلفي كامل).
+  // الحقول الداخلية (التوجيه + التوصية) التي لا يجوز أن تتسرّب للطرف الآخر مع أي تقديم:
+  const INTERNAL_ORG_ROLES = ['engineer', 'dc', 'qs'];
+  // مداولة الاستشاري الداخلية (توجيه + توصية فنية) — لا تُرسَل مع التقديم للطرف الآخر (المقاول/المالك)
+  const CONSULTANT_INTERNAL_FIELDS = ['assignedTo', 'assignedToName', 'assignedDiscipline', 'assignedBy', 'assignedDate', 'internalReview', 'internalHistory'];
+  function isInternalMember(user) {
+    return !!user && INTERNAL_ORG_ROLES.indexOf(user.orgRole) !== -1;
+  }
 
   // بادئة الترقيم التلقائي لكل مجموعة تحمل رقم مرجع — يُولَّد دائماً من الخادم
   // لضمان عدم التكرار، ولا يُعتمد على أي قيمة يرسلها العميل لهذا الحقل مطلقاً.
@@ -1589,6 +1617,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
       const sessionUser = {
         id: u.id, username: u.username, name: u.name, role: u.role,
         contractorId: u.contractorId || null,
+        orgRole: u.orgRole || null, discipline: u.discipline || null,
         projectIds: u.projectIds && u.projectIds.length ? u.projectIds : null
       };
       audit(sessionUser, 'login', 'دخول إلى النظام');
@@ -1691,7 +1720,8 @@ textarea.inp { resize: vertical; min-height: 80px; }
           });
         }
         s.messages = [];
-        s.users = [];
+        // المقاول يرى أعضاء فريقه فقط (نفس مقاوله) — لإدارة الفريق ومعرفة من جهّز كل مسودة
+        s.users = (db.users || []).filter(function (u) { return u.role === 'contractor' && u.contractorId === cid; }).map(stripPassword);
         // التسليم: المقاول يرى ما يخصه فقط (ملاحظاته وضماناته وحوادثه)
         s.punchList = (db.punchList || []).filter(function (x) { return x.contractorId === cid; });
         s.warranties = (db.warranties || []).filter(function (x) { return x.contractorId === cid; });
@@ -1748,7 +1778,38 @@ textarea.inp { resize: vertical; min-height: 80px; }
         s.tenantInvoices = db.tenantInvoices || [];
         s.platformStats = platformStats();
       }
+
+      // حوكمة الفريق: (1) المسودات الداخلية تظهر لفريق جهتها فقط؛ (2) مداولة الاستشاري الداخلية
+      // (التوجيه/التوصية) تُحجب عن المقاول والمالك فلا تتسرّب قبل القرار النهائي.
+      sanitizeTeamGovernance(s, user);
+
       return s;
+    }
+
+    /** يطبّق حوكمة الفريق على لقطة الحالة قبل إرسالها للمستخدم */
+    function sanitizeTeamGovernance(s, user) {
+      const role = user.role;
+      const seesInternal = role === 'consultant' || role === 'project_manager' || role === 'admin';
+      const ownContractorId = role === 'contractor' ? user.contractorId : null;
+      APPROVAL_COLLECTIONS.forEach(function (col) {
+        if (!Array.isArray(s[col])) return;
+        s[col] = s[col].filter(function (it) {
+          if (it.status !== 'draft') return true;
+          if (role === 'admin') return true;
+          if (ownContractorId) return it.contractorId === ownContractorId; // فريق المقاول يرى مسوداته
+          if (seesInternal) return !it.contractorId;                       // فريق الاستشاري يرى مسوداته هو فقط
+          return false;                                                     // غيرهم لا يرى أي مسودة غير مُرسَلة
+        }).map(function (it) {
+          if (seesInternal) return it;
+          // المقاول/المالك: نسخة بلا حقول مداولة الاستشاري الداخلية (لا تتسرّب قبل القرار)
+          let leaks = false;
+          for (let i = 0; i < CONSULTANT_INTERNAL_FIELDS.length; i++) { if (CONSULTANT_INTERNAL_FIELDS[i] in it) { leaks = true; break; } }
+          if (!leaks) return it;
+          const copy = Object.assign({}, it);
+          CONSULTANT_INTERNAL_FIELDS.forEach(function (k) { delete copy[k]; });
+          return copy;
+        });
+      });
     }
 
     function assertCanCreate(user, collection) {
@@ -1789,6 +1850,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
       const notif = {
         id: nextId('NT'), time: nowStr(), kind: kind, text: text,
         role: target.role || null, contractorId: target.contractorId || null,
+        userId: target.userId || null,
         collection: refCollection || null, refId: refId || null, projectId: projectId, readBy: []
       };
       db.notifications.unshift(notif);
@@ -1804,6 +1866,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
      * مدير المشروع يعامَل كمكافئ للاستشاري في استقبال إشعارات الدور 'consultant' */
     function notifyTargets(target) {
       return (db.users || []).filter(function (u) {
+        if (target.userId) return u.id === target.userId;
         if (target.contractorId) return u.role === 'contractor' && u.contractorId === target.contractorId;
         if (target.role) return u.role === target.role || u.role === 'admin' || (target.role === 'consultant' && u.role === 'project_manager');
         return false;
@@ -1812,6 +1875,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
 
     function myNotifications(user) {
       return (db.notifications || []).filter(function (n) {
+        if (n.userId) return user.id === n.userId;
         if (n.contractorId) return user.role === 'contractor' && user.contractorId === n.contractorId;
         if (n.role) return user.role === n.role || user.role === 'admin' || (n.role === 'consultant' && user.role === 'project_manager');
         return false;
@@ -1849,7 +1913,44 @@ textarea.inp { resize: vertical; min-height: 80px; }
       return myProfile(user);
     }
 
+    /** هل هذا إنشاء عضو فريق داخلي بواسطة مدير مشروع جهته؟ (مسار لامركزي بديل عن الأدمن/ممثل المالك) */
+    function isTeamMemberCreate(user, data) {
+      if (!data || INTERNAL_ORG_ROLES.indexOf(data.orgRole) === -1) return false;
+      if (isInternalMember(user)) return false; // العضو الداخلي لا يُنشئ حسابات
+      return user.role === 'contractor' || user.role === 'consultant' || user.role === 'project_manager';
+    }
+
+    /** مدير المشروع يضيف عضو فريق ضمن جهته فقط (الربط يُفرَض من حساب المدير، لا من مُدخل العميل) */
+    function createTeamMember(user, data) {
+      const orgRole = data.orgRole;
+      const name = (data.name || '').trim();
+      const username = (data.username || '').trim();
+      if (!name || !username) throw err('أدخل الاسم واسم المستخدم', 400);
+      if ((db.users || []).some(function (u) { return u.username === username; })) throw err('اسم المستخدم مستخدم بالفعل', 409);
+      const member = {
+        id: nextId('US'), username: username, name: name, orgRole: orgRole,
+        discipline: data.discipline || '',
+        email: (data.email || '').trim(), phone: (data.phone || '').trim(),
+        notifyEmail: data.notifyEmail !== false, notifyWhatsapp: !!(data.phone && data.notifyWhatsapp)
+      };
+      if (user.role === 'contractor') {
+        member.role = 'contractor';
+        member.contractorId = user.contractorId; // جهته فقط — لا يختار مقاولاً آخر
+      } else {
+        member.role = 'consultant';
+        if (user.projectIds && user.projectIds.length) member.projectIds = user.projectIds.slice();
+      }
+      const plain = data.password || genPassword();
+      if (pwd.hash) Object.assign(member, pwd.hash(plain));
+      else member.password = plain;
+      db.users.push(member);
+      audit(user, 'create', 'إضافة عضو فريق: ' + name + ' (' + orgRole + (member.discipline ? '/' + member.discipline : '') + ')');
+      persist();
+      return Object.assign(stripPassword(member), { password: plain }); // تُعرض مرة واحدة فقط
+    }
+
     function createItem(user, collection, data) {
+      if (collection === 'users' && isTeamMemberCreate(user, data)) return createTeamMember(user, data);
       assertCanCreate(user, collection);
       // مدير المشروع دور مقصور دائماً على مشروع واحد بالتصميم — يُرفَض إنشاؤه بلا مشروع محدَّد
       // (وإلا فسيصبح بلا نطاق ويرى كل المشاريع، عكس الغرض من الدور تماماً)
@@ -1943,10 +2044,19 @@ textarea.inp { resize: vertical; min-height: 80px; }
           }
         });
       }
+      // عضو داخلي (مهندس/DC/حاسب كميات): كل تقديم اعتماد يُنشأ كـ«مسودة داخلية» لا تصل الطرف الآخر —
+      // الإرسال الخارجي حصري لمدير المشروع عبر submitDraft. يبقى التقديم ظاهراً لفريق الجهة فقط.
+      if (isInternalMember(user) && APPROVAL_COLLECTIONS.indexOf(collection) !== -1) {
+        item.status = 'draft';
+        item.draftBy = user.id;
+        item.draftByName = user.name;
+        if (!item.discipline && user.discipline) item.discipline = user.discipline;
+        if (item.history && item.history.length) item.history[0].status = 'draft';
+      }
       db[collection] = db[collection] || []; // احتياط لأي مجموعة جديدة لم تُهيَّأ صراحةً في seed-data.js
       db[collection].push(item);
-      // إشعار المكتب الفني بكل تقديم جديد من مقاول
-      if (user.role === 'contractor' &&
+      // إشعار المكتب الفني بكل تقديم جديد من مقاول — عدا المسودات الداخلية التي لم تُرسل بعد
+      if (user.role === 'contractor' && item.status !== 'draft' &&
           (APPROVAL_COLLECTIONS.indexOf(collection) !== -1 || collection === 'rfis' || collection === 'rfps')) {
         pushNotification({ role: 'consultant' }, 'submit',
           '📥 تقديم جديد: ' + labelOf(collection, item) + ' — من ' + user.name, collection, item.id);
@@ -2042,6 +2152,22 @@ textarea.inp { resize: vertical; min-height: 80px; }
     }
 
     function deleteItem(user, collection, id) {
+      // مدير المشروع يحذف أعضاء فريقه الداخليين فقط (نفس جهته) — مسار لامركزي بموازاة الأدمن/ممثل المالك
+      if (collection === 'users' && !isInternalMember(user)) {
+        const target = (db.users || []).find(function (x) { return x.id === id; });
+        if (target && isInternalMember(target)) {
+          const sameOrg =
+            (user.role === 'contractor' && target.role === 'contractor' && target.contractorId === user.contractorId) ||
+            ((user.role === 'consultant' || user.role === 'project_manager') && target.role === 'consultant');
+          if (sameOrg) {
+            const idx = db.users.findIndex(function (x) { return x.id === id; });
+            audit(user, 'delete', labelOf('users', db.users[idx]));
+            db.users.splice(idx, 1);
+            persist();
+            return { ok: true };
+          }
+        }
+      }
       const broadDelete = BROAD_DELETE_COLLECTIONS.indexOf(collection) !== -1 && BROAD_DELETE_ROLES.indexOf(user.role) !== -1;
       const narrowDelete = user.role === 'admin' || (user.role === 'owner_rep' && collection === 'users');
       if (!broadDelete && !narrowDelete) {
@@ -2068,12 +2194,17 @@ textarea.inp { resize: vertical; min-height: 80px; }
       const isReviewer = user.role === 'consultant' || user.role === 'project_manager' || user.role === 'admin';
       const isOwnerRep = user.role === 'owner_rep';
       const baseline = BASELINE_COLLECTIONS.indexOf(collection) !== -1;
+      // حوكمة الفريق: القرار الخارجي حصري لمدير المشروع — العضو الداخلي (مهندس/DC/حاسب كميات)
+      // يسجّل توصية داخلية عبر internalReview، ولا يصدر قراراً خارجياً يصل المقاول/المالك أبداً
+      if (isInternalMember(user)) throw err('القرار الخارجي صلاحية مدير المشروع فقط — سجّل توصيتك الداخلية عبر «توصية الفريق»', 403);
       // ممثل المالك يشارك في اعتماد تعديلات خط الأساس فقط (جدول الكميات/الجدول الزمني)
       if (!isReviewer && !(isOwnerRep && baseline)) throw err('قرار الاعتماد صلاحية الاستشاري', 403);
       if (APPROVAL_COLLECTIONS.indexOf(collection) === -1) throw err('هذه المجموعة ليست ضمن دورة الاعتماد', 400);
       if (['approved', 'approved_notes', 'rejected'].indexOf(status) === -1) throw err('حالة غير صالحة', 400);
       const item = db[collection].find(function (x) { return x.id === id; });
       if (!item) throw err('الطلب غير موجود', 404);
+      // مسودة داخلية لم تُرسل بعد — لا تقبل قراراً خارجياً حتى يرسلها مدير مشروع الطرف الآخر
+      if (item.status === 'draft') throw err('هذا التقديم مسودة داخلية لم تُرسَل بعد', 400);
       if (!item.history) item.history = [];
       if (!item.reviewStartDate) item.reviewStartDate = item.date;
 
@@ -2240,6 +2371,100 @@ textarea.inp { resize: vertical; min-height: 80px; }
       pushNotification({ role: 'consultant' }, 'resubmit',
         '🔄 أُعيد التقديم بنسخة معدلة: ' + labelOf(collection, item) + ' — من ' + user.name, collection, item.id);
       audit(user, 'update', 'إعادة تقديم نسخة معدلة — ' + labelOf(collection, item));
+      persist();
+      return item;
+    }
+
+    /** وسم توصية مقروء */
+    function recLabel(rec) {
+      return rec === 'approve' ? 'يوصي بالاعتماد' : rec === 'approve_notes' ? 'اعتماد مع ملاحظات' : 'يوصي بالإرجاع';
+    }
+
+    /**
+     * توجيه داخلي: مدير مشروع الاستشاري يُسند تقديماً (قيد المراجعة الخارجية) لمهندس التخصص المختص
+     * داخل فريقه ليراجعه فنياً ويعطي توصيته. لا يغيّر الحالة الخارجية (تبقى pending) ولا يصل المقاول.
+     * opts: { collection, id, assignedTo (userId), discipline? }
+     */
+    function assignSubmittal(user, opts) {
+      const collection = opts.collection, id = opts.id;
+      if (APPROVAL_COLLECTIONS.indexOf(collection) === -1) throw err('هذه المجموعة ليست ضمن دورة الاعتماد', 400);
+      if (isInternalMember(user) || ['consultant', 'project_manager', 'admin'].indexOf(user.role) === -1) {
+        throw err('التوجيه الداخلي صلاحية مدير مشروع الاستشاري', 403);
+      }
+      const item = (db[collection] || []).find(function (x) { return x.id === id; });
+      if (!item) throw err('الطلب غير موجود', 404);
+      if (item.status === 'draft') throw err('لا يمكن توجيه مسودة لم تُرسَل بعد', 400);
+      const eng = (db.users || []).find(function (u) { return u.id === opts.assignedTo; });
+      if (!eng || eng.role !== 'consultant' || !isInternalMember(eng)) throw err('اختر مهندساً داخلياً من فريق الاستشاري', 400);
+      item.assignedTo = eng.id;
+      item.assignedToName = eng.name;
+      item.assignedDiscipline = opts.discipline || eng.discipline || '';
+      item.assignedBy = user.name;
+      item.assignedDate = todayStr();
+      item.internalReview = null; // توصية جديدة ستُسجَّل بعد التوجيه
+      item.internalHistory = item.internalHistory || [];
+      item.internalHistory.push({ action: 'assign', by: user.name, to: eng.name, discipline: item.assignedDiscipline, date: todayStr() });
+      pushNotification({ userId: eng.id }, 'assign',
+        '🧭 أُسند إليك للمراجعة الفنية: ' + labelOf(collection, item) + ' — من ' + user.name, collection, item.id);
+      audit(user, 'assign', 'توجيه داخلي لـ' + eng.name + ' — ' + labelOf(collection, item));
+      persist();
+      return item;
+    }
+
+    /**
+     * توصية داخلية: عضو الفريق (مهندس التخصص غالباً) يسجّل توصيته على تقديم أُسند إليه. تصل مدير
+     * المشروع فقط، ولا تغيّر الحالة الخارجية ولا تصل الطرف الآخر. المدير وحده يصدر القرار النهائي.
+     * opts: { collection, id, recommendation (approve|approve_notes|reject), notes? }
+     */
+    function internalReview(user, opts) {
+      const collection = opts.collection, id = opts.id, rec = opts.recommendation;
+      if (APPROVAL_COLLECTIONS.indexOf(collection) === -1) throw err('هذه المجموعة ليست ضمن دورة الاعتماد', 400);
+      if (!isInternalMember(user)) throw err('التوصية الداخلية خاصة بأعضاء الفريق — المدير يصدر القرار الخارجي مباشرة', 403);
+      if (['approve', 'approve_notes', 'reject'].indexOf(rec) === -1) throw err('توصية غير صالحة', 400);
+      const item = (db[collection] || []).find(function (x) { return x.id === id; });
+      if (!item) throw err('الطلب غير موجود', 404);
+      item.internalReview = { recommendation: rec, notes: opts.notes || '', by: user.name, byId: user.id, discipline: user.discipline || '', date: todayStr() };
+      item.internalHistory = item.internalHistory || [];
+      item.internalHistory.push({ action: 'recommend', by: user.name, recommendation: rec, notes: opts.notes || '', date: todayStr() });
+      // تصل مدير مشروع الجهة: الاستشاري عبر دور consultant؛ المقاول عبر contractorId
+      if (user.role === 'consultant') {
+        pushNotification({ role: 'consultant' }, 'recommend',
+          '🧪 توصية فنية من ' + user.name + ' على ' + labelOf(collection, item) + ': ' + recLabel(rec), collection, item.id);
+      } else if (user.role === 'contractor' && user.contractorId) {
+        pushNotification({ contractorId: user.contractorId }, 'recommend',
+          '🧪 توصية داخلية من ' + user.name + ' على ' + labelOf(collection, item), collection, item.id);
+      }
+      audit(user, 'recommend', 'توصية داخلية (' + rec + ') — ' + labelOf(collection, item));
+      persist();
+      return item;
+    }
+
+    /**
+     * إرسال خارجي: مدير المشروع يحوّل مسودة داخلية جهّزها أحد أعضاء فريقه إلى تقديم رسمي يصل الطرف
+     * الآخر (يصبح pending لدى المراجع). حصري لمدير المشروع — العضو الداخلي لا يرسل خارجياً.
+     * opts: { collection, id, file? }
+     */
+    function submitDraft(user, opts) {
+      const collection = opts.collection, id = opts.id;
+      if (APPROVAL_COLLECTIONS.indexOf(collection) === -1) throw err('هذه المجموعة ليست ضمن دورة الاعتماد', 400);
+      if (isInternalMember(user)) throw err('الإرسال الخارجي صلاحية مدير المشروع فقط', 403);
+      if (['contractor', 'consultant', 'project_manager', 'admin'].indexOf(user.role) === -1) throw err('غير مصرح بالإرسال', 403);
+      const item = (db[collection] || []).find(function (x) { return x.id === id; });
+      if (!item) throw err('المسودة غير موجودة', 404);
+      if (item.status !== 'draft') throw err('هذا التقديم ليس مسودة — تم إرساله سابقاً', 400);
+      // المدير يرسل فقط مسودات جهته (المقاول مقيَّد بمقاوله)
+      if (user.role === 'contractor' && item.contractorId !== user.contractorId) throw err('لا تملك صلاحية إرسال هذه المسودة', 403);
+      if (opts.file) item.file = opts.file;
+      item.status = 'pending';
+      item.date = todayStr();
+      item.submittedBy = user.name;
+      item.history = item.history || [];
+      item.history.push({ status: 'submitted', by: user.name, role: user.role, date: todayStr(), notes: item.draftByName ? 'جهّزها: ' + item.draftByName : '' });
+      if (user.role === 'contractor') {
+        pushNotification({ role: 'consultant' }, 'submit',
+          '📥 تقديم جديد: ' + labelOf(collection, item) + ' — من ' + user.name + (item.draftByName ? ' (إعداد ' + item.draftByName + ')' : ''), collection, item.id);
+      }
+      audit(user, 'submit', 'إرسال خارجي — ' + labelOf(collection, item));
       persist();
       return item;
     }
@@ -2751,6 +2976,10 @@ textarea.inp { resize: vertical; min-height: 80px; }
       deleteItem: deleteItem,
       review: review,
       resubmit: resubmit,
+      assignSubmittal: assignSubmittal,
+      internalReview: internalReview,
+      submitDraft: submitDraft,
+      isInternalMember: isInternalMember,
       markNotificationsRead: markNotificationsRead,
       updateProfile: updateProfile,
       myProfile: myProfile,
@@ -3072,6 +3301,9 @@ textarea.inp { resize: vertical; min-height: 80px; }
     if (m && method === 'DELETE') return c.deleteItem(demoUser, m[1], m[2]);
     if (path === '/api/actions/review') return c.review(demoUser, body);
     if (path === '/api/actions/resubmit') return c.resubmit(demoUser, body);
+    if (path === '/api/actions/assign-submittal') return c.assignSubmittal(demoUser, body);
+    if (path === '/api/actions/internal-review') return c.internalReview(demoUser, body);
+    if (path === '/api/actions/submit-draft') return c.submitDraft(demoUser, body);
     if (path === '/api/actions/notify-read') return c.markNotificationsRead(demoUser);
     if (path === '/api/actions/profile') return c.updateProfile(demoUser, body);
     if (path === '/api/actions/record-health') return c.recordHealthSnapshot(demoUser, body);
@@ -3130,6 +3362,9 @@ textarea.inp { resize: vertical; min-height: 80px; }
     update(collection, id, patch) { return call('/api/collections/' + collection + '/' + id, 'PUT', patch); },
     remove(collection, id) { return call('/api/collections/' + collection + '/' + id, 'DELETE'); },
     review(opts) { return call('/api/actions/review', 'POST', opts); },
+    assignSubmittal(opts) { return call('/api/actions/assign-submittal', 'POST', opts); },
+    internalReview(opts) { return call('/api/actions/internal-review', 'POST', opts); },
+    submitDraft(opts) { return call('/api/actions/submit-draft', 'POST', opts); },
     addContractor(p) { return call('/api/actions/add-contractor', 'POST', p); },
     deleteContractor(id) { return call('/api/actions/delete-contractor', 'POST', { id: id }); },
     addProject(p) { return call('/api/actions/add-project', 'POST', p); },
@@ -5768,6 +6003,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
      فيبقى المعنى واضحاً لمن لا يميّز الأحمر عن الأخضر (~1 من 12) وعند الطباعة أبيض/أسود. */
   const STATUS = {
     // دورة الاعتماد / المعاملات
+    draft: ['مسودة داخلية', 'p-muted', '✎'],
     pending: ['قيد المراجعة', 'p-info', '●'],
     under_review: ['قيد المراجعة', 'p-info', '●'],
     approved: ['معتمد', 'p-ok', '✓'],
@@ -7471,6 +7707,31 @@ textarea.inp { resize: vertical; min-height: 80px; }
   ];
   /** هل يملك المستخدم الحالي صلاحية تعديل/إدارة عامة (ليست خاصة بمقاول) */
   function canManage(ctx) { return MANAGE_ROLES.indexOf(ctx.U.role) !== -1; }
+
+  // ====== حوكمة الفريق (واجهة) — مطابقة لـ shared/api-core.js ======
+  const INTERNAL_ORG_ROLES = ['engineer', 'dc', 'qs'];
+  const ORG_ROLE_META = {
+    pm:       { ar: 'مدير المشروع', en: 'Project Manager', icon: '👔' },
+    engineer: { ar: 'مهندس تخصص',   en: 'Discipline Engineer', icon: '🧑‍🔧' },
+    dc:       { ar: 'مراقب وثائق',  en: 'Document Controller', icon: '🗂️' },
+    qs:       { ar: 'حاسب كميات',   en: 'Quantity Surveyor', icon: '🧮' }
+  };
+  function isInternalMember(u) { return !!u && INTERNAL_ORG_ROLES.indexOf(u.orgRole) !== -1; }
+  /** مدير مشروع جهته (المخوَّل بالإرسال/القرار الخارجي) — يشمل حسابات الجهة القديمة بلا orgRole */
+  function isOrgPM(ctx) {
+    const u = ctx.U; if (!u) return false;
+    return (u.role === 'consultant' || u.role === 'project_manager' || u.role === 'contractor') && !isInternalMember(u);
+  }
+  function orgRoleLabel(orgRole) {
+    const m = ORG_ROLE_META[orgRole]; if (!m) return '';
+    return m.icon + ' ' + (I18n.getLang && I18n.getLang() === 'en' ? m.en : m.ar);
+  }
+  /** أعضاء فريق المستخدم الحالي (نفس الجهة) */
+  function myTeam(ctx) {
+    const u = ctx.U;
+    if (u.role === 'contractor') return (ctx.S.users || []).filter(function (x) { return x.role === 'contractor' && x.contractorId === u.contractorId; });
+    return (ctx.S.users || []).filter(function (x) { return x.role === 'consultant'; });
+  }
   /** هل يُظهَر زر الحذف لهذا المستخدم على هذه المجموعة — يطابق قاعدة الخادم تماماً */
   function canDelete(ctx, collection) {
     if (ctx.U.role === 'admin') return true;
@@ -7542,6 +7803,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
     thresholds: thresholdsOf, DEFAULT_THRESHOLDS: DEFAULT_THRESHOLDS,
     summarize: summarize, STATUS: STATUS, esc: esc, att: att,
     canManage: canManage, canDelete: canDelete, openGenericEdit: openGenericEdit, genericDelete: genericDelete,
+    isInternalMember: isInternalMember, isOrgPM: isOrgPM, orgRoleLabel: orgRoleLabel, myTeam: myTeam, ORG_ROLE_META: ORG_ROLE_META, INTERNAL_ORG_ROLES: INTERNAL_ORG_ROLES,
     CITY_COORDS: CITY_COORDS, projectLatLng: projectLatLng, mapStatus: mapStatus,
     projectsMapHtml: projectsMapHtml, wireProjectsMap: wireProjectsMap,
     ZONE_NAMES: ZONES.map(function (z) { return z.name; }),
@@ -7562,6 +7824,52 @@ textarea.inp { resize: vertical; min-height: 80px; }
   const esc = VS.esc, pill = VS.pill, money = VS.money, toast = VS.toast, modal = VS.modal, discOf = VS.discOf;
 
   I18n.registerDict({
+    // ============ حوكمة الفريق (الأدوار الفرعية + التوجيه الداخلي) ============
+    'مسودة داخلية': 'Internal draft',
+    'فريق العمل': 'Team',
+    'المكتب الاستشاري': 'Consultant Office',
+    'مدير المشروع': 'Project Manager',
+    'مهندس تخصص': 'Discipline Engineer',
+    'مراقب وثائق': 'Document Controller',
+    'حاسب كميات': 'Quantity Surveyor',
+    '🔒 حوكمة الإرسال: أعضاء الفريق الداخليون يراجعون ويجهّزون ضمن تخصصهم فقط، ولا يرسلون أي شيء للطرف الآخر مباشرةً — الإرسال والقرار الخارجي حصري لمدير المشروع.':
+      '🔒 Send governance: internal team members review and prepare within their discipline only, and never send anything to the other party directly — external sending and decisions are exclusive to the Project Manager.',
+    'أعضاء الفريق': 'Team members',
+    'عضو': 'member(s)',
+    'الدور الوظيفي': 'Position',
+    'الإرسال الخارجي': 'External sending',
+    'يرسل خارجياً': 'Can send externally',
+    'داخلي فقط': 'Internal only',
+    'لا يوجد أعضاء فريق بعد': 'No team members yet',
+    'إضافة عضو فريق': 'Add team member',
+    'إنشاء العضو وتسليم بياناته': 'Create member & hand over credentials',
+    'حذف هذا العضو؟': 'Delete this member?',
+    'حُذف العضو': 'Member deleted',
+    // التوجيه الداخلي والتوصية الفنية
+    'توجيه': 'Route',
+    'توصية الفريق': 'Team recommendation',
+    'توجيه داخلي للمراجعة الفنية': 'Internal routing for technical review',
+    'يُراجع المهندس التقديم فنياً ويعطي توصيته لك — لا يصل المقاول. القرار النهائي يبقى بيدك.':
+      'The engineer reviews the submittal technically and gives you their recommendation — it does not reach the contractor. The final decision stays with you.',
+    'المهندس المختص': 'Specialist engineer',
+    'لا يوجد مهندسون في فريقك بعد — أضِفهم من «فريق العمل»': 'No engineers in your team yet — add them from "Team"',
+    'تم التوجيه وإشعار المهندس': 'Routed and engineer notified',
+    'توصية فنية للفريق': 'Technical recommendation to the team',
+    'توصيتك تصل مدير المشروع فقط — هو من يصدر القرار الرسمي للمقاول. لا ترسل شيئاً خارجياً مباشرةً.':
+      'Your recommendation reaches the Project Manager only — they issue the official decision to the contractor. Do not send anything externally yourself.',
+    'التوصية': 'Recommendation',
+    'يوصى بالاعتماد': 'Recommend approval',
+    'يوصى بالإرجاع للمقاول': 'Recommend return to contractor',
+    'ملاحظات فنية': 'Technical notes',
+    'اكتب ملاحظاتك الفنية لمدير المشروع...': 'Write your technical notes for the Project Manager...',
+    'إرسال التوصية للمدير': 'Send recommendation to the manager',
+    'سُجّلت توصيتك وأُشعر مدير المشروع': 'Your recommendation was recorded and the Project Manager notified',
+    'موجّه إلى ': 'Routed to ',
+    'يوصي بالاعتماد': 'Recommends approval',
+    'يوصي بالإرجاع': 'Recommends return',
+    'إرسال خارجي': 'Send externally',
+    'إرسال هذه المسودة رسمياً للطرف الآخر؟ بعد الإرسال لا يمكن التراجع.': 'Officially send this draft to the other party? This cannot be undone.',
+    'أُرسل التقديم رسمياً وأُشعر الاستشاري': 'Submittal officially sent and the consultant notified',
     // ============ التسليم والإغلاق (Handover) ============
     'شهادة تسليم ابتدائية': 'Preliminary Handover Certificate',
     'شهادة تسليم نهائية': 'Final Handover Certificate',
@@ -8250,8 +8558,29 @@ textarea.inp { resize: vertical; min-height: 80px; }
   // ============ صفحة اعتمادات الاستشاري ============
   const apprState = { tab: 'shopDrawings' };
 
+  // وسم التوصية الداخلية للعرض
+  function recLabelUi(rec) {
+    return rec === 'approve' ? '✅ ' + I18n.t('يوصي بالاعتماد')
+      : rec === 'approve_notes' ? '📝 ' + I18n.t('اعتماد مع ملاحظات')
+      : '↩ ' + I18n.t('يوصي بالإرجاع');
+  }
+  // سطر حالة التوجيه/التوصية الداخلية (يظهر لفريق الاستشاري فقط — الخادم يحجبه عن المقاول)
+  function routingInfo(ctx, it) {
+    let h = '';
+    if (it.assignedToName) {
+      const d = it.assignedDiscipline ? discOf(ctx, it.assignedDiscipline) : null;
+      h += '<div class="small" style="color:var(--accent2)">🧭 ' + I18n.t('موجّه إلى ') + esc(it.assignedToName) + (d ? ' · ' + d.icon + ' ' + esc(I18n.t(d.name)) : '') + '</div>';
+    }
+    if (it.internalReview) {
+      h += '<div class="small muted">🧪 ' + recLabelUi(it.internalReview.recommendation) + ' — ' + esc(it.internalReview.by) + (it.internalReview.notes ? ' · ' + esc(it.internalReview.notes) : '') + '</div>';
+    }
+    return h;
+  }
+
   function renderApprovals(el, ctx) {
     const tab = apprState.tab;
+    const internal = VS.isInternalMember(ctx.U);
+    const canAssign = !internal && ['consultant', 'project_manager', 'admin'].indexOf(ctx.U.role) !== -1;
     const items = (ctx.S[tab] || []).slice().sort(function (a, b) {
       return (a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1);
     });
@@ -8283,11 +8612,14 @@ textarea.inp { resize: vertical; min-height: 80px; }
             '<td class="small muted num">' + esc(it.date) + '</td>' +
             '<td>' + pill(it.status) + '</td>' +
             '<td class="small" style="max-width:220px">' + (it.notes ? esc(it.notes) : '<span class="muted">—</span>') +
-            (it.signature ? '<div class="sig">✍️ ' + esc(it.signature) + ' · ' + esc(it.signDate) + '</div>' : '') + '</td>' +
+            (it.signature ? '<div class="sig">✍️ ' + esc(it.signature) + ' · ' + esc(it.signDate) + '</div>' : '') +
+            routingInfo(ctx, it) + '</td>' +
             '<td><div class="flex" style="gap:6px;flex-wrap:wrap">' + window.DrawingViewer.btn(it) +
-            (it.status === 'pending' ? '<button class="btn sm" data-review="' + it.id + '">' + I18n.t('مراجعة وقرار') + '</button>' : '') +
-            (VS.canManage(ctx) ? '<button class="btn ghost sm" data-arv-edit="' + it.id + '">✏️</button>' : '') +
-            (VS.canDelete(ctx, tab) ? '<button class="btn danger sm" data-arv-del="' + it.id + '">🗑️</button>' : '') +
+            (it.status === 'pending' && canAssign ? '<button class="btn ghost sm" data-assign="' + it.id + '">🧭 ' + I18n.t('توجيه') + '</button>' : '') +
+            (it.status === 'pending' && internal ? '<button class="btn sm" data-irev="' + it.id + '">🧪 ' + I18n.t('توصية الفريق') + '</button>' : '') +
+            (it.status === 'pending' && !internal ? '<button class="btn sm" data-review="' + it.id + '">' + I18n.t('مراجعة وقرار') + '</button>' : '') +
+            (VS.canManage(ctx) && !internal ? '<button class="btn ghost sm" data-arv-edit="' + it.id + '">✏️</button>' : '') +
+            (VS.canDelete(ctx, tab) && !internal ? '<button class="btn danger sm" data-arv-del="' + it.id + '">🗑️</button>' : '') +
             '</div></td>' +
             '</tr>';
         }).join('') + '</tbody></table></div>'
@@ -8301,6 +8633,18 @@ textarea.inp { resize: vertical; min-height: 80px; }
       b.addEventListener('click', function () {
         const it = items.find(function (x) { return x.id === b.getAttribute('data-review'); });
         openReviewModal(ctx, tab, it);
+      });
+    });
+    el.querySelectorAll('[data-assign]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const it = items.find(function (x) { return x.id === b.getAttribute('data-assign'); });
+        openAssignModal(ctx, tab, it);
+      });
+    });
+    el.querySelectorAll('[data-irev]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const it = items.find(function (x) { return x.id === b.getAttribute('data-irev'); });
+        openInternalReviewModal(ctx, tab, it);
       });
     });
     // فتح المخطط للترميز والاعتماد/الإرجاع من داخل العارض
@@ -8446,6 +8790,64 @@ textarea.inp { resize: vertical; min-height: 80px; }
         });
         m.remove();
         toast(I18n.t('✅ تم تسجيل القرار وتوقيعه وإشعار المقاول'));
+        ctx.refresh();
+      } catch (e) { toast(e.message, true); }
+    });
+  }
+
+  /** توجيه داخلي: مدير مشروع الاستشاري يُسند التقديم لمهندس التخصص المختص داخل فريقه */
+  function openAssignModal(ctx, collection, it) {
+    const engineers = (ctx.S.users || []).filter(function (u) {
+      return u.role === 'consultant' && VS.INTERNAL_ORG_ROLES.indexOf(u.orgRole) !== -1;
+    });
+    if (!engineers.length) {
+      toast(I18n.t('لا يوجد مهندسون في فريقك بعد — أضِفهم من «فريق العمل»'), true);
+      return;
+    }
+    const m = modal(
+      '<h3>🧭 ' + I18n.t('توجيه داخلي للمراجعة الفنية') + '</h3>' +
+      '<div class="m-sub">' + esc(it.ref || '') + ' · ' + esc(it.title || '') + '</div>' +
+      '<div class="small muted" style="margin:6px 0 10px">' + I18n.t('يُراجع المهندس التقديم فنياً ويعطي توصيته لك — لا يصل المقاول. القرار النهائي يبقى بيدك.') + '</div>' +
+      '<label class="fl">' + I18n.t('المهندس المختص') + '</label><select class="inp" id="as-eng">' +
+      engineers.map(function (u) {
+        const d = u.discipline ? discOf(ctx, u.discipline) : null;
+        return '<option value="' + u.id + '">' + esc(u.name) + (d ? ' — ' + d.icon + ' ' + esc(I18n.t(d.name)) : '') + '</option>';
+      }).join('') + '</select>' +
+      '<div class="m-actions"><button class="btn" id="as-ok">' + I18n.t('توجيه') + '</button><button class="btn mutedb" id="as-cancel">' + I18n.t('إلغاء') + '</button></div>'
+    );
+    m.querySelector('#as-cancel').addEventListener('click', function () { m.remove(); });
+    m.querySelector('#as-ok').addEventListener('click', async function () {
+      const engId = m.querySelector('#as-eng').value;
+      const eng = engineers.find(function (u) { return u.id === engId; });
+      try {
+        await Api.assignSubmittal({ collection: collection, id: it.id, assignedTo: engId, discipline: eng && eng.discipline });
+        m.remove();
+        toast('✅ ' + I18n.t('تم التوجيه وإشعار المهندس'));
+        ctx.refresh();
+      } catch (e) { toast(e.message, true); }
+    });
+  }
+
+  /** توصية داخلية: مهندس التخصص يسجّل توصيته لمدير المشروع (لا تصل الطرف الآخر) */
+  function openInternalReviewModal(ctx, collection, it) {
+    const m = modal(
+      '<h3>🧪 ' + I18n.t('توصية فنية للفريق') + '</h3>' +
+      '<div class="m-sub">' + esc(it.ref || '') + ' · ' + esc(it.title || '') + '</div>' +
+      '<div class="small muted" style="margin:6px 0 10px">' + I18n.t('توصيتك تصل مدير المشروع فقط — هو من يصدر القرار الرسمي للمقاول. لا ترسل شيئاً خارجياً مباشرةً.') + '</div>' +
+      attachmentBlock(it.file) +
+      '<label class="fl">' + I18n.t('التوصية') + '</label><select class="inp" id="ir-rec">' +
+      '<option value="approve">✅ ' + I18n.t('يوصى بالاعتماد') + '</option>' +
+      '<option value="approve_notes">📝 ' + I18n.t('اعتماد مع ملاحظات') + '</option>' +
+      '<option value="reject">↩ ' + I18n.t('يوصى بالإرجاع للمقاول') + '</option></select>' +
+      '<label class="fl">' + I18n.t('ملاحظات فنية') + '</label><textarea class="inp" id="ir-notes" placeholder="' + I18n.t('اكتب ملاحظاتك الفنية لمدير المشروع...') + '"></textarea>' +
+      '<div class="m-actions"><button class="btn" id="ir-ok">' + I18n.t('إرسال التوصية للمدير') + '</button><button class="btn mutedb" id="ir-cancel">' + I18n.t('إلغاء') + '</button></div>'
+    );
+    m.querySelector('#ir-cancel').addEventListener('click', function () { m.remove(); });
+    m.querySelector('#ir-ok').addEventListener('click', async function () {
+      try {
+        await Api.internalReview({ collection: collection, id: it.id, recommendation: m.querySelector('#ir-rec').value, notes: m.querySelector('#ir-notes').value });
+        m.remove();
+        toast('✅ ' + I18n.t('سُجّلت توصيتك وأُشعر مدير المشروع'));
         ctx.refresh();
       } catch (e) { toast(e.message, true); }
     });
@@ -9253,6 +9655,104 @@ textarea.inp { resize: vertical; min-height: 80px; }
     });
     el.querySelectorAll('[data-edit-u]').forEach(function (b) {
       b.addEventListener('click', function () { openEditUser(ctx, b.getAttribute('data-edit-u')); });
+    });
+  }
+
+  // ============ فريق العمل (يديره مدير مشروع الجهة: استشاري/مقاول) ============
+  // كل جهة فريق داخلي: مدير المشروع (يرسل خارجياً) + مهندسو تخصص/مراقب وثائق/حاسب كميات (داخليون).
+  function renderTeam(el, ctx) {
+    const U = ctx.U;
+    const isPM = VS.isOrgPM(ctx);
+    const isContractor = U.role === 'contractor';
+    const team = VS.myTeam(ctx).slice().sort(function (a, b) {
+      return (a.orgRole === 'pm' ? 0 : 1) - (b.orgRole === 'pm' ? 0 : 1);
+    });
+    const orgName = isContractor
+      ? ((ctx.S.contractors || []).find(function (c) { return c.id === U.contractorId; }) || {}).name || U.name
+      : I18n.t('المكتب الاستشاري');
+    const discs = (ctx.S.projects[0] && ctx.S.projects[0].disciplines) || [];
+    // الأدوار الفرعية المتاحة للإضافة بحسب الجهة
+    const addable = isContractor ? ['engineer', 'qs', 'dc'] : ['engineer', 'dc'];
+
+    el.innerHTML =
+      '<div class="card mb"><h3>👥 ' + I18n.t('فريق العمل') + ' — <span style="color:var(--accent2)">' + esc(orgName) + '</span></h3>' +
+      '<div class="small muted" style="line-height:1.9">' +
+      '🔒 ' + I18n.t('حوكمة الإرسال: أعضاء الفريق الداخليون يراجعون ويجهّزون ضمن تخصصهم فقط، ولا يرسلون أي شيء للطرف الآخر مباشرةً — الإرسال والقرار الخارجي حصري لمدير المشروع.') +
+      '</div></div>' +
+
+      '<div class="grid" style="grid-template-columns:' + (isPM ? '1.4fr 1fr' : '1fr') + '">' +
+      '<div class="card"><h3>🧩 ' + I18n.t('أعضاء الفريق') + ' <span class="hint">' + team.length + ' ' + I18n.t('عضو') + '</span></h3>' +
+      (team.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+        '<th>' + I18n.t('الاسم') + '</th><th>' + I18n.t('اسم المستخدم') + '</th><th>' + I18n.t('الدور الوظيفي') + '</th><th>' + I18n.t('التخصص') + '</th><th>' + I18n.t('الإرسال الخارجي') + '</th>' + (isPM ? '<th></th>' : '') + '</tr></thead><tbody>' +
+        team.map(function (u) {
+          const d = u.discipline ? discOf(ctx, u.discipline) : null;
+          const sends = (VS.INTERNAL_ORG_ROLES.indexOf(u.orgRole) === -1);
+          return '<tr><td><b>' + esc(u.name) + '</b></td><td class="num small">' + esc(u.username) + '</td>' +
+            '<td><span class="pill ' + (u.orgRole === 'pm' ? 'p-ok' : 'p-info') + '">' + esc(VS.orgRoleLabel(u.orgRole || 'pm')) + '</span></td>' +
+            '<td class="small">' + (d ? d.icon + ' ' + esc(I18n.t(d.name)) : '<span class="muted">—</span>') + '</td>' +
+            '<td class="small">' + (sends ? '<span class="pill p-ok" style="font-size:10px">✅ ' + I18n.t('يرسل خارجياً') + '</span>' : '<span class="pill p-muted" style="font-size:10px">🔒 ' + I18n.t('داخلي فقط') + '</span>') + '</td>' +
+            (isPM ? '<td>' + (u.id !== U.id && u.orgRole !== 'pm' ? '<button class="btn danger sm" data-tdel="' + u.id + '">' + I18n.t('حذف') + '</button>' : '') + '</td>' : '') +
+            '</tr>';
+        }).join('') + '</tbody></table></div>'
+        : '<div class="empty"><div class="e-ico">👥</div>' + I18n.t('لا يوجد أعضاء فريق بعد') + '</div>') +
+      '</div>' +
+
+      (isPM ?
+      '<div class="card"><h3>➕ ' + I18n.t('إضافة عضو فريق') + '</h3>' +
+      '<label class="fl">' + I18n.t('الدور الوظيفي') + '</label><select class="inp" id="tm-role">' +
+      addable.map(function (r) { return '<option value="' + r + '">' + VS.orgRoleLabel(r) + '</option>'; }).join('') + '</select>' +
+      '<div id="tm-disc-box"><label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="tm-disc">' +
+      discs.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') + '</select></div>' +
+      '<label class="fl">' + I18n.t('الاسم الكامل') + '</label><input class="inp" id="tm-name" placeholder="' + I18n.t('م. فلان الفلاني') + '">' +
+      '<label class="fl">' + I18n.t('اسم المستخدم') + '</label><input class="inp num" id="tm-user" dir="ltr" placeholder="username">' +
+      '<label class="fl">' + I18n.t('كلمة المرور (اتركها فارغة للتوليد التلقائي)') + '</label><input class="inp num" id="tm-pass" dir="ltr" placeholder="••••••••">' +
+      '<div class="grid g2"><div><label class="fl">' + I18n.t('البريد الإلكتروني (للإشعارات)') + '</label><input class="inp num" id="tm-email" type="email" dir="ltr" placeholder="you@company.com"></div>' +
+      '<div><label class="fl">' + I18n.t('الجوال (واتساب)') + '</label><input class="inp num" id="tm-phone" dir="ltr" placeholder="05xxxxxxxx"></div></div>' +
+      '<div class="m-actions"><button class="btn block" id="tm-save">' + I18n.t('إنشاء العضو وتسليم بياناته') + '</button></div>' +
+      '</div>' : '') +
+      '</div>';
+
+    if (!isPM) return;
+
+    const roleSel = el.querySelector('#tm-role');
+    const discBox = el.querySelector('#tm-disc-box');
+    function syncDisc() { discBox.style.display = (roleSel.value === 'engineer') ? '' : 'none'; }
+    syncDisc();
+    roleSel.addEventListener('change', syncDisc);
+
+    el.querySelector('#tm-save').addEventListener('click', async function () {
+      const orgRole = roleSel.value;
+      const name = el.querySelector('#tm-name').value.trim();
+      const username = el.querySelector('#tm-user').value.trim();
+      if (!name || !username) { toast(I18n.t('أدخل الاسم واسم المستخدم'), true); return; }
+      const phone = el.querySelector('#tm-phone').value.trim();
+      const data = {
+        orgRole: orgRole,
+        discipline: orgRole === 'engineer' ? el.querySelector('#tm-disc').value : '',
+        name: name, username: username,
+        password: el.querySelector('#tm-pass').value || Math.random().toString(36).slice(2, 10),
+        email: el.querySelector('#tm-email').value.trim(),
+        phone: phone, notifyEmail: true, notifyWhatsapp: !!phone
+      };
+      try {
+        const created = await Api.create('users', data);
+        modal('<h3>✅ ' + I18n.t('أُنشئ الحساب — سلّم هذه البيانات لصاحبها') + '</h3>' +
+          '<div class="m-sub">' + I18n.t('كلمة المرور تظهر الآن مرة واحدة فقط ولا يمكن استرجاعها لاحقاً (مشفرة في النظام)') + '</div>' +
+          '<div class="card" style="padding:16px">' +
+          '<div>' + VS.orgRoleLabel(orgRole) + ' — <b>' + esc(name) + '</b></div>' +
+          '<div class="mt">' + I18n.t('👤 اسم المستخدم: ') + '<b class="num">' + esc(username) + '</b></div>' +
+          '<div class="mt">' + I18n.t('🔑 كلمة المرور: ') + '<b class="num">' + esc(created.password || data.password) + '</b></div></div>' +
+          '<div class="m-actions"><button class="btn" data-close-modal="1">' + I18n.t('تم التسليم') + '</button></div>');
+        ctx.refresh();
+      } catch (e) { toast(e.message, true); }
+    });
+
+    el.querySelectorAll('[data-tdel]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        if (!confirm(I18n.t('حذف هذا العضو؟'))) return;
+        try { await Api.remove('users', b.getAttribute('data-tdel')); toast(I18n.t('حُذف العضو')); ctx.refresh(); }
+        catch (e) { toast(e.message, true); }
+      });
     });
   }
 
@@ -10408,6 +10908,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
     renderDailyReport: renderDailyReport,
     renderRepProjects: renderRepProjects,
     renderUsers: renderUsers,
+    renderTeam: renderTeam,
     renderAudit: renderAudit,
     renderBimUpload: renderBimUpload,
     renderContractorHome: renderContractorHome
@@ -10932,6 +11433,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
             '<td>' + pill(r.status) + '</td>' +
             '<td class="num small">' + ((it.revisions || []).length + 1) + '</td>' +
             '<td><div class="flex" style="gap:6px;flex-wrap:wrap">' + window.DrawingViewer.btn(it) +
+            (it.status === 'draft' && VS.isOrgPM(ctx) ? '<button class="btn sm" data-submitdraft="' + i + '">📤 ' + I18n.t('إرسال خارجي') + '</button>' : '') +
             '<button class="btn ghost sm" data-hist="' + i + '">🕓 ' + I18n.t('السجل') + '</button>' +
             (VS.canManage(ctx) ? '<button class="btn ghost sm" data-subedit="' + i + '">✏️</button>' : '') +
             (VS.canDelete(ctx, r.col) ? '<button class="btn danger sm" data-subdel="' + i + '">🗑️</button>' : '') +
@@ -10959,6 +11461,17 @@ textarea.inp { resize: vertical; min-height: 80px; }
     });
     el.querySelectorAll('[data-hist]').forEach(function (b) {
       b.addEventListener('click', function () { historyModal(ctx, rows[Number(b.getAttribute('data-hist'))]); });
+    });
+    el.querySelectorAll('[data-submitdraft]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        const r = rows[Number(b.getAttribute('data-submitdraft'))];
+        if (!confirm(I18n.t('إرسال هذه المسودة رسمياً للطرف الآخر؟ بعد الإرسال لا يمكن التراجع.'))) return;
+        try {
+          await Api.submitDraft({ collection: r.col, id: r.item.id });
+          toast('✅ ' + I18n.t('أُرسل التقديم رسمياً وأُشعر الاستشاري'));
+          ctx.refresh();
+        } catch (e) { toast(e.message, true); }
+      });
     });
     el.querySelectorAll('[data-subedit]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -14542,6 +15055,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
     // === 7 · الإعدادات ===
     { id: 'project-settings', title: 'إعدادات المشروع', icon: '⚙️', sec: 'الإعدادات', roles: ['admin', 'consultant', 'project_manager'], render: VH.renderPhases },
     { id: 'users', title: 'المستخدمون والصلاحيات', icon: '👥', sec: 'الإعدادات', roles: ['admin', 'owner_rep'], render: VR.renderUsers },
+    { id: 'team', title: 'فريق العمل', icon: '👥', sec: 'الإعدادات', roles: ['consultant', 'project_manager'], render: VR.renderTeam },
     { id: 'system-settings', title: 'إعدادات النظام', icon: '🔧', sec: 'الإعدادات', roles: ['admin'], render: VR.renderSystem },
 
     // === الإدارة (أدمن/ممثل المالك) ===
@@ -14556,6 +15070,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
     { id: 'submittals-c', title: 'تقديماتي', icon: '📋', sec: 'أعمالي', roles: ['contractor'], render: VM.renderSubmissions },
     { id: 'handover-c', title: 'ملاحظاتي وضماناتي', icon: '🏁', sec: 'أعمالي', roles: ['contractor'], render: VH.renderHandover },
     { id: 'documents-c', title: 'مستنداتي', icon: '📚', sec: 'أعمالي', roles: ['contractor'], render: VR.renderArchive },
+    { id: 'team-c', title: 'فريق العمل', icon: '👥', sec: 'أعمالي', roles: ['contractor'], render: VR.renderTeam },
 
     // === بصير بزنس (مالك المنصّة) ===
     { id: 'biz-overview', title: 'لوحة المنصّة', icon: '📊', sec: 'بصير بزنس', roles: ['platform_admin', 'admin'], render: VP.renderPlatformOverview },

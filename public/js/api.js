@@ -70,6 +70,9 @@
     if (m && method === 'DELETE') return c.deleteItem(demoUser, m[1], m[2]);
     if (path === '/api/actions/review') return c.review(demoUser, body);
     if (path === '/api/actions/resubmit') return c.resubmit(demoUser, body);
+    if (path === '/api/actions/assign-submittal') return c.assignSubmittal(demoUser, body);
+    if (path === '/api/actions/internal-review') return c.internalReview(demoUser, body);
+    if (path === '/api/actions/submit-draft') return c.submitDraft(demoUser, body);
     if (path === '/api/actions/notify-read') return c.markNotificationsRead(demoUser);
     if (path === '/api/actions/profile') return c.updateProfile(demoUser, body);
     if (path === '/api/actions/record-health') return c.recordHealthSnapshot(demoUser, body);
@@ -128,6 +131,9 @@
     update(collection, id, patch) { return call('/api/collections/' + collection + '/' + id, 'PUT', patch); },
     remove(collection, id) { return call('/api/collections/' + collection + '/' + id, 'DELETE'); },
     review(opts) { return call('/api/actions/review', 'POST', opts); },
+    assignSubmittal(opts) { return call('/api/actions/assign-submittal', 'POST', opts); },
+    internalReview(opts) { return call('/api/actions/internal-review', 'POST', opts); },
+    submitDraft(opts) { return call('/api/actions/submit-draft', 'POST', opts); },
     addContractor(p) { return call('/api/actions/add-contractor', 'POST', p); },
     deleteContractor(id) { return call('/api/actions/delete-contractor', 'POST', { id: id }); },
     addProject(p) { return call('/api/actions/add-project', 'POST', p); },
