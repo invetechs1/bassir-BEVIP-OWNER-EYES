@@ -772,7 +772,7 @@
 
     el.innerHTML =
       '<div class="card mb"><div class="flex" style="justify-content:space-between;flex-wrap:wrap">' +
-      '<h3 style="margin:0">🗂️ ' + I18n.t('مراحل المشروع') + ' <span class="hint">' + I18n.t('نوع المشروع: ') + esc(P.type || I18n.t('غير محدد')) + ' — ' + I18n.t('قابلة للتخصيص') + '</span></h3>' +
+      '<h3 style="margin:0">🗂️ ' + I18n.t('مراحل المشروع') + ' <span class="hint">' + I18n.t('نوع المشروع: ') + esc(I18n.t(P.type || 'غير محدد')) + ' — ' + I18n.t('قابلة للتخصيص') + '</span></h3>' +
       (canEdit ? '<div class="flex"><select class="inp" id="ph-tmpl" style="max-width:220px"><option value="">' + I18n.t('تطبيق قالب حسب النوع...') + '</option>' +
         Object.keys(templates).map(function (t) { return '<option value="' + esc(t) + '">' + esc(t === 'default' ? I18n.t('قالب افتراضي') : t) + '</option>'; }).join('') + '</select>' +
         '<button class="btn sm" id="ph-add">➕ ' + I18n.t('مرحلة') + '</button></div>' : '') + '</div>' +
@@ -797,7 +797,7 @@
       (canEdit ? (function () {
         const cityOpts = Object.keys((VS.CITY_COORDS) || {}).map(function (c) {
           var ll = VS.CITY_COORDS[c];
-          return '<option value="' + ll[0] + ',' + ll[1] + '">' + esc(c) + '</option>';
+          return '<option value="' + ll[0] + ',' + ll[1] + '">' + esc(I18n.t(c)) + '</option>';
         }).join('');
         const hasCoords = (P.lat != null && P.lng != null);
         return '<div class="card mb"><div class="flex" style="justify-content:space-between;flex-wrap:wrap">' +
@@ -816,20 +816,20 @@
         const fa = P.floorAreas || {};
         const totalA = (P.floors || []).reduce(function (a, f) { return a + (Number(fa[f.id]) || 0); }, 0);
         return '<div class="card mb"><div class="flex" style="justify-content:space-between;flex-wrap:wrap">' +
-          '<h3 style="margin:0">📐 مساحات الأدوار (م²) <span class="hint">تُستخدم لتوزيع كميات جدول الكميات على الأدوار «حسب المساحة»</span></h3>' +
-          '<button class="btn sm" id="fa-save">💾 حفظ المساحات</button></div>' +
-          '<div class="small muted" style="margin:8px 0">أدخل مساحة البناء لكل دور مرة واحدة؛ يستعملها النظام لتوزيع البنود الإجمالية (كالدهان والبلاط) على الأدوار تلقائياً.</div>' +
+          '<h3 style="margin:0">📐 ' + I18n.t('مساحات الأدوار (م²)') + ' <span class="hint">' + I18n.t('تُستخدم لتوزيع كميات جدول الكميات على الأدوار «حسب المساحة»') + '</span></h3>' +
+          '<button class="btn sm" id="fa-save">💾 ' + I18n.t('حفظ المساحات') + '</button></div>' +
+          '<div class="small muted" style="margin:8px 0">' + I18n.t('أدخل مساحة البناء لكل دور مرة واحدة؛ يستعملها النظام لتوزيع البنود الإجمالية (كالدهان والبلاط) على الأدوار تلقائياً.') + '</div>' +
           '<div class="grid g4" style="margin-top:4px">' +
           (P.floors || []).map(function (f) {
-            return '<div><label class="fl">' + esc(f.name) + '</label><input class="inp num" data-fa="' + esc(f.id) + '" type="number" min="0" step="any" value="' + (fa[f.id] != null ? fa[f.id] : '') + '" placeholder="م²" dir="ltr"></div>';
+            return '<div><label class="fl">' + esc(I18n.t(f.name)) + '</label><input class="inp num" data-fa="' + esc(f.id) + '" type="number" min="0" step="any" value="' + (fa[f.id] != null ? fa[f.id] : '') + '" placeholder="' + I18n.t('م²') + '" dir="ltr"></div>';
           }).join('') + '</div>' +
-          '<div class="small muted mt">الإجمالي الحالي: <b class="num">' + totalA.toLocaleString('en-US') + '</b> م²</div></div>';
+          '<div class="small muted mt">' + I18n.t('الإجمالي الحالي:') + ' <b class="num">' + totalA.toLocaleString('en-US') + '</b> ' + I18n.t('م²') + '</div></div>';
       })() : '') +
 
       '<div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>' + I18n.t('المرحلة') + '</th><th>' + I18n.t('مخطط') + '</th><th>' + I18n.t('فعلي') + '</th><th>' + I18n.t('الإنجاز') + '</th>' + (canEdit ? '<th></th>' : '') + '</tr></thead><tbody>' +
       tasks.map(function (t, i) {
         return '<tr><td class="num small">' + (i + 1) + '</td>' +
-          '<td><b>' + esc(t.name) + '</b>' + (t.phaseKey ? '<div class="small muted" dir="ltr" style="text-align:right">' + esc((lib.find(function (l) { return l.key === t.phaseKey; }) || {}).en || '') + '</div>' : '') + '</td>' +
+          '<td><b>' + esc(I18n.getLang() === 'en' && t.phaseKey ? ((lib.find(function (l) { return l.key === t.phaseKey; }) || {}).en || t.name) : t.name) + '</b>' + (t.phaseKey && I18n.getLang() !== 'en' ? '<div class="small muted" dir="ltr" style="text-align:right">' + esc((lib.find(function (l) { return l.key === t.phaseKey; }) || {}).en || '') + '</div>' : '') + '</td>' +
           '<td class="small muted num">' + esc(t.startPlanned || '') + ' ← ' + esc(t.endPlanned || '') + '</td>' +
           '<td class="small muted num">' + esc(t.startActual || '—') + ' ← ' + esc(t.endActual || '—') + '</td>' +
           '<td><div class="flex" style="gap:6px"><div class="bar" style="flex:1"><i style="width:' + (t.progress || 0) + '%"></i></div><b class="num small">' + (t.progress || 0) + '%</b></div></td>' +
@@ -924,7 +924,7 @@
     const m = modal(
       '<h3>' + (isEdit ? '✏️ ' + I18n.t('تحديث مرحلة') : '➕ ' + I18n.t('مرحلة جديدة')) + '</h3>' +
       '<label class="fl">' + I18n.t('من المكتبة (اختياري)') + '</label><select class="inp" id="ph-lib"><option value="">' + I18n.t('— مخصصة —') + '</option>' +
-      lib.map(function (l) { return '<option value="' + l.key + '"' + (t.phaseKey === l.key ? ' selected' : '') + '>' + esc(l.ar) + '</option>'; }).join('') + '</select>' +
+      lib.map(function (l) { return '<option value="' + l.key + '"' + (t.phaseKey === l.key ? ' selected' : '') + '>' + esc(I18n.getLang() === 'en' ? (l.en || l.ar) : l.ar) + '</option>'; }).join('') + '</select>' +
       '<label class="fl">' + I18n.t('اسم المرحلة') + '</label><input class="inp" id="ph-name" value="' + esc(t.name || '') + '">' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('بداية مخططة') + '</label><input class="inp" id="ph-sp" type="date" value="' + esc(t.startPlanned || '') + '"></div>' +
       '<div><label class="fl">' + I18n.t('نهاية مخططة') + '</label><input class="inp" id="ph-ep" type="date" value="' + esc(t.endPlanned || '') + '"></div></div>' +

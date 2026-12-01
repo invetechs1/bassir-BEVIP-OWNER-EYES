@@ -52,6 +52,17 @@
     'إرسال خارجي': 'Send externally',
     'إرسال هذه المسودة رسمياً للطرف الآخر؟ بعد الإرسال لا يمكن التراجع.': 'Officially send this draft to the other party? This cannot be undone.',
     'أُرسل التقديم رسمياً وأُشعر الاستشاري': 'Submittal officially sent and the consultant notified',
+    // باني هيكل المشروع (rep-projects / إنشاء مشروع)
+    'نوع المشروع': 'Project type',
+    'عدد الأقبية': 'Number of basements',
+    'عدد الأدوار المتكررة': 'Number of typical floors',
+    'يوجد': 'Yes', 'سطح': 'Roof',
+    'الطول الكلي (كم)': 'Total length (km)',
+    'طول المقطع (كم)': 'Segment length (km)',
+    'مثال: 12': 'e.g. 12',
+    'عدد الوحدات': 'Number of units',
+    'أسماء الوحدات (سطر لكل وحدة)': 'Unit names (one per line)',
+    'المرحلة الأولى': 'Phase One', 'المرحلة الثانية': 'Phase Two', 'الموقع العام': 'General site',
     // ============ التسليم والإغلاق (Handover) ============
     'شهادة تسليم ابتدائية': 'Preliminary Handover Certificate',
     'شهادة تسليم نهائية': 'Final Handover Certificate',
@@ -945,7 +956,7 @@
           const overCeiling = bq && l.progress > ceilingPct + 1e-6;
           return '<div class="small muted" style="margin-top:6px">• ' + (bq ? esc(bq.description) + ' (' + esc(bq.floor) + ')' : l.boqItemId) + I18n.t(' ← إنجاز ') +
             '<b class="num" style="color:var(--ok)">' + l.progress + '%</b>' +
-            (bq ? ' <span class="small muted">(' + I18n.t('الكمية:') + ' ' + bq.qty + ' ' + esc(bq.unit) + ' · ' + I18n.t('المعتمَد والمنفَّذ حالياً:') + ' ' + ceilingPct + '%)</span>' : '') +
+            (bq ? ' <span class="small muted">(' + I18n.t('الكمية:') + ' ' + bq.qty + ' ' + esc(I18n.t(bq.unit)) + ' · ' + I18n.t('المعتمَد والمنفَّذ حالياً:') + ' ' + ceilingPct + '%)</span>' : '') +
             (overCeiling ? '<div style="color:var(--danger)">⚠ ' + I18n.t('يتجاوز ما اعتمده الاستشاري وتم تنفيذه فعلياً — سيُرفض الاعتماد') + '</div>' : '') +
             '</div>';
         }).join('') +
@@ -1046,7 +1057,7 @@
         const d = discOf(ctx, s.type);
         const acc = (ctx.S.users || []).find(function (u) { return u.contractorId === s.id; });
         return '<tr><td><b>' + esc(s.name) + '</b></td>' +
-          '<td>' + d.icon + ' ' + esc(d.name) + '</td>' +
+          '<td>' + d.icon + ' ' + esc(I18n.t(d.name)) + '</td>' +
           '<td>' + money(s.contractValue) + '</td>' +
           '<td class="small muted num">' + esc(s.startDate) + '<br>' + esc(s.endDate) + '</td>' +
           '<td><b class="num">' + s.progress + '%</b></td>' +
@@ -1062,7 +1073,7 @@
       (ctx.Sall.projects || ctx.S.projects).map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === ctx.projectId ? ' selected' : '') + '>🏗️ ' + esc(p.name) + '</option>'; }).join('') + '</select>' +
       '<label class="fl">' + I18n.t('اسم المقاول') + '</label><input class="inp" id="nc-name" placeholder="' + I18n.t('شركة ...') + '">' +
       '<label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="nc-type">' +
-      ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(d.name) + '</option>'; }).join('') + '</select>' +
+      ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') + '</select>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('قيمة العقد (ر.س)') + '</label><input class="inp num" id="nc-value" type="number" placeholder="1000000"></div>' +
       '<div><label class="fl">' + I18n.t('الجوال') + '</label><input class="inp num" id="nc-phone" placeholder="05xxxxxxxx"></div></div>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('تاريخ البدء') + '</label><input class="inp" id="nc-start" type="date"></div>' +
@@ -1122,7 +1133,7 @@
       '<h3>✏️ ' + I18n.t('تعديل بيانات المقاول') + '</h3>' +
       '<label class="fl">' + I18n.t('اسم المقاول') + '</label><input class="inp" id="ec-name" value="' + esc(c.name) + '">' +
       '<label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="ec-type">' +
-      ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '"' + (d.id === c.type ? ' selected' : '') + '>' + d.icon + ' ' + esc(d.name) + '</option>'; }).join('') + '</select>' +
+      ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '"' + (d.id === c.type ? ' selected' : '') + '>' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') + '</select>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('قيمة العقد (ر.س)') + '</label><input class="inp num" id="ec-value" type="number" value="' + (Number(c.contractValue) || 0) + '"></div>' +
       '<div><label class="fl">' + I18n.t('الجوال') + '</label><input class="inp num" id="ec-phone" value="' + esc(c.phone || '') + '"></div></div>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('تاريخ البدء') + '</label><input class="inp" id="ec-start" type="date" value="' + esc(c.startDate || '') + '"></div>' +
@@ -1181,12 +1192,12 @@
         return '<tr><td class="num small">' + esc(b.code) + '</td>' +
           '<td>' + d.icon + ' ' + esc(b.description) + '</td>' +
           '<td class="small">' + esc(VS.floorName(ctx, b.floor)) + '</td>' +
-          '<td class="small">' + esc(b.unit) + '</td><td class="num">' + b.qty + '</td>' +
+          '<td class="small">' + esc(I18n.t(b.unit)) + '</td><td class="num">' + b.qty + '</td>' +
           '<td class="num">' + b.unitPrice.toLocaleString('en-US') + '</td>' +
           '<td class="num">' + (b.qty * b.unitPrice).toLocaleString('en-US') + '</td>' +
           '<td><div class="flex"><div class="bar" style="flex:1"><i style="width:' + b.progress + '%"></i></div>' +
           '<b class="num small">' + b.progress + '%</b></div></td>' +
-          '<td class="num small">' + (pending ? '<span class="pill p-warn">' + pending + ' ' + esc(b.unit) + '</span>' : '—') + '</td>' +
+          '<td class="num small">' + (pending ? '<span class="pill p-warn">' + pending + ' ' + esc(I18n.t(b.unit)) + '</span>' : '—') + '</td>' +
           (canEdit ? '<td><div class="flex" style="gap:6px;flex-wrap:nowrap">' +
             (pending ? '<button class="btn sm" data-approve-exec="' + b.id + '">✅ ' + I18n.t('اعتماد') + '</button>' : '') +
             '<button class="btn ghost sm" data-bqedit="' + b.id + '">✏️</button>' +
@@ -1253,7 +1264,7 @@
         const pending = Math.max(0, (Number(b.executedQty) || 0) - (Number(b.approvedQty) || 0));
         const m = modal(
           '<h3>✅ ' + I18n.t('اعتماد كمية منفَّذة') + ' — ' + esc(b.description) + '</h3>' +
-          '<div class="m-sub">' + I18n.t('المنفَّذ غير المعتمَد بعد (حسب النظام):') + ' <b class="num">' + pending + '</b> ' + esc(b.unit) + '</div>' +
+          '<div class="m-sub">' + I18n.t('المنفَّذ غير المعتمَد بعد (حسب النظام):') + ' <b class="num">' + pending + '</b> ' + esc(I18n.t(b.unit)) + '</div>' +
           '<label class="fl">' + I18n.t('الكمية المذكورة في مستند الاستلام الموقَّع') + '</label><input class="inp num" id="av-signed" type="number" min="0" max="' + pending + '" step="any" value="' + pending + '" dir="ltr">' +
           '<label class="fl">' + I18n.t('الكمية المُعتمَدة الآن') + '</label><input class="inp num" id="av-qty" type="number" min="0" max="' + pending + '" step="any" value="' + pending + '" dir="ltr">' +
           '<div id="av-warn" class="small mt" style="color:var(--warn,#f5a524);display:none"></div>' +
@@ -1505,7 +1516,7 @@
       '<select class="inp" id="np-city"><option value="">— ' + I18n.t('اختر مدينة لتعبئة الإحداثيات تلقائياً') + ' —</option>' +
       Object.keys((window.ViewsShared && window.ViewsShared.CITY_COORDS) || {}).map(function (c) {
         var ll = window.ViewsShared.CITY_COORDS[c];
-        return '<option value="' + ll[0] + ',' + ll[1] + '">' + esc(c) + '</option>';
+        return '<option value="' + ll[0] + ',' + ll[1] + '">' + esc(I18n.t(c)) + '</option>';
       }).join('') + '</select>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('خط العرض (Latitude)') + '</label><input class="inp num" id="np-lat" type="number" step="0.0001" min="16" max="33" placeholder="24.7136" dir="ltr"></div>' +
       '<div><label class="fl">' + I18n.t('خط الطول (Longitude)') + '</label><input class="inp num" id="np-lng" type="number" step="0.0001" min="34" max="56" placeholder="46.6753" dir="ltr"></div></div>' +
@@ -1552,20 +1563,20 @@
       let html = '';
       if (ty.model === 'building') {
         html = '<div class="grid g4">' +
-          '<div><label class="fl">عدد الأقبية</label><input class="inp num" id="st-base" type="number" min="0" value="1"></div>' +
-          '<div><label class="fl">عدد الأدوار المتكررة</label><input class="inp num" id="st-floors" type="number" min="0" value="3"></div>' +
-          '<div><label class="fl">ميزانين</label><div><label class="small"><input type="checkbox" id="st-mz"> يوجد</label></div></div>' +
-          '<div><label class="fl">سطح</label><div><label class="small"><input type="checkbox" id="st-rf" checked> يوجد</label></div></div>' +
+          '<div><label class="fl">' + I18n.t('عدد الأقبية') + '</label><input class="inp num" id="st-base" type="number" min="0" value="1"></div>' +
+          '<div><label class="fl">' + I18n.t('عدد الأدوار المتكررة') + '</label><input class="inp num" id="st-floors" type="number" min="0" value="3"></div>' +
+          '<div><label class="fl">' + I18n.t('ميزانين') + '</label><div><label class="small"><input type="checkbox" id="st-mz"> ' + I18n.t('يوجد') + '</label></div></div>' +
+          '<div><label class="fl">' + I18n.t('سطح') + '</label><div><label class="small"><input type="checkbox" id="st-rf" checked> ' + I18n.t('يوجد') + '</label></div></div>' +
           '</div>';
       } else if (ty.model === 'linear') {
         html = '<div class="grid g2">' +
-          '<div><label class="fl">الطول الكلي (كم)</label><input class="inp num" id="st-len" type="number" min="0" step="any" value="5" placeholder="مثال: 12"></div>' +
-          '<div><label class="fl">طول المقطع (كم)</label><input class="inp num" id="st-seg" type="number" min="0.1" step="any" value="1"></div>' +
+          '<div><label class="fl">' + I18n.t('الطول الكلي (كم)') + '</label><input class="inp num" id="st-len" type="number" min="0" step="any" value="5" placeholder="' + I18n.t('مثال: 12') + '"></div>' +
+          '<div><label class="fl">' + I18n.t('طول المقطع (كم)') + '</label><input class="inp num" id="st-seg" type="number" min="0.1" step="any" value="1"></div>' +
           '</div>';
       } else if (ty.model === 'zones') {
-        html = '<div><label class="fl">عدد الوحدات (' + esc(ty.unit) + ')</label><input class="inp num" id="st-count" type="number" min="1" value="5" style="max-width:160px"></div>';
+        html = '<div><label class="fl">' + I18n.t('عدد الوحدات') + ' (' + esc(I18n.t(ty.unit)) + ')</label><input class="inp num" id="st-count" type="number" min="1" value="5" style="max-width:160px"></div>';
       } else {
-        html = '<div><label class="fl">أسماء الوحدات (سطر لكل وحدة)</label><textarea class="inp" id="st-names" rows="4" placeholder="المرحلة الأولى&#10;المرحلة الثانية&#10;الموقع العام"></textarea></div>';
+        html = '<div><label class="fl">' + I18n.t('أسماء الوحدات (سطر لكل وحدة)') + '</label><textarea class="inp" id="st-names" rows="4" placeholder="' + I18n.t('المرحلة الأولى') + '&#10;' + I18n.t('المرحلة الثانية') + '&#10;' + I18n.t('الموقع العام') + '"></textarea></div>';
       }
       box.innerHTML = html + '<div class="small muted mt" id="st-preview"></div>';
       box.querySelectorAll('input,textarea').forEach(function (i) { i.addEventListener('input', previewStruct); });
@@ -1575,8 +1586,8 @@
       const type = el.querySelector('#np-type').value;
       const res = VS.buildStructure(type, structParams());
       const prev = el.querySelector('#st-preview');
-      if (prev) prev.innerHTML = '🧱 سيُنشأ <b class="num">' + res.floors.length + '</b> ' + esc(VS.projectTypeOf(type).unit) +
-        ': ' + res.floors.slice(0, 8).map(function (f) { return esc(f.name); }).join(' · ') + (res.floors.length > 8 ? ' …' : '');
+      if (prev) prev.innerHTML = '🧱 ' + I18n.t('سيُنشأ') + ' <b class="num">' + res.floors.length + '</b> ' + esc(I18n.t(VS.projectTypeOf(type).unit)) +
+        ': ' + res.floors.slice(0, 8).map(function (f) { return esc(I18n.t(f.name)); }).join(' · ') + (res.floors.length > 8 ? ' …' : '');
     }
     el.querySelector('#np-type').addEventListener('change', renderStruct);
     renderStruct();
@@ -2102,7 +2113,7 @@
       P.disciplines.map(function (d) {
         const n = ctx.S.boqItems.filter(function (b) { return b.discipline === d.id; }).length;
         return '<div class="flex" style="justify-content:space-between;border-bottom:1px solid rgba(34,44,64,.5);padding:10px 2px">' +
-          '<span>' + d.icon + ' ' + esc(d.name) + '</span>' +
+          '<span>' + d.icon + ' ' + esc(I18n.t(d.name)) + '</span>' +
           '<span class="small"><b class="num">' + n + '</b>' + I18n.t(' بند مربوط ') + '<span class="pill p-ok">✓</span></span></div>';
       }).join('') +
       '<div class="small muted mt">' + I18n.t('💡 كل بند كميات مربوط بعناصر النموذج، فيتلوّن العنصر ساطعاً في عرض المالك عند اكتمال البند واعتماد مستخلصه.') + '</div></div></div>' +
@@ -2116,7 +2127,7 @@
       '<div><label class="fl">' + I18n.t('المنطقة') + '</label><select class="inp" id="pd-zone"><option value="">' + I18n.t('كامل الدور') + '</option>' +
       ((VS.ZONE_NAMES || []).map(function (zn, zi) { return '<option value="' + zi + '">' + esc(I18n.t(zn)) + '</option>'; }).join('')) + '</select></div>' +
       '<div><label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="pd-disc">' +
-      P.disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(d.name) + '</option>'; }).join('') + '</select></div>' +
+      P.disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') + '</select></div>' +
       '<div><label class="fl">' + I18n.t('الملف') + '</label><input class="inp" id="pd-file" type="file" accept=".dwg,.dxf,.pdf,.png,.jpg,.jpeg,.webp"></div>' +
       '</div>' +
       '<button class="btn sm mb" id="pd-add">' + I18n.t('➕ رفع المخطط وربطه بجدول الكميات') + '</button>' +
@@ -2128,7 +2139,7 @@
         return '<tr><td class="num small"><b>' + esc(dr.ref) + '</b></td><td>' + esc(dr.title) + '<div class="small muted">📎 ' + VS.att(dr.file) + '</div></td>' +
           '<td class="small">' + (dr.floor === 'ELEV' ? I18n.t('الواجهات') : esc(VS.floorName(ctx, dr.floor))) + '</td>' +
           '<td class="small">' + esc(zoneLbl) + '</td>' +
-          '<td class="small">' + d.icon + ' ' + esc(d.name) + '</td>' +
+          '<td class="small">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</td>' +
           '<td class="small muted num">' + esc(dr.date || '') + '</td>' +
           '<td>' + (nLinked ? '<span class="pill p-ok">' + nLinked + ' ' + I18n.t('منطقة مربوطة') + '</span>' : '<span class="pill p-muted">' + I18n.t('غير مربوط') + '</span>') + '</td>' +
           '<td><button class="btn ghost sm" data-dview="' + esc(dr.id) + '">' + I18n.t('فتح') + ' ↗</button></td></tr>';
@@ -2199,7 +2210,7 @@
 
     el.innerHTML =
       '<div class="grid g4 mb">' +
-      '<div class="card kpi"><div class="lbl">' + I18n.t('عقد ') + d.icon + ' ' + esc(d.name) + '</div><div class="val">' + VS.millions(c.contractValue) + '</div>' +
+      '<div class="card kpi"><div class="lbl">' + I18n.t('عقد ') + d.icon + ' ' + esc(I18n.t(d.name)) + '</div><div class="val">' + VS.millions(c.contractValue) + '</div>' +
       '<div class="sub num">' + esc(c.startDate) + ' ← ' + esc(c.endDate) + '</div></div>' +
       '<div class="card kpi ' + (sums.delayed ? 'k-danger' : 'k-ok') + '"><div class="lbl">' + I18n.t('نسبة الإنجاز') + '</div><div class="val num">' + sums.progress + '%</div>' +
       '<div class="sub">' + I18n.t('المخطط ') + '<b class="num">' + sums.plannedProgress + '%</b>' + (sums.delayed ? ' · <span class="trend-down">' + I18n.t('متأخر') + '</span>' : ' · <span class="trend-up">' + I18n.t('ضمن الجدول') + '</span>') + '</div></div>' +
@@ -2330,7 +2341,7 @@
           return '<tr data-boq-row="' + esc(b.id) + '" data-search="' + esc(searchKey) + '"' + (ceilingPct <= 0 ? ' class="m-boq-zero"' : '') + '>' +
             '<td class="num small">' + esc(b.code || '') + '</td>' +
             '<td>' + esc(b.description) + '<div class="small muted">' + esc(b.floor === 'ALL' ? I18n.t('كامل المشروع') : b.floor) + '</div></td>' +
-            '<td class="num small">' + (b.qty || 0) + ' <span class="muted">' + esc(b.unit || '') + '</span></td>' +
+            '<td class="num small">' + (b.qty || 0) + ' <span class="muted">' + esc(I18n.t(b.unit || '')) + '</span></td>' +
             '<td class="num small">' + (b.progress || 0) + '%</td>' +
             '<td class="num small" style="color:var(--status-ok)">' + ceilingPct + '%</td>' +
             '<td class="m-boq-action">' +

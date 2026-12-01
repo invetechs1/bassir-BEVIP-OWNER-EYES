@@ -877,7 +877,7 @@
           '<h3 style="margin:0">' + d.icon + ' ' + esc(c.name) + '</h3>' +
           (canEdit ? '<button class="btn ghost sm" data-cedit="' + c.id + '">✏️ ' + I18n.t('تحديث البيانات') + '</button>' : '') + '</div>' +
           '<div class="grid g2 small" style="gap:8px;margin-top:12px">' +
-          '<div>🏷️ ' + I18n.t('التخصص: ') + '<b>' + esc(d.name) + '</b></div>' +
+          '<div>🏷️ ' + I18n.t('التخصص: ') + '<b>' + esc(I18n.t(d.name)) + '</b></div>' +
           '<div>📄 ' + I18n.t('السجل التجاري: ') + '<b class="num">' + esc(c.crNumber || '—') + '</b></div>' +
           '<div>📍 ' + I18n.t('العنوان: ') + esc(c.address || '—') + '</div>' +
           '<div>👤 ' + I18n.t('مسؤول التواصل: ') + '<b>' + esc(c.contactPerson || '—') + '</b></div>' +
@@ -959,14 +959,14 @@
       '<h3 style="margin:0">🗄️ ' + I18n.t('خادم الملفات المركزي') + ' <span class="hint">' + I18n.t('استرجاع سهل، سجل نسخ لكل ملف، وتنظيم بالفئات') + '</span></h3>' +
       '<div class="flex"><input class="inp" id="fs-upfile" type="file" style="max-width:220px">' +
       '<select class="inp" id="fs-upcat" style="max-width:170px">' +
-      DOC_CATEGORIES.map(function (c) { return '<option>' + c + '</option>'; }).join('') + '</select>' +
+      DOC_CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(I18n.t(c)) + '</option>'; }).join('') + '</select>' +
       '<button class="btn sm" id="fs-up">⬆ ' + I18n.t('رفع للخادم') + '</button></div></div>' +
       '<div class="grid" style="grid-template-columns:2fr 1fr;gap:10px;margin-bottom:14px">' +
       '<input class="inp" id="fs-q" placeholder="🔍 ' + I18n.t('بحث بالاسم أو الكود أو الرافع...') + '" value="' + esc(fsState.q) + '">' +
       '<select class="inp" id="fs-cat"><option value="all">' + I18n.t('كل الفئات') + '</option>' +
       DOC_CATEGORIES.map(function (c) {
         const n = (ctx.S.files || []).filter(function (f) { return (f.category || 'أخرى') === c; }).length;
-        return n ? '<option' + (fsState.cat === c ? ' selected' : '') + '>' + c + '</option>' : '';
+        return n ? '<option value="' + esc(c) + '"' + (fsState.cat === c ? ' selected' : '') + '>' + esc(I18n.t(c)) + '</option>' : '';
       }).join('') + '</select></div>' +
       (files.length ?
         '<div class="tbl-wrap" style="max-height:55vh;overflow-y:auto"><table class="tbl"><thead><tr>' +
@@ -975,7 +975,7 @@
           const nv = (f.versions || []).length;
           return '<tr><td class="num small" style="white-space:nowrap"><b style="color:var(--accent2)">' + esc(f.docCode || '—') + '</b></td>' +
             '<td class="small" style="max-width:260px;direction:ltr;text-align:right">📎 ' + esc(f.name || '') + '</td>' +
-            '<td class="small"><span class="pill p-muted">' + esc(f.category || 'أخرى') + '</span></td>' +
+            '<td class="small"><span class="pill p-muted">' + esc(I18n.t(f.category || 'أخرى')) + '</span></td>' +
             '<td class="small num">' + fmtSize(f.size) + '</td>' +
             '<td class="small">' + esc(f.by || '—') + '</td>' +
             '<td class="small muted num">' + esc(f.date || '') + '</td>' +
@@ -1091,19 +1091,19 @@
       '<div class="card mb"><h3>📁 ' + I18n.t('وثائق المشروع: ') + esc(P.name || '') + ' <span class="hint">' + I18n.t('مستودع مستندات هذا المشروع — كل ما يخصه في مكان واحد مُكوَّد') + '</span></h3>' +
       (canUp ? '<div class="flex mt"><input class="inp" id="pd2-file" type="file" style="max-width:240px">' +
         '<select class="inp" id="pd2-cat" style="max-width:190px">' +
-        DOC_CATEGORIES.map(function (c) { return '<option' + (sel === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>' +
+        DOC_CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '"' + (sel === c ? ' selected' : '') + '>' + esc(I18n.t(c)) + '</option>'; }).join('') + '</select>' +
         '<button class="btn sm" id="pd2-up">⬆ ' + I18n.t('إضافة للمستودع') + '</button></div>' : '') + '</div>' +
 
       '<div class="grid" style="grid-template-columns:repeat(3,1fr);gap:12px" class="mb">' +
       DOC_CATEGORIES.map(function (c) {
         const n = (byCat[c] || []).length;
         return '<div class="card" data-pcat="' + esc(c) + '" style="cursor:pointer;padding:16px;border-color:' + (sel === c ? 'var(--accent)' : 'var(--border)') + '">' +
-          '<div class="flex" style="justify-content:space-between"><b>' + (CAT_ICONS[c] || '📎') + ' ' + esc(c) + '</b>' +
+          '<div class="flex" style="justify-content:space-between"><b>' + (CAT_ICONS[c] || '📎') + ' ' + esc(I18n.t(c)) + '</b>' +
           '<span class="pill ' + (n ? 'p-info' : 'p-muted') + ' num">' + n + '</span></div></div>';
       }).join('') + '</div>' +
 
       (sel ?
-        '<div class="card mt"><h3>' + (CAT_ICONS[sel] || '📎') + ' ' + esc(sel) + '</h3>' +
+        '<div class="card mt"><h3>' + (CAT_ICONS[sel] || '📎') + ' ' + esc(I18n.t(sel)) + '</h3>' +
         ((byCat[sel] || []).length ?
           '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + I18n.t('الكود') + '</th><th>' + I18n.t('الملف') + '</th><th>' + I18n.t('الحجم') + '</th><th>' + I18n.t('رفعه') + '</th><th>' + I18n.t('التاريخ') + '</th><th>' + I18n.t('النسخ') + '</th><th></th></tr></thead><tbody>' +
           byCat[sel].map(function (f) {
@@ -1213,7 +1213,7 @@
       '<label class="fl">' + I18n.t('اسم النموذج') + '</label><input class="inp" id="bm-cname" placeholder="BassirTower_Rev04.ifc">' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('الإصدار') + '</label><input class="inp num" id="bm-crev" placeholder="Rev-04"></div>' +
       '<div><label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="bm-cdisc"><option value="federated">' + I18n.t('موحد Federated') + '</option>' +
-      (ctx.S.projects[0] ? ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(d.name) + '</option>'; }).join('') : '') +
+      (ctx.S.projects[0] ? ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') : '') +
       '</select></div></div>' +
       '<label class="fl">' + I18n.t('رابط النموذج السحابي') + '</label><input class="inp num" id="bm-curl" dir="ltr" placeholder="https://acc.autodesk.com/...">' +
       '<div class="m-actions"><button class="btn block" id="bm-cloud">☁️ ' + I18n.t('ربط النموذج السحابي') + '</button></div></div>' +
@@ -1223,7 +1223,7 @@
       '<label class="fl">' + I18n.t('ملف النموذج') + '</label><input class="inp" id="bm-file" type="file" accept=".ifc,.rvt,.nwd,.nwc">' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('الإصدار') + '</label><input class="inp num" id="bm-frev" placeholder="Rev-04"></div>' +
       '<div><label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="bm-fdisc"><option value="federated">' + I18n.t('موحد Federated') + '</option>' +
-      (ctx.S.projects[0] ? ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(d.name) + '</option>'; }).join('') : '') +
+      (ctx.S.projects[0] ? ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') : '') +
       '</select></div></div>' +
       '<div class="m-actions"><button class="btn block" id="bm-local">⬆ ' + I18n.t('رفع النموذج وربطه بجدول الكميات') + '</button></div>' +
       '<div class="small muted" id="bm-progress"></div></div></div>' +
@@ -1413,7 +1413,7 @@
           '<td class="small">' + esc(c.location || '') + '</td>' +
           '<td>' + (canEdit ?
             '<select class="inp" data-camfloor="' + c.id + '" style="padding:6px 10px;font-size:12px"><option value="">— ' + I18n.t('غير مربوط') + ' —</option>' +
-            P.floors.map(function (f2) { return '<option value="' + f2.id + '"' + (c.bimFloor === f2.id ? ' selected' : '') + '>' + esc(f2.name) + '</option>'; }).join('') + '</select>'
+            P.floors.map(function (f2) { return '<option value="' + f2.id + '"' + (c.bimFloor === f2.id ? ' selected' : '') + '>' + esc(I18n.t(f2.name)) + '</option>'; }).join('') + '</select>'
             : '<span class="small">' + esc(VS.floorName(ctx, c.bimFloor) || '—') + '</span>') + '</td>' +
           '<td>' + (canEdit ?
             '<select class="inp" data-camdisc="' + c.id + '" style="padding:6px 10px;font-size:12px"><option value="">—</option>' +

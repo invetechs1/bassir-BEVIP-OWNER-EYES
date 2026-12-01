@@ -5818,6 +5818,34 @@ textarea.inp { resize: vertical; min-height: 80px; }
     'التكييف HVAC': 'HVAC',
     'الصحية': 'Plumbing',
     'الحريق': 'Fire',
+    // وحدات القياس
+    'م3': 'm³', 'م²': 'm²', 'م2': 'm²', 'طن': 'ton', 'عدد': 'no.', 'نقطة': 'point', 'م.ط': 'lm',
+    'رأس': 'head', 'طقم': 'set', 'كم': 'km', 'مقطع': 'section', 'بحر': 'span', 'قطاع': 'sector',
+    'منطقة': 'zone', 'وحدة': 'unit', 'دور': 'floor', 'لتر': 'L', 'كجم': 'kg', 'ساعة': 'hr', 'يوم عمل': 'workday',
+    // المدن
+    'الرياض': 'Riyadh', 'جدة': 'Jeddah', 'مكة': 'Makkah', 'المدينة': 'Madinah', 'الدمام': 'Dammam',
+    'الخبر': 'Khobar', 'الظهران': 'Dhahran', 'الطائف': 'Taif', 'تبوك': 'Tabuk', 'أبها': 'Abha',
+    'خميس مشيط': 'Khamis Mushait', 'بريدة': 'Buraidah', 'عنيزة': 'Unaizah', 'حائل': 'Hail', 'نجران': 'Najran',
+    'جازان': 'Jazan', 'ينبع': 'Yanbu', 'الجبيل': 'Jubail', 'العلا': 'AlUla', 'الأحساء': 'Al-Ahsa',
+    'الهفوف': 'Hofuf', 'القطيف': 'Qatif', 'رابغ': 'Rabigh', 'نيوم': 'NEOM', 'عرعر': 'Arar', 'سكاكا': 'Sakaka',
+    'الباحة': 'Al-Baha', 'بيشة': 'Bisha', 'حفر الباطن': 'Hafar Al-Batin',
+    // أنواع المشاريع
+    'مبنى / إنشائي (أبراج، فلل، مجمعات)': 'Building / Structural (towers, villas, complexes)',
+    'طرق': 'Roads', 'بنية تحتية': 'Infrastructure', 'شبكات مياه وصرف صحي': 'Water & Sewerage Networks',
+    'جسور وأنفاق': 'Bridges & Tunnels', 'سدود': 'Dams', 'صناعي / محطات': 'Industrial / Plants',
+    'أعمال خارجية وتنسيق مواقع': 'External Works & Landscaping', 'أخرى / مخصّص': 'Other / Custom',
+    'برج تجاري / إداري': 'Commercial / Office Tower',
+    // فئات المستندات
+    'العقود': 'Contracts', 'جداول الكميات BOQ': 'Bills of Quantities (BOQ)', 'التصاميم الأولية': 'Preliminary Designs',
+    'مخططات IFC': 'IFC Drawings', 'المواصفات': 'Specifications', 'متطلبات المالك': 'Owner Requirements',
+    'وثائق فنية': 'Technical Documents', 'تقارير': 'Reports', 'أخرى': 'Other',
+    'سيُنشأ': 'Will create', 'القبو': 'Basement', 'الميزانين': 'Mezzanine', 'غير محدد': 'Unspecified',
+    'مساحات الأدوار (م²)': 'Floor areas (m²)',
+    'تُستخدم لتوزيع كميات جدول الكميات على الأدوار «حسب المساحة»': 'Used to distribute BOQ quantities across floors "by area"',
+    'حفظ المساحات': 'Save areas',
+    'أدخل مساحة البناء لكل دور مرة واحدة؛ يستعملها النظام لتوزيع البنود الإجمالية (كالدهان والبلاط) على الأدوار تلقائياً.':
+      'Enter each floor\'s built-up area once; the system uses it to auto-distribute lump-sum items (like paint and tiling) across floors.',
+    'الإجمالي الحالي:': 'Current total:',
     'المخططات ثنائية الأبعاد': '2D Drawings',
     'واجهات المبنى': 'Building Facades',
     'نموذج BIM ثلاثي الأبعاد': '3D BIM Model',
@@ -7336,7 +7364,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
         const done = b.progress >= 100;
         return '<div style="border:1px solid ' + (done ? d.color : 'var(--border)') + ';border-radius:10px;padding:10px 12px;margin-bottom:9px;background:var(--bg2)' + (done ? ';box-shadow:0 0 12px ' + d.color + '33' : '') + '">' +
           '<div class="flex" style="justify-content:space-between"><b class="small">' + esc(b.description) + '</b><span class="pill ' + (done ? 'p-ok' : b.progress > 0 ? 'p-warn' : 'p-muted') + '">' + esc(I18n.t(b.status)) + '</span></div>' +
-          '<div class="small muted num">' + esc(b.code) + ' · ' + b.qty + ' ' + esc(b.unit) + ' × ' + b.unitPrice.toLocaleString('en-US') + I18n.t(' ر.س') + ' · ' + d.icon + ' ' + esc(I18n.t(d.name)) + '</div>' +
+          '<div class="small muted num">' + esc(b.code) + ' · ' + b.qty + ' ' + esc(I18n.t(b.unit)) + ' × ' + b.unitPrice.toLocaleString('en-US') + I18n.t(' ر.س') + ' · ' + d.icon + ' ' + esc(I18n.t(d.name)) + '</div>' +
           '<div class="flex mt" style="margin-top:8px"><div class="bar" style="flex:1"><i style="width:' + b.progress + '%;background:linear-gradient(90deg,' + d.color + '88,' + d.color + ')"></i></div><b class="num small">' + b.progress + '%</b></div>' +
           '</div>';
       }).join('') : '<div class="empty"><div class="e-ico">🗂️</div>' + I18n.t('لا توجد بنود مطابقة للتصفية الحالية') + '</div>') +
@@ -7419,7 +7447,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
         const done = b.progress >= 100;
         return '<div style="border:1px solid ' + (done ? d.color : 'var(--border)') + ';border-radius:10px;padding:10px 12px;margin-bottom:9px;background:var(--bg2)' + (done ? ';box-shadow:0 0 12px ' + d.color + '33' : '') + '">' +
           '<div class="flex" style="justify-content:space-between"><b class="small">' + esc(b.description) + '</b><span class="pill ' + (done ? 'p-ok' : b.progress > 0 ? 'p-warn' : 'p-muted') + '">' + esc(I18n.t(b.status)) + '</span></div>' +
-          '<div class="small muted num">' + esc(b.code) + ' · ' + b.qty + ' ' + esc(b.unit) + ' × ' + b.unitPrice.toLocaleString('en-US') + I18n.t(' ر.س') + ' · ' + d.icon + ' ' + esc(I18n.t(d.name)) + '</div>' +
+          '<div class="small muted num">' + esc(b.code) + ' · ' + b.qty + ' ' + esc(I18n.t(b.unit)) + ' × ' + b.unitPrice.toLocaleString('en-US') + I18n.t(' ر.س') + ' · ' + d.icon + ' ' + esc(I18n.t(d.name)) + '</div>' +
           '<div class="flex mt" style="margin-top:8px"><div class="bar" style="flex:1"><i style="width:' + b.progress + '%;background:linear-gradient(90deg,' + d.color + '88,' + d.color + ')"></i></div><b class="num small">' + b.progress + '%</b></div>' +
           '</div>';
       }).join('') : '<div class="empty"><div class="e-ico">🗂️</div>' + I18n.t('لا توجد بنود مطابقة للتصفية الحالية') + '</div>') +
@@ -7876,6 +7904,17 @@ textarea.inp { resize: vertical; min-height: 80px; }
     'إرسال خارجي': 'Send externally',
     'إرسال هذه المسودة رسمياً للطرف الآخر؟ بعد الإرسال لا يمكن التراجع.': 'Officially send this draft to the other party? This cannot be undone.',
     'أُرسل التقديم رسمياً وأُشعر الاستشاري': 'Submittal officially sent and the consultant notified',
+    // باني هيكل المشروع (rep-projects / إنشاء مشروع)
+    'نوع المشروع': 'Project type',
+    'عدد الأقبية': 'Number of basements',
+    'عدد الأدوار المتكررة': 'Number of typical floors',
+    'يوجد': 'Yes', 'سطح': 'Roof',
+    'الطول الكلي (كم)': 'Total length (km)',
+    'طول المقطع (كم)': 'Segment length (km)',
+    'مثال: 12': 'e.g. 12',
+    'عدد الوحدات': 'Number of units',
+    'أسماء الوحدات (سطر لكل وحدة)': 'Unit names (one per line)',
+    'المرحلة الأولى': 'Phase One', 'المرحلة الثانية': 'Phase Two', 'الموقع العام': 'General site',
     // ============ التسليم والإغلاق (Handover) ============
     'شهادة تسليم ابتدائية': 'Preliminary Handover Certificate',
     'شهادة تسليم نهائية': 'Final Handover Certificate',
@@ -8769,7 +8808,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
           const overCeiling = bq && l.progress > ceilingPct + 1e-6;
           return '<div class="small muted" style="margin-top:6px">• ' + (bq ? esc(bq.description) + ' (' + esc(bq.floor) + ')' : l.boqItemId) + I18n.t(' ← إنجاز ') +
             '<b class="num" style="color:var(--ok)">' + l.progress + '%</b>' +
-            (bq ? ' <span class="small muted">(' + I18n.t('الكمية:') + ' ' + bq.qty + ' ' + esc(bq.unit) + ' · ' + I18n.t('المعتمَد والمنفَّذ حالياً:') + ' ' + ceilingPct + '%)</span>' : '') +
+            (bq ? ' <span class="small muted">(' + I18n.t('الكمية:') + ' ' + bq.qty + ' ' + esc(I18n.t(bq.unit)) + ' · ' + I18n.t('المعتمَد والمنفَّذ حالياً:') + ' ' + ceilingPct + '%)</span>' : '') +
             (overCeiling ? '<div style="color:var(--danger)">⚠ ' + I18n.t('يتجاوز ما اعتمده الاستشاري وتم تنفيذه فعلياً — سيُرفض الاعتماد') + '</div>' : '') +
             '</div>';
         }).join('') +
@@ -8870,7 +8909,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
         const d = discOf(ctx, s.type);
         const acc = (ctx.S.users || []).find(function (u) { return u.contractorId === s.id; });
         return '<tr><td><b>' + esc(s.name) + '</b></td>' +
-          '<td>' + d.icon + ' ' + esc(d.name) + '</td>' +
+          '<td>' + d.icon + ' ' + esc(I18n.t(d.name)) + '</td>' +
           '<td>' + money(s.contractValue) + '</td>' +
           '<td class="small muted num">' + esc(s.startDate) + '<br>' + esc(s.endDate) + '</td>' +
           '<td><b class="num">' + s.progress + '%</b></td>' +
@@ -8886,7 +8925,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
       (ctx.Sall.projects || ctx.S.projects).map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === ctx.projectId ? ' selected' : '') + '>🏗️ ' + esc(p.name) + '</option>'; }).join('') + '</select>' +
       '<label class="fl">' + I18n.t('اسم المقاول') + '</label><input class="inp" id="nc-name" placeholder="' + I18n.t('شركة ...') + '">' +
       '<label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="nc-type">' +
-      ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(d.name) + '</option>'; }).join('') + '</select>' +
+      ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') + '</select>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('قيمة العقد (ر.س)') + '</label><input class="inp num" id="nc-value" type="number" placeholder="1000000"></div>' +
       '<div><label class="fl">' + I18n.t('الجوال') + '</label><input class="inp num" id="nc-phone" placeholder="05xxxxxxxx"></div></div>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('تاريخ البدء') + '</label><input class="inp" id="nc-start" type="date"></div>' +
@@ -8946,7 +8985,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
       '<h3>✏️ ' + I18n.t('تعديل بيانات المقاول') + '</h3>' +
       '<label class="fl">' + I18n.t('اسم المقاول') + '</label><input class="inp" id="ec-name" value="' + esc(c.name) + '">' +
       '<label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="ec-type">' +
-      ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '"' + (d.id === c.type ? ' selected' : '') + '>' + d.icon + ' ' + esc(d.name) + '</option>'; }).join('') + '</select>' +
+      ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '"' + (d.id === c.type ? ' selected' : '') + '>' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') + '</select>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('قيمة العقد (ر.س)') + '</label><input class="inp num" id="ec-value" type="number" value="' + (Number(c.contractValue) || 0) + '"></div>' +
       '<div><label class="fl">' + I18n.t('الجوال') + '</label><input class="inp num" id="ec-phone" value="' + esc(c.phone || '') + '"></div></div>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('تاريخ البدء') + '</label><input class="inp" id="ec-start" type="date" value="' + esc(c.startDate || '') + '"></div>' +
@@ -9005,12 +9044,12 @@ textarea.inp { resize: vertical; min-height: 80px; }
         return '<tr><td class="num small">' + esc(b.code) + '</td>' +
           '<td>' + d.icon + ' ' + esc(b.description) + '</td>' +
           '<td class="small">' + esc(VS.floorName(ctx, b.floor)) + '</td>' +
-          '<td class="small">' + esc(b.unit) + '</td><td class="num">' + b.qty + '</td>' +
+          '<td class="small">' + esc(I18n.t(b.unit)) + '</td><td class="num">' + b.qty + '</td>' +
           '<td class="num">' + b.unitPrice.toLocaleString('en-US') + '</td>' +
           '<td class="num">' + (b.qty * b.unitPrice).toLocaleString('en-US') + '</td>' +
           '<td><div class="flex"><div class="bar" style="flex:1"><i style="width:' + b.progress + '%"></i></div>' +
           '<b class="num small">' + b.progress + '%</b></div></td>' +
-          '<td class="num small">' + (pending ? '<span class="pill p-warn">' + pending + ' ' + esc(b.unit) + '</span>' : '—') + '</td>' +
+          '<td class="num small">' + (pending ? '<span class="pill p-warn">' + pending + ' ' + esc(I18n.t(b.unit)) + '</span>' : '—') + '</td>' +
           (canEdit ? '<td><div class="flex" style="gap:6px;flex-wrap:nowrap">' +
             (pending ? '<button class="btn sm" data-approve-exec="' + b.id + '">✅ ' + I18n.t('اعتماد') + '</button>' : '') +
             '<button class="btn ghost sm" data-bqedit="' + b.id + '">✏️</button>' +
@@ -9077,7 +9116,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
         const pending = Math.max(0, (Number(b.executedQty) || 0) - (Number(b.approvedQty) || 0));
         const m = modal(
           '<h3>✅ ' + I18n.t('اعتماد كمية منفَّذة') + ' — ' + esc(b.description) + '</h3>' +
-          '<div class="m-sub">' + I18n.t('المنفَّذ غير المعتمَد بعد (حسب النظام):') + ' <b class="num">' + pending + '</b> ' + esc(b.unit) + '</div>' +
+          '<div class="m-sub">' + I18n.t('المنفَّذ غير المعتمَد بعد (حسب النظام):') + ' <b class="num">' + pending + '</b> ' + esc(I18n.t(b.unit)) + '</div>' +
           '<label class="fl">' + I18n.t('الكمية المذكورة في مستند الاستلام الموقَّع') + '</label><input class="inp num" id="av-signed" type="number" min="0" max="' + pending + '" step="any" value="' + pending + '" dir="ltr">' +
           '<label class="fl">' + I18n.t('الكمية المُعتمَدة الآن') + '</label><input class="inp num" id="av-qty" type="number" min="0" max="' + pending + '" step="any" value="' + pending + '" dir="ltr">' +
           '<div id="av-warn" class="small mt" style="color:var(--warn,#f5a524);display:none"></div>' +
@@ -9329,7 +9368,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
       '<select class="inp" id="np-city"><option value="">— ' + I18n.t('اختر مدينة لتعبئة الإحداثيات تلقائياً') + ' —</option>' +
       Object.keys((window.ViewsShared && window.ViewsShared.CITY_COORDS) || {}).map(function (c) {
         var ll = window.ViewsShared.CITY_COORDS[c];
-        return '<option value="' + ll[0] + ',' + ll[1] + '">' + esc(c) + '</option>';
+        return '<option value="' + ll[0] + ',' + ll[1] + '">' + esc(I18n.t(c)) + '</option>';
       }).join('') + '</select>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('خط العرض (Latitude)') + '</label><input class="inp num" id="np-lat" type="number" step="0.0001" min="16" max="33" placeholder="24.7136" dir="ltr"></div>' +
       '<div><label class="fl">' + I18n.t('خط الطول (Longitude)') + '</label><input class="inp num" id="np-lng" type="number" step="0.0001" min="34" max="56" placeholder="46.6753" dir="ltr"></div></div>' +
@@ -9376,20 +9415,20 @@ textarea.inp { resize: vertical; min-height: 80px; }
       let html = '';
       if (ty.model === 'building') {
         html = '<div class="grid g4">' +
-          '<div><label class="fl">عدد الأقبية</label><input class="inp num" id="st-base" type="number" min="0" value="1"></div>' +
-          '<div><label class="fl">عدد الأدوار المتكررة</label><input class="inp num" id="st-floors" type="number" min="0" value="3"></div>' +
-          '<div><label class="fl">ميزانين</label><div><label class="small"><input type="checkbox" id="st-mz"> يوجد</label></div></div>' +
-          '<div><label class="fl">سطح</label><div><label class="small"><input type="checkbox" id="st-rf" checked> يوجد</label></div></div>' +
+          '<div><label class="fl">' + I18n.t('عدد الأقبية') + '</label><input class="inp num" id="st-base" type="number" min="0" value="1"></div>' +
+          '<div><label class="fl">' + I18n.t('عدد الأدوار المتكررة') + '</label><input class="inp num" id="st-floors" type="number" min="0" value="3"></div>' +
+          '<div><label class="fl">' + I18n.t('ميزانين') + '</label><div><label class="small"><input type="checkbox" id="st-mz"> ' + I18n.t('يوجد') + '</label></div></div>' +
+          '<div><label class="fl">' + I18n.t('سطح') + '</label><div><label class="small"><input type="checkbox" id="st-rf" checked> ' + I18n.t('يوجد') + '</label></div></div>' +
           '</div>';
       } else if (ty.model === 'linear') {
         html = '<div class="grid g2">' +
-          '<div><label class="fl">الطول الكلي (كم)</label><input class="inp num" id="st-len" type="number" min="0" step="any" value="5" placeholder="مثال: 12"></div>' +
-          '<div><label class="fl">طول المقطع (كم)</label><input class="inp num" id="st-seg" type="number" min="0.1" step="any" value="1"></div>' +
+          '<div><label class="fl">' + I18n.t('الطول الكلي (كم)') + '</label><input class="inp num" id="st-len" type="number" min="0" step="any" value="5" placeholder="' + I18n.t('مثال: 12') + '"></div>' +
+          '<div><label class="fl">' + I18n.t('طول المقطع (كم)') + '</label><input class="inp num" id="st-seg" type="number" min="0.1" step="any" value="1"></div>' +
           '</div>';
       } else if (ty.model === 'zones') {
-        html = '<div><label class="fl">عدد الوحدات (' + esc(ty.unit) + ')</label><input class="inp num" id="st-count" type="number" min="1" value="5" style="max-width:160px"></div>';
+        html = '<div><label class="fl">' + I18n.t('عدد الوحدات') + ' (' + esc(I18n.t(ty.unit)) + ')</label><input class="inp num" id="st-count" type="number" min="1" value="5" style="max-width:160px"></div>';
       } else {
-        html = '<div><label class="fl">أسماء الوحدات (سطر لكل وحدة)</label><textarea class="inp" id="st-names" rows="4" placeholder="المرحلة الأولى&#10;المرحلة الثانية&#10;الموقع العام"></textarea></div>';
+        html = '<div><label class="fl">' + I18n.t('أسماء الوحدات (سطر لكل وحدة)') + '</label><textarea class="inp" id="st-names" rows="4" placeholder="' + I18n.t('المرحلة الأولى') + '&#10;' + I18n.t('المرحلة الثانية') + '&#10;' + I18n.t('الموقع العام') + '"></textarea></div>';
       }
       box.innerHTML = html + '<div class="small muted mt" id="st-preview"></div>';
       box.querySelectorAll('input,textarea').forEach(function (i) { i.addEventListener('input', previewStruct); });
@@ -9399,8 +9438,8 @@ textarea.inp { resize: vertical; min-height: 80px; }
       const type = el.querySelector('#np-type').value;
       const res = VS.buildStructure(type, structParams());
       const prev = el.querySelector('#st-preview');
-      if (prev) prev.innerHTML = '🧱 سيُنشأ <b class="num">' + res.floors.length + '</b> ' + esc(VS.projectTypeOf(type).unit) +
-        ': ' + res.floors.slice(0, 8).map(function (f) { return esc(f.name); }).join(' · ') + (res.floors.length > 8 ? ' …' : '');
+      if (prev) prev.innerHTML = '🧱 ' + I18n.t('سيُنشأ') + ' <b class="num">' + res.floors.length + '</b> ' + esc(I18n.t(VS.projectTypeOf(type).unit)) +
+        ': ' + res.floors.slice(0, 8).map(function (f) { return esc(I18n.t(f.name)); }).join(' · ') + (res.floors.length > 8 ? ' …' : '');
     }
     el.querySelector('#np-type').addEventListener('change', renderStruct);
     renderStruct();
@@ -9926,7 +9965,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
       P.disciplines.map(function (d) {
         const n = ctx.S.boqItems.filter(function (b) { return b.discipline === d.id; }).length;
         return '<div class="flex" style="justify-content:space-between;border-bottom:1px solid rgba(34,44,64,.5);padding:10px 2px">' +
-          '<span>' + d.icon + ' ' + esc(d.name) + '</span>' +
+          '<span>' + d.icon + ' ' + esc(I18n.t(d.name)) + '</span>' +
           '<span class="small"><b class="num">' + n + '</b>' + I18n.t(' بند مربوط ') + '<span class="pill p-ok">✓</span></span></div>';
       }).join('') +
       '<div class="small muted mt">' + I18n.t('💡 كل بند كميات مربوط بعناصر النموذج، فيتلوّن العنصر ساطعاً في عرض المالك عند اكتمال البند واعتماد مستخلصه.') + '</div></div></div>' +
@@ -9940,7 +9979,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
       '<div><label class="fl">' + I18n.t('المنطقة') + '</label><select class="inp" id="pd-zone"><option value="">' + I18n.t('كامل الدور') + '</option>' +
       ((VS.ZONE_NAMES || []).map(function (zn, zi) { return '<option value="' + zi + '">' + esc(I18n.t(zn)) + '</option>'; }).join('')) + '</select></div>' +
       '<div><label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="pd-disc">' +
-      P.disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(d.name) + '</option>'; }).join('') + '</select></div>' +
+      P.disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') + '</select></div>' +
       '<div><label class="fl">' + I18n.t('الملف') + '</label><input class="inp" id="pd-file" type="file" accept=".dwg,.dxf,.pdf,.png,.jpg,.jpeg,.webp"></div>' +
       '</div>' +
       '<button class="btn sm mb" id="pd-add">' + I18n.t('➕ رفع المخطط وربطه بجدول الكميات') + '</button>' +
@@ -9952,7 +9991,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
         return '<tr><td class="num small"><b>' + esc(dr.ref) + '</b></td><td>' + esc(dr.title) + '<div class="small muted">📎 ' + VS.att(dr.file) + '</div></td>' +
           '<td class="small">' + (dr.floor === 'ELEV' ? I18n.t('الواجهات') : esc(VS.floorName(ctx, dr.floor))) + '</td>' +
           '<td class="small">' + esc(zoneLbl) + '</td>' +
-          '<td class="small">' + d.icon + ' ' + esc(d.name) + '</td>' +
+          '<td class="small">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</td>' +
           '<td class="small muted num">' + esc(dr.date || '') + '</td>' +
           '<td>' + (nLinked ? '<span class="pill p-ok">' + nLinked + ' ' + I18n.t('منطقة مربوطة') + '</span>' : '<span class="pill p-muted">' + I18n.t('غير مربوط') + '</span>') + '</td>' +
           '<td><button class="btn ghost sm" data-dview="' + esc(dr.id) + '">' + I18n.t('فتح') + ' ↗</button></td></tr>';
@@ -10023,7 +10062,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
 
     el.innerHTML =
       '<div class="grid g4 mb">' +
-      '<div class="card kpi"><div class="lbl">' + I18n.t('عقد ') + d.icon + ' ' + esc(d.name) + '</div><div class="val">' + VS.millions(c.contractValue) + '</div>' +
+      '<div class="card kpi"><div class="lbl">' + I18n.t('عقد ') + d.icon + ' ' + esc(I18n.t(d.name)) + '</div><div class="val">' + VS.millions(c.contractValue) + '</div>' +
       '<div class="sub num">' + esc(c.startDate) + ' ← ' + esc(c.endDate) + '</div></div>' +
       '<div class="card kpi ' + (sums.delayed ? 'k-danger' : 'k-ok') + '"><div class="lbl">' + I18n.t('نسبة الإنجاز') + '</div><div class="val num">' + sums.progress + '%</div>' +
       '<div class="sub">' + I18n.t('المخطط ') + '<b class="num">' + sums.plannedProgress + '%</b>' + (sums.delayed ? ' · <span class="trend-down">' + I18n.t('متأخر') + '</span>' : ' · <span class="trend-up">' + I18n.t('ضمن الجدول') + '</span>') + '</div></div>' +
@@ -10154,7 +10193,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
           return '<tr data-boq-row="' + esc(b.id) + '" data-search="' + esc(searchKey) + '"' + (ceilingPct <= 0 ? ' class="m-boq-zero"' : '') + '>' +
             '<td class="num small">' + esc(b.code || '') + '</td>' +
             '<td>' + esc(b.description) + '<div class="small muted">' + esc(b.floor === 'ALL' ? I18n.t('كامل المشروع') : b.floor) + '</div></td>' +
-            '<td class="num small">' + (b.qty || 0) + ' <span class="muted">' + esc(b.unit || '') + '</span></td>' +
+            '<td class="num small">' + (b.qty || 0) + ' <span class="muted">' + esc(I18n.t(b.unit || '')) + '</span></td>' +
             '<td class="num small">' + (b.progress || 0) + '%</td>' +
             '<td class="num small" style="color:var(--status-ok)">' + ceilingPct + '%</td>' +
             '<td class="m-boq-action">' +
@@ -11802,7 +11841,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
           '<h3 style="margin:0">' + d.icon + ' ' + esc(c.name) + '</h3>' +
           (canEdit ? '<button class="btn ghost sm" data-cedit="' + c.id + '">✏️ ' + I18n.t('تحديث البيانات') + '</button>' : '') + '</div>' +
           '<div class="grid g2 small" style="gap:8px;margin-top:12px">' +
-          '<div>🏷️ ' + I18n.t('التخصص: ') + '<b>' + esc(d.name) + '</b></div>' +
+          '<div>🏷️ ' + I18n.t('التخصص: ') + '<b>' + esc(I18n.t(d.name)) + '</b></div>' +
           '<div>📄 ' + I18n.t('السجل التجاري: ') + '<b class="num">' + esc(c.crNumber || '—') + '</b></div>' +
           '<div>📍 ' + I18n.t('العنوان: ') + esc(c.address || '—') + '</div>' +
           '<div>👤 ' + I18n.t('مسؤول التواصل: ') + '<b>' + esc(c.contactPerson || '—') + '</b></div>' +
@@ -11884,14 +11923,14 @@ textarea.inp { resize: vertical; min-height: 80px; }
       '<h3 style="margin:0">🗄️ ' + I18n.t('خادم الملفات المركزي') + ' <span class="hint">' + I18n.t('استرجاع سهل، سجل نسخ لكل ملف، وتنظيم بالفئات') + '</span></h3>' +
       '<div class="flex"><input class="inp" id="fs-upfile" type="file" style="max-width:220px">' +
       '<select class="inp" id="fs-upcat" style="max-width:170px">' +
-      DOC_CATEGORIES.map(function (c) { return '<option>' + c + '</option>'; }).join('') + '</select>' +
+      DOC_CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(I18n.t(c)) + '</option>'; }).join('') + '</select>' +
       '<button class="btn sm" id="fs-up">⬆ ' + I18n.t('رفع للخادم') + '</button></div></div>' +
       '<div class="grid" style="grid-template-columns:2fr 1fr;gap:10px;margin-bottom:14px">' +
       '<input class="inp" id="fs-q" placeholder="🔍 ' + I18n.t('بحث بالاسم أو الكود أو الرافع...') + '" value="' + esc(fsState.q) + '">' +
       '<select class="inp" id="fs-cat"><option value="all">' + I18n.t('كل الفئات') + '</option>' +
       DOC_CATEGORIES.map(function (c) {
         const n = (ctx.S.files || []).filter(function (f) { return (f.category || 'أخرى') === c; }).length;
-        return n ? '<option' + (fsState.cat === c ? ' selected' : '') + '>' + c + '</option>' : '';
+        return n ? '<option value="' + esc(c) + '"' + (fsState.cat === c ? ' selected' : '') + '>' + esc(I18n.t(c)) + '</option>' : '';
       }).join('') + '</select></div>' +
       (files.length ?
         '<div class="tbl-wrap" style="max-height:55vh;overflow-y:auto"><table class="tbl"><thead><tr>' +
@@ -11900,7 +11939,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
           const nv = (f.versions || []).length;
           return '<tr><td class="num small" style="white-space:nowrap"><b style="color:var(--accent2)">' + esc(f.docCode || '—') + '</b></td>' +
             '<td class="small" style="max-width:260px;direction:ltr;text-align:right">📎 ' + esc(f.name || '') + '</td>' +
-            '<td class="small"><span class="pill p-muted">' + esc(f.category || 'أخرى') + '</span></td>' +
+            '<td class="small"><span class="pill p-muted">' + esc(I18n.t(f.category || 'أخرى')) + '</span></td>' +
             '<td class="small num">' + fmtSize(f.size) + '</td>' +
             '<td class="small">' + esc(f.by || '—') + '</td>' +
             '<td class="small muted num">' + esc(f.date || '') + '</td>' +
@@ -12016,19 +12055,19 @@ textarea.inp { resize: vertical; min-height: 80px; }
       '<div class="card mb"><h3>📁 ' + I18n.t('وثائق المشروع: ') + esc(P.name || '') + ' <span class="hint">' + I18n.t('مستودع مستندات هذا المشروع — كل ما يخصه في مكان واحد مُكوَّد') + '</span></h3>' +
       (canUp ? '<div class="flex mt"><input class="inp" id="pd2-file" type="file" style="max-width:240px">' +
         '<select class="inp" id="pd2-cat" style="max-width:190px">' +
-        DOC_CATEGORIES.map(function (c) { return '<option' + (sel === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>' +
+        DOC_CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '"' + (sel === c ? ' selected' : '') + '>' + esc(I18n.t(c)) + '</option>'; }).join('') + '</select>' +
         '<button class="btn sm" id="pd2-up">⬆ ' + I18n.t('إضافة للمستودع') + '</button></div>' : '') + '</div>' +
 
       '<div class="grid" style="grid-template-columns:repeat(3,1fr);gap:12px" class="mb">' +
       DOC_CATEGORIES.map(function (c) {
         const n = (byCat[c] || []).length;
         return '<div class="card" data-pcat="' + esc(c) + '" style="cursor:pointer;padding:16px;border-color:' + (sel === c ? 'var(--accent)' : 'var(--border)') + '">' +
-          '<div class="flex" style="justify-content:space-between"><b>' + (CAT_ICONS[c] || '📎') + ' ' + esc(c) + '</b>' +
+          '<div class="flex" style="justify-content:space-between"><b>' + (CAT_ICONS[c] || '📎') + ' ' + esc(I18n.t(c)) + '</b>' +
           '<span class="pill ' + (n ? 'p-info' : 'p-muted') + ' num">' + n + '</span></div></div>';
       }).join('') + '</div>' +
 
       (sel ?
-        '<div class="card mt"><h3>' + (CAT_ICONS[sel] || '📎') + ' ' + esc(sel) + '</h3>' +
+        '<div class="card mt"><h3>' + (CAT_ICONS[sel] || '📎') + ' ' + esc(I18n.t(sel)) + '</h3>' +
         ((byCat[sel] || []).length ?
           '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + I18n.t('الكود') + '</th><th>' + I18n.t('الملف') + '</th><th>' + I18n.t('الحجم') + '</th><th>' + I18n.t('رفعه') + '</th><th>' + I18n.t('التاريخ') + '</th><th>' + I18n.t('النسخ') + '</th><th></th></tr></thead><tbody>' +
           byCat[sel].map(function (f) {
@@ -12138,7 +12177,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
       '<label class="fl">' + I18n.t('اسم النموذج') + '</label><input class="inp" id="bm-cname" placeholder="BassirTower_Rev04.ifc">' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('الإصدار') + '</label><input class="inp num" id="bm-crev" placeholder="Rev-04"></div>' +
       '<div><label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="bm-cdisc"><option value="federated">' + I18n.t('موحد Federated') + '</option>' +
-      (ctx.S.projects[0] ? ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(d.name) + '</option>'; }).join('') : '') +
+      (ctx.S.projects[0] ? ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') : '') +
       '</select></div></div>' +
       '<label class="fl">' + I18n.t('رابط النموذج السحابي') + '</label><input class="inp num" id="bm-curl" dir="ltr" placeholder="https://acc.autodesk.com/...">' +
       '<div class="m-actions"><button class="btn block" id="bm-cloud">☁️ ' + I18n.t('ربط النموذج السحابي') + '</button></div></div>' +
@@ -12148,7 +12187,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
       '<label class="fl">' + I18n.t('ملف النموذج') + '</label><input class="inp" id="bm-file" type="file" accept=".ifc,.rvt,.nwd,.nwc">' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('الإصدار') + '</label><input class="inp num" id="bm-frev" placeholder="Rev-04"></div>' +
       '<div><label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="bm-fdisc"><option value="federated">' + I18n.t('موحد Federated') + '</option>' +
-      (ctx.S.projects[0] ? ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(d.name) + '</option>'; }).join('') : '') +
+      (ctx.S.projects[0] ? ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') : '') +
       '</select></div></div>' +
       '<div class="m-actions"><button class="btn block" id="bm-local">⬆ ' + I18n.t('رفع النموذج وربطه بجدول الكميات') + '</button></div>' +
       '<div class="small muted" id="bm-progress"></div></div></div>' +
@@ -12338,7 +12377,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
           '<td class="small">' + esc(c.location || '') + '</td>' +
           '<td>' + (canEdit ?
             '<select class="inp" data-camfloor="' + c.id + '" style="padding:6px 10px;font-size:12px"><option value="">— ' + I18n.t('غير مربوط') + ' —</option>' +
-            P.floors.map(function (f2) { return '<option value="' + f2.id + '"' + (c.bimFloor === f2.id ? ' selected' : '') + '>' + esc(f2.name) + '</option>'; }).join('') + '</select>'
+            P.floors.map(function (f2) { return '<option value="' + f2.id + '"' + (c.bimFloor === f2.id ? ' selected' : '') + '>' + esc(I18n.t(f2.name)) + '</option>'; }).join('') + '</select>'
             : '<span class="small">' + esc(VS.floorName(ctx, c.bimFloor) || '—') + '</span>') + '</td>' +
           '<td>' + (canEdit ?
             '<select class="inp" data-camdisc="' + c.id + '" style="padding:6px 10px;font-size:12px"><option value="">—</option>' +
@@ -13230,7 +13269,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
 
     el.innerHTML =
       '<div class="card mb"><div class="flex" style="justify-content:space-between;flex-wrap:wrap">' +
-      '<h3 style="margin:0">🗂️ ' + I18n.t('مراحل المشروع') + ' <span class="hint">' + I18n.t('نوع المشروع: ') + esc(P.type || I18n.t('غير محدد')) + ' — ' + I18n.t('قابلة للتخصيص') + '</span></h3>' +
+      '<h3 style="margin:0">🗂️ ' + I18n.t('مراحل المشروع') + ' <span class="hint">' + I18n.t('نوع المشروع: ') + esc(I18n.t(P.type || 'غير محدد')) + ' — ' + I18n.t('قابلة للتخصيص') + '</span></h3>' +
       (canEdit ? '<div class="flex"><select class="inp" id="ph-tmpl" style="max-width:220px"><option value="">' + I18n.t('تطبيق قالب حسب النوع...') + '</option>' +
         Object.keys(templates).map(function (t) { return '<option value="' + esc(t) + '">' + esc(t === 'default' ? I18n.t('قالب افتراضي') : t) + '</option>'; }).join('') + '</select>' +
         '<button class="btn sm" id="ph-add">➕ ' + I18n.t('مرحلة') + '</button></div>' : '') + '</div>' +
@@ -13255,7 +13294,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
       (canEdit ? (function () {
         const cityOpts = Object.keys((VS.CITY_COORDS) || {}).map(function (c) {
           var ll = VS.CITY_COORDS[c];
-          return '<option value="' + ll[0] + ',' + ll[1] + '">' + esc(c) + '</option>';
+          return '<option value="' + ll[0] + ',' + ll[1] + '">' + esc(I18n.t(c)) + '</option>';
         }).join('');
         const hasCoords = (P.lat != null && P.lng != null);
         return '<div class="card mb"><div class="flex" style="justify-content:space-between;flex-wrap:wrap">' +
@@ -13274,20 +13313,20 @@ textarea.inp { resize: vertical; min-height: 80px; }
         const fa = P.floorAreas || {};
         const totalA = (P.floors || []).reduce(function (a, f) { return a + (Number(fa[f.id]) || 0); }, 0);
         return '<div class="card mb"><div class="flex" style="justify-content:space-between;flex-wrap:wrap">' +
-          '<h3 style="margin:0">📐 مساحات الأدوار (م²) <span class="hint">تُستخدم لتوزيع كميات جدول الكميات على الأدوار «حسب المساحة»</span></h3>' +
-          '<button class="btn sm" id="fa-save">💾 حفظ المساحات</button></div>' +
-          '<div class="small muted" style="margin:8px 0">أدخل مساحة البناء لكل دور مرة واحدة؛ يستعملها النظام لتوزيع البنود الإجمالية (كالدهان والبلاط) على الأدوار تلقائياً.</div>' +
+          '<h3 style="margin:0">📐 ' + I18n.t('مساحات الأدوار (م²)') + ' <span class="hint">' + I18n.t('تُستخدم لتوزيع كميات جدول الكميات على الأدوار «حسب المساحة»') + '</span></h3>' +
+          '<button class="btn sm" id="fa-save">💾 ' + I18n.t('حفظ المساحات') + '</button></div>' +
+          '<div class="small muted" style="margin:8px 0">' + I18n.t('أدخل مساحة البناء لكل دور مرة واحدة؛ يستعملها النظام لتوزيع البنود الإجمالية (كالدهان والبلاط) على الأدوار تلقائياً.') + '</div>' +
           '<div class="grid g4" style="margin-top:4px">' +
           (P.floors || []).map(function (f) {
-            return '<div><label class="fl">' + esc(f.name) + '</label><input class="inp num" data-fa="' + esc(f.id) + '" type="number" min="0" step="any" value="' + (fa[f.id] != null ? fa[f.id] : '') + '" placeholder="م²" dir="ltr"></div>';
+            return '<div><label class="fl">' + esc(I18n.t(f.name)) + '</label><input class="inp num" data-fa="' + esc(f.id) + '" type="number" min="0" step="any" value="' + (fa[f.id] != null ? fa[f.id] : '') + '" placeholder="' + I18n.t('م²') + '" dir="ltr"></div>';
           }).join('') + '</div>' +
-          '<div class="small muted mt">الإجمالي الحالي: <b class="num">' + totalA.toLocaleString('en-US') + '</b> م²</div></div>';
+          '<div class="small muted mt">' + I18n.t('الإجمالي الحالي:') + ' <b class="num">' + totalA.toLocaleString('en-US') + '</b> ' + I18n.t('م²') + '</div></div>';
       })() : '') +
 
       '<div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>' + I18n.t('المرحلة') + '</th><th>' + I18n.t('مخطط') + '</th><th>' + I18n.t('فعلي') + '</th><th>' + I18n.t('الإنجاز') + '</th>' + (canEdit ? '<th></th>' : '') + '</tr></thead><tbody>' +
       tasks.map(function (t, i) {
         return '<tr><td class="num small">' + (i + 1) + '</td>' +
-          '<td><b>' + esc(t.name) + '</b>' + (t.phaseKey ? '<div class="small muted" dir="ltr" style="text-align:right">' + esc((lib.find(function (l) { return l.key === t.phaseKey; }) || {}).en || '') + '</div>' : '') + '</td>' +
+          '<td><b>' + esc(I18n.getLang() === 'en' && t.phaseKey ? ((lib.find(function (l) { return l.key === t.phaseKey; }) || {}).en || t.name) : t.name) + '</b>' + (t.phaseKey && I18n.getLang() !== 'en' ? '<div class="small muted" dir="ltr" style="text-align:right">' + esc((lib.find(function (l) { return l.key === t.phaseKey; }) || {}).en || '') + '</div>' : '') + '</td>' +
           '<td class="small muted num">' + esc(t.startPlanned || '') + ' ← ' + esc(t.endPlanned || '') + '</td>' +
           '<td class="small muted num">' + esc(t.startActual || '—') + ' ← ' + esc(t.endActual || '—') + '</td>' +
           '<td><div class="flex" style="gap:6px"><div class="bar" style="flex:1"><i style="width:' + (t.progress || 0) + '%"></i></div><b class="num small">' + (t.progress || 0) + '%</b></div></td>' +
@@ -13382,7 +13421,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
     const m = modal(
       '<h3>' + (isEdit ? '✏️ ' + I18n.t('تحديث مرحلة') : '➕ ' + I18n.t('مرحلة جديدة')) + '</h3>' +
       '<label class="fl">' + I18n.t('من المكتبة (اختياري)') + '</label><select class="inp" id="ph-lib"><option value="">' + I18n.t('— مخصصة —') + '</option>' +
-      lib.map(function (l) { return '<option value="' + l.key + '"' + (t.phaseKey === l.key ? ' selected' : '') + '>' + esc(l.ar) + '</option>'; }).join('') + '</select>' +
+      lib.map(function (l) { return '<option value="' + l.key + '"' + (t.phaseKey === l.key ? ' selected' : '') + '>' + esc(I18n.getLang() === 'en' ? (l.en || l.ar) : l.ar) + '</option>'; }).join('') + '</select>' +
       '<label class="fl">' + I18n.t('اسم المرحلة') + '</label><input class="inp" id="ph-name" value="' + esc(t.name || '') + '">' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('بداية مخططة') + '</label><input class="inp" id="ph-sp" type="date" value="' + esc(t.startPlanned || '') + '"></div>' +
       '<div><label class="fl">' + I18n.t('نهاية مخططة') + '</label><input class="inp" id="ph-ep" type="date" value="' + esc(t.endPlanned || '') + '"></div></div>' +
@@ -13790,7 +13829,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
     const m = modal(
       '<h3>🏢 ' + esc(opts.title || t('توزيع يدوي على الأدوار')) + '</h3>' +
       (mode === 'qty'
-        ? '<div class="m-sub">' + t('الإجمالي المطلوب توزيعه:') + ' <b class="num">' + total + '</b> ' + esc(opts.unit || '') + '</div>'
+        ? '<div class="m-sub">' + t('الإجمالي المطلوب توزيعه:') + ' <b class="num">' + total + '</b> ' + esc(I18n.t(opts.unit || '')) + '</div>'
         : '<div class="m-sub">' + t('أدخل نسبة كل دور — يجب أن يكون المجموع 100% (تُطبَّق على كل بنود الملف)') + '</div>') +
       '<div class="tbl-wrap" style="max-height:48vh;overflow:auto"><table class="tbl"><thead><tr><th>' + t('الدور') + '</th><th>' + (mode === 'percent' ? t('النسبة %') : t('الكمية')) + '</th></tr></thead><tbody>' +
       floors.map(function (f) { return '<tr><td class="small">' + esc(f.name) + '</td><td><input class="inp num dm-in" data-f="' + esc(f.id) + '" type="number" min="0" step="any" style="max-width:130px" dir="ltr"></td></tr>'; }).join('') +
@@ -13861,7 +13900,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
       return '<tr>' +
         '<td class="num small">' + esc(b.code) + '</td>' +
         '<td>' + d.icon + ' ' + esc(b.description) + '<div class="small muted">' + esc(b.floor === 'ALL' ? t('كامل المشروع') : floorName(ctx, b.floor)) + '</div></td>' +
-        '<td class="num small">' + b.unitPrice.toLocaleString('en-US') + '<div class="muted">' + esc(b.unit) + '</div></td>' +
+        '<td class="num small">' + b.unitPrice.toLocaleString('en-US') + '<div class="muted">' + esc(I18n.t(b.unit)) + '</div></td>' +
         '<td class="num small">' + qty + '</td>' +
         '<td class="num small" style="color:var(--status-ok)">' + fmt(approvedQty) + '<div class="muted">' + approved + '%</div></td>' +
         '<td class="num small" style="color:var(--status-info)">' + fmt(pendingVerifyQty) + (pendPct ? '<div class="muted">' + t('بانتظار اعتماد الاستشاري') + ' +' + pendPct + '%</div>' : '') + '</td>' +
@@ -13947,11 +13986,11 @@ textarea.inp { resize: vertical; min-height: 80px; }
         const remainingAmount = Math.round(remaining * unitPrice * 100) / 100;
         const m = VS.modal(
           '<h3>➕ ' + t('تسجيل تنفيذ') + ' — ' + esc(b.description) + '</h3>' +
-          '<div class="m-sub">' + t('المتبقي من إجمالي كمية البند:') + ' <b class="num">' + remaining + '</b> ' + esc(b.unit) +
+          '<div class="m-sub">' + t('المتبقي من إجمالي كمية البند:') + ' <b class="num">' + remaining + '</b> ' + esc(I18n.t(b.unit)) +
             (totalQty ? ' (' + remainingPct + '%)' : '') + (unitPrice ? ' · ' + money(remainingAmount) : '') + '</div>' +
           '<label class="fl">' + t('أدخل الكمية المُنفَّذة بأي من الطرق الثلاث التالية — القيم الثلاث مرتبطة تلقائياً وتتحدّث معاً') + '</label>' +
           '<div class="grid g3" style="gap:8px">' +
-            '<div><label class="fl small">' + t('الكمية') + ' (' + esc(b.unit || '') + ')</label>' +
+            '<div><label class="fl small">' + t('الكمية') + ' (' + esc(I18n.t(b.unit || '')) + ')</label>' +
               '<input class="inp num" id="rx-qty" type="number" min="0" max="' + remaining + '" step="any" dir="ltr"></div>' +
             '<div><label class="fl small">' + t('النسبة %') + '</label>' +
               '<input class="inp num" id="rx-pct" type="number" min="0" max="' + remainingPct + '" step="any" dir="ltr"' + (totalQty ? '' : ' disabled') + '></div>' +
@@ -14069,7 +14108,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
             '<div class="flex" style="justify-content:space-between;flex-wrap:wrap"><b class="small">✅ ' + working.length + ' ' + t('بند') + ' (' + t('قيمة') + ' ' + money(Math.round(totalVal)) + ')</b>' +
             '<button class="btn sm" id="cboq-send">📤 ' + (hasBaseline ? t('إرسال طلب التعديل للاعتماد') : t('إرسال للاستشاري للاعتماد')) + '</button></div>' +
             '<div class="tbl-wrap mt" style="max-height:32vh;overflow:auto"><table class="tbl"><thead><tr><th>' + t('الوصف') + '</th><th>' + t('الدور') + '</th><th>' + t('الوحدة') + '</th><th>' + t('الكمية') + '</th><th>' + t('السعر') + '</th></tr></thead><tbody>' +
-            working.slice(0, 300).map(function (p) { return '<tr><td class="small">' + esc(p.description) + '</td><td class="small">' + esc(fname(p.floor)) + '</td><td class="small">' + esc(p.unit) + '</td><td class="num small">' + p.qty + '</td><td class="num small">' + p.unitPrice.toLocaleString('en-US') + '</td></tr>'; }).join('') +
+            working.slice(0, 300).map(function (p) { return '<tr><td class="small">' + esc(p.description) + '</td><td class="small">' + esc(fname(p.floor)) + '</td><td class="small">' + esc(I18n.t(p.unit)) + '</td><td class="num small">' + p.qty + '</td><td class="num small">' + p.unitPrice.toLocaleString('en-US') + '</td></tr>'; }).join('') +
             '</tbody></table></div>';
           el.querySelector('#cboq-apply-dist').addEventListener('click', function () {
             const method = el.querySelector('#cboq-dist').value;
@@ -14116,7 +14155,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
         '<div class="tbl-wrap mt" style="max-height:32vh;overflow:auto"><table class="tbl"><thead><tr>' +
         '<th>' + t('الوصف') + '</th><th>' + t('الوحدة') + '</th><th>' + t('الكمية') + '</th><th>' + t('السعر') + '</th><th>' + t('الدور') + '</th><th>' + t('المنطقة') + '</th><th></th></tr></thead><tbody>' +
         boqDraft.map(function (it, i) {
-          return '<tr><td class="small">' + esc(it.description) + '</td><td class="small">' + esc(it.unit) + '</td>' +
+          return '<tr><td class="small">' + esc(it.description) + '</td><td class="small">' + esc(I18n.t(it.unit)) + '</td>' +
             '<td class="num small">' + it.qty + '</td><td class="num small">' + it.unitPrice.toLocaleString('en-US') + '</td>' +
             '<td class="small">' + esc(it.floor === 'ALL' ? t('كامل المشروع') : floorName(ctx, it.floor)) + '</td>' +
             '<td class="small">' + esc(t((VS.ZONE_NAMES || [])[Number(it.zone)] || '')) + '</td>' +
@@ -14646,6 +14685,150 @@ textarea.inp { resize: vertical; min-height: 80px; }
   const esc = VS.esc, money = VS.money, toast = VS.toast, modal = VS.modal, pill = VS.pill;
   const t = I18n.t;
 
+  I18n.registerDict({
+    'لوحة بصير بزنس': 'Bassir Business Dashboard',
+    'نظرة على اشتراكات ودخل منصّتك': "An overview of your platform's subscriptions and revenue",
+    'صفحة التسويق': 'Marketing page',
+    'تشغيل الفوترة الآن': 'Run billing now',
+    'الدخل الشهري المتكرر (MRR)': 'Monthly Recurring Revenue (MRR)',
+    'سنوياً': 'Annual',
+    'شهر': 'month',
+    'إجمالي الإيراد المحصّل': 'Total collected revenue',
+    'هذا الشهر': 'This month',
+    'المشتركون الفعّالون': 'Active subscribers',
+    'مشروع': 'project(s)',
+    'مستخدم': 'user(s)',
+    'مستحقّات غير محصّلة': 'Outstanding receivables',
+    'متأخرة': 'overdue',
+    'غير مدفوعة': 'unpaid',
+    'نمو النظام': 'System growth',
+    'مقارنةً بالشهر الماضي': 'vs last month',
+    'مشتركون جدد هذا الشهر': 'New subscribers this month',
+    'الشهر الماضي': 'Last month',
+    'نمو الدخل المتكرر (MRR)': 'Recurring revenue growth (MRR)',
+    'كان': 'was',
+    '📈 الدخل المتكرر ينمو مع كل مشترك جديد ومع كل مشروع يُضاف لمحفظة العملاء.':
+      '📈 Recurring revenue grows with every new subscriber and every project added to the client portfolio.',
+    'قمع التحويل': 'Conversion funnel',
+    'من زائر إلى مشترك': 'From visitor to subscriber',
+    '👀 زوّار دخلوا النظام': '👀 Visitors who entered',
+    '📝 سجّلوا شركاتهم': '📝 Registered their companies',
+    '💳 اشتركوا ودفعوا': '💳 Subscribed & paid',
+    'نسبة التحويل': 'Conversion rate',
+    'سجّلوا ولم يدفعوا بعد': 'registered but not yet paid',
+    'زاروا ولم يسجّلوا': 'visited but did not register',
+    '💡 كل زائر لم يشترِ هو فرصة بيع — تابعهم لرفع نسبة التحويل.':
+      '💡 Every non-buying visitor is a sales opportunity — follow up to raise conversion.',
+    'الإيراد الشهري': 'Monthly revenue',
+    'من الفواتير المدفوعة': 'from paid invoices',
+    'لا إيراد بعد': 'No revenue yet',
+    'المشتركون حسب الحالة': 'Subscribers by status',
+    'التسعير:': 'Pricing:',
+    'لكل مشروع / شهر — مشروعان =': 'per project / month — two =',
+    'ثلاثة =': 'three =',
+    'وهكذا.': 'and so on.',
+    'لماذا يشترك العميل في بصير — عيون المالك؟': 'Why does a client subscribe to Bassir — Owner Eyes?',
+    'قيمة تبيعها لكل دور': 'Value you sell to each role',
+    '👁 للمالك': '👁 For the Owner',
+    'يرى مشروعه مباشرةً دون زيارة الموقع': 'See the project directly without visiting the site',
+    'خريطة إنجاز على مخططاته الحقيقية تضيء مع التنفيذ': 'A progress map on the real drawings that lights up as work is executed',
+    'تقارير دورية ومؤشر صحة مالي/زمني': 'Periodic reports and a financial/schedule health index',
+    'قرارات واعتمادات موثّقة بالاسم والوقت': 'Decisions and approvals logged by name and time',
+    '🏛️ للاستشاري': '🏛️ For the Consultant',
+    'مراجعة واعتماد المستخلصات والطلبات في مكان واحد': 'Review and approve payment certificates and requests in one place',
+    'سجلّ مكتب فني كامل (RFI/WIR/مخالفات)': 'A full technical-office log (RFI/WIR/NCR)',
+    'ربط الكميات بالمخططات والنماذج': 'Linking BOQ quantities to drawings and models',
+    'تقليل الورق والمراسلات المبعثرة': 'Less paper and scattered correspondence',
+    '👷 للمقاول': '👷 For the Contractor',
+    'رفع جداول الكميات والبرنامج والمستخلصات بسهولة': 'Easily submit BOQs, schedules and payment certificates',
+    'متابعة المنجز والمتبقّي والتأخير لكل بند': 'Track done/remaining/delay for every item',
+    'توثيق أعماله وطلبات الاستلام': 'Document work and inspection requests',
+    'سرعة التحصيل بعد الاعتماد': 'Faster collection after approval',
+    'تمّت الفوترة — أُصدرت': 'Billing done —',
+    'فاتورة، أُوقف': 'invoice(s) issued,',
+    'مشترك متأخر': 'overdue subscriber(s) suspended',
+    // المشتركون
+    'المشتركون (المستأجرون)': 'Subscribers (tenants)',
+    'كل عميل اشترى النظام': 'Every client who bought the system',
+    'إضافة مشترك': 'Add subscriber',
+    'يعرض لك: الشركة، الباقة، عدد مشاريعها، قيمة الاشتراك (شهري/سنوي)، بداية ونهاية الاشتراك، الحالة، وآخر دفع والتجديد القادم.':
+      'Shows: company, plan, number of projects, subscription value (monthly/annual), start and end of subscription, status, last payment and next renewal.',
+    'الشركة': 'Company',
+    'الباقة': 'Plan',
+    'المشاريع': 'Projects',
+    'قيمة الاشتراك': 'Subscription value',
+    'مدّة الاشتراك': 'Subscription period',
+    'الحالة': 'Status',
+    'آخر دفع · التجديد': 'Last payment · renewal',
+    'لا مشتركون بعد': 'No subscribers yet',
+    'إلى': 'to',
+    'تجديد': 'renews',
+    'تفعيل': 'Activate',
+    'إيقاف': 'Suspend',
+    'فواتير': 'Invoices',
+    'فُعّل المشترك': 'Subscriber activated',
+    'أُوقف المشترك': 'Subscriber suspended',
+    'إيقاف يدوي من المالك': 'Manual suspension by owner',
+    'اسم الشركة': 'Company name',
+    'اسم المسؤول': 'Contact name',
+    'البريد': 'Email',
+    'الجوال': 'Mobile',
+    'عدد المشاريع': 'Number of projects',
+    'الحالة الأولية': 'Initial status',
+    'فعّال فوراً': 'Active now',
+    'تجريبي 14 يوم': 'Trial 14 days',
+    'بانتظار الدفع': 'Awaiting payment',
+    'حفظ': 'Save',
+    'إلغاء': 'Cancel',
+    'أدخل اسم الشركة': 'Enter the company name',
+    'أُضيف المشترك': 'Subscriber added',
+    'فواتير ': 'Invoices of ',
+    'الرقم': 'No.',
+    'الفترة': 'Period',
+    'المبلغ': 'Amount',
+    'لا فواتير': 'No invoices',
+    'تم': 'Done',
+    // الفواتير
+    'الفواتير والتحصيل': 'Invoices & collection',
+    'تشغيل الفوترة (إصدار + إيقاف المتأخرين)': 'Run billing (issue + suspend overdue)',
+    'الفوترة تلقائية شهرياً لكل مشترك فعّال؛ وعند تأخّر السداد يُوقف الحساب آلياً حتى الدفع.':
+      'Billing is automatic monthly for every active subscriber; on late payment the account is auto-suspended until paid.',
+    'المشترك': 'Subscriber',
+    'التفصيل': 'Breakdown',
+    'التاريخ': 'Date',
+    'تحصيل': 'Collect',
+    'دُفعت': 'Paid',
+    'تستحق': 'Due',
+    'حُصّلت الفاتورة — أُعيد تفعيل الحساب إن كان موقوفاً': 'Invoice collected — account reactivated if it was suspended',
+    'أُصدرت': 'Issued',
+    'فاتورة، أُوقف ': 'invoice(s),',
+    'مشترك': 'subscriber(s) suspended',
+    // الباقات
+    'الباقات والتسعير': 'Plans & pricing',
+    'التسعير لكل مشروع / شهر': 'Pricing per project / month',
+    'مشروع / شهر': 'project / month',
+    '💡 مثال: مالك لديه 3 مشاريع على الباقة القياسية =': '💡 Example: an owner with 3 projects on the Standard plan =',
+    'شهرياً.': 'per month.',
+    'فتح صفحة التسويق والتسجيل': 'Open the marketing & sign-up page',
+    // شارات الحالة
+    'فعّال': 'Active', 'تجريبي': 'Trial', 'موقوف': 'Suspended',
+    'مدفوعة': 'Paid', 'غير مدفوعة': 'Unpaid',
+    // أسماء الباقات ومزاياها (بيانات seed)
+    'الباقة القياسية': 'Standard plan',
+    'الباقة الاحترافية': 'Pro plan',
+    'عين المالك وخريطة الإنجاز': "Owner Eye & progress map",
+    'جداول الكميات والمستخلصات': 'BOQs & payment certificates',
+    'الجدول الزمني والتقارير': 'Schedule & reports',
+    'المستندات ونماذج BIM/IFC': 'Documents & BIM/IFC models',
+    'مراقبة الموقع والرصد البصري': 'Site monitoring & visual detection',
+    'عدد مستخدمين غير محدود': 'Unlimited users',
+    'كل مزايا القياسية': 'All Standard features',
+    'بث كاميرات مباشر + تحليل صور بالذكاء الاصطناعي': 'Live camera streaming + AI photo analysis',
+    'تكامل بريد/واتساب تلقائي': 'Automatic email/WhatsApp integration',
+    'تقارير ومخرجات ذات علامة المالك': "Owner-branded reports & outputs",
+    'أولوية الدعم': 'Priority support'
+  });
+
   function platformData(ctx) {
     const A = ctx.Sall || ctx.S || {};
     return {
@@ -14655,16 +14838,16 @@ textarea.inp { resize: vertical; min-height: 80px; }
       plans: A.plans || []
     };
   }
-  const SAR = function (n) { return Number(n || 0).toLocaleString('en-US') + ' ر.س'; };
+  const SAR = function (n) { return Number(n || 0).toLocaleString('en-US') + ' ' + (I18n.getLang() === 'en' ? 'SAR' : 'ر.س'); };
   const STATUS = {
     active: { cls: 'p-ok', label: 'فعّال', icon: '✓' },
     trial: { cls: 'p-info', label: 'تجريبي', icon: '🎁' },
     suspended: { cls: 'p-danger', label: 'موقوف', icon: '⛔' },
     pending: { cls: 'p-warn', label: 'بانتظار الدفع', icon: '⏳' }
   };
-  function statusChip(s) { const m = STATUS[s] || { cls: 'p-muted', label: s, icon: '•' }; return '<span class="pill ' + m.cls + '">' + m.icon + ' ' + m.label + '</span>'; }
+  function statusChip(s) { const m = STATUS[s] || { cls: 'p-muted', label: s, icon: '•' }; return '<span class="pill ' + m.cls + '">' + m.icon + ' ' + t(m.label) + '</span>'; }
   const invStatus = { paid: { cls: 'p-ok', label: 'مدفوعة' }, unpaid: { cls: 'p-warn', label: 'غير مدفوعة' }, overdue: { cls: 'p-danger', label: 'متأخرة' } };
-  function invChip(s) { const m = invStatus[s] || { cls: 'p-muted', label: s }; return '<span class="pill ' + m.cls + '">' + m.label + '</span>'; }
+  function invChip(s) { const m = invStatus[s] || { cls: 'p-muted', label: s }; return '<span class="pill ' + m.cls + '">' + t(m.label) + '</span>'; }
 
   // ============ لوحة المنصّة ============
   function renderPlatformOverview(el, ctx) {
@@ -14686,66 +14869,67 @@ textarea.inp { resize: vertical; min-height: 80px; }
 
     el.innerHTML =
       '<div class="flex" style="justify-content:space-between;flex-wrap:wrap;align-items:center;margin-bottom:6px">' +
-      '<h2 style="margin:0">📊 لوحة بصير بزنس <span class="hint">نظرة على اشتراكات ودخل منصّتك</span></h2>' +
-      '<div class="flex"><a class="btn ghost sm" href="/landing.html" target="_blank">🌐 صفحة التسويق</a>' +
-      '<button class="btn sm" id="biz-run-billing">⚙️ تشغيل الفوترة الآن</button></div></div>' +
+      '<h2 style="margin:0">📊 ' + t('لوحة بصير بزنس') + ' <span class="hint">' + t('نظرة على اشتراكات ودخل منصّتك') + '</span></h2>' +
+      '<div class="flex"><a class="btn ghost sm" href="/landing.html" target="_blank">🌐 ' + t('صفحة التسويق') + '</a>' +
+      '<button class="btn sm" id="biz-run-billing">⚙️ ' + t('تشغيل الفوترة الآن') + '</button></div></div>' +
 
       '<div class="grid g4 mb">' +
-      '<div class="card kpi k-ok"><div class="lbl">الدخل الشهري المتكرر (MRR)</div><div class="val">' + SAR(st.mrr) + '</div><div class="sub">سنوياً ' + SAR(st.arr) + '</div></div>' +
-      '<div class="card kpi"><div class="lbl">إجمالي الإيراد المحصّل</div><div class="val">' + SAR(st.totalRevenue) + '</div><div class="sub">هذا الشهر ' + SAR(st.revThisMonth) + '</div></div>' +
-      '<div class="card kpi k-info"><div class="lbl">المشتركون الفعّالون</div><div class="val num">' + (st.active || 0) + ' / ' + (st.tenants || 0) + '</div><div class="sub num">' + (st.activeProjects || 0) + ' مشروع · ' + (st.users || 0) + ' مستخدم</div></div>' +
-      '<div class="card kpi ' + ((st.overdue || 0) ? 'k-danger' : 'k-ok') + '"><div class="lbl">مستحقّات غير محصّلة</div><div class="val">' + SAR(st.outstanding) + '</div><div class="sub">' + (st.overdue || 0) + ' متأخرة · ' + (st.unpaid || 0) + ' غير مدفوعة</div></div>' +
+      '<div class="card kpi k-ok"><div class="lbl">' + t('الدخل الشهري المتكرر (MRR)') + '</div><div class="val">' + SAR(st.mrr) + '</div><div class="sub">' + t('سنوياً') + ' ' + SAR(st.arr) + '</div></div>' +
+      '<div class="card kpi"><div class="lbl">' + t('إجمالي الإيراد المحصّل') + '</div><div class="val">' + SAR(st.totalRevenue) + '</div><div class="sub">' + t('هذا الشهر') + ' ' + SAR(st.revThisMonth) + '</div></div>' +
+      '<div class="card kpi k-info"><div class="lbl">' + t('المشتركون الفعّالون') + '</div><div class="val num">' + (st.active || 0) + ' / ' + (st.tenants || 0) + '</div><div class="sub num">' + (st.activeProjects || 0) + ' ' + t('مشروع') + ' · ' + (st.users || 0) + ' ' + t('مستخدم') + '</div></div>' +
+      '<div class="card kpi ' + ((st.overdue || 0) ? 'k-danger' : 'k-ok') + '"><div class="lbl">' + t('مستحقّات غير محصّلة') + '</div><div class="val">' + SAR(st.outstanding) + '</div><div class="sub">' + (st.overdue || 0) + ' ' + t('متأخرة') + ' · ' + (st.unpaid || 0) + ' ' + t('غير مدفوعة') + '</div></div>' +
       '</div>' +
 
       // ===== نمو النظام وقمع التحويل =====
       '<div class="grid g2 mb">' +
-      '<div class="card"><h3>🚀 نمو النظام <span class="hint">مقارنةً بالشهر الماضي</span></h3>' +
+      '<div class="card"><h3>🚀 ' + t('نمو النظام') + ' <span class="hint">' + t('مقارنةً بالشهر الماضي') + '</span></h3>' +
       '<div class="grid g2" style="gap:12px">' +
-      growthCard('مشتركون جدد هذا الشهر', st.newThisMonth || 0, st.tenantGrowthPct, 'الشهر الماضي ' + (st.newLastMonth || 0)) +
-      growthCard('نمو الدخل المتكرر (MRR)', SAR(st.mrr), st.mrrGrowthPct, 'كان ' + SAR(st.mrrLastMonth)) +
+      growthCard(t('مشتركون جدد هذا الشهر'), st.newThisMonth || 0, st.tenantGrowthPct, t('الشهر الماضي') + ' ' + (st.newLastMonth || 0)) +
+      growthCard(t('نمو الدخل المتكرر (MRR)'), SAR(st.mrr), st.mrrGrowthPct, t('كان') + ' ' + SAR(st.mrrLastMonth)) +
       '</div>' +
-      '<div class="small muted mt">📈 الدخل المتكرر ينمو مع كل مشترك جديد ومع كل مشروع يُضاف لمحفظة العملاء.</div></div>' +
+      '<div class="small muted mt">' + t('📈 الدخل المتكرر ينمو مع كل مشترك جديد ومع كل مشروع يُضاف لمحفظة العملاء.') + '</div></div>' +
 
-      '<div class="card"><h3>🧲 قمع التحويل <span class="hint">من زائر إلى مشترك</span></h3>' +
-      funnelRow('👀 زوّار دخلوا النظام', st.visits || 0, 100, 'var(--brand)') +
-      funnelRow('📝 سجّلوا شركاتهم', st.tenants || 0, pct(st.tenants, st.visits), 'var(--info)') +
-      funnelRow('💳 اشتركوا ودفعوا', st.buyers || 0, pct(st.buyers, st.visits), 'var(--ok)') +
+      '<div class="card"><h3>🧲 ' + t('قمع التحويل') + ' <span class="hint">' + t('من زائر إلى مشترك') + '</span></h3>' +
+      funnelRow(t('👀 زوّار دخلوا النظام'), st.visits || 0, 100, 'var(--brand)') +
+      funnelRow(t('📝 سجّلوا شركاتهم'), st.tenants || 0, pct(st.tenants, st.visits), 'var(--info)') +
+      funnelRow(t('💳 اشتركوا ودفعوا'), st.buyers || 0, pct(st.buyers, st.visits), 'var(--ok)') +
       '<div class="flex mt" style="gap:8px;flex-wrap:wrap">' +
-      '<span class="pill p-info">نسبة التحويل ' + (st.conversionPct || 0) + '%</span>' +
-      '<span class="pill p-warn">⏳ ' + (st.leads || 0) + ' سجّلوا ولم يدفعوا بعد</span>' +
-      '<span class="pill p-muted">🚶 ' + (st.notBought || 0) + ' زاروا ولم يسجّلوا</span>' +
+      '<span class="pill p-info">' + t('نسبة التحويل') + ' ' + (st.conversionPct || 0) + '%</span>' +
+      '<span class="pill p-warn">⏳ ' + (st.leads || 0) + ' ' + t('سجّلوا ولم يدفعوا بعد') + '</span>' +
+      '<span class="pill p-muted">🚶 ' + (st.notBought || 0) + ' ' + t('زاروا ولم يسجّلوا') + '</span>' +
       '</div>' +
-      '<div class="small muted mt">💡 كل زائر لم يشترِ هو فرصة بيع — تابعهم لرفع نسبة التحويل.</div></div>' +
+      '<div class="small muted mt">' + t('💡 كل زائر لم يشترِ هو فرصة بيع — تابعهم لرفع نسبة التحويل.') + '</div></div>' +
       '</div>' +
 
       '<div class="grid g2 mb">' +
-      '<div class="card"><h3>📈 الإيراد الشهري <span class="hint">من الفواتير المدفوعة</span></h3>' +
-      (months.length ? '<div class="flex" style="align-items:flex-end;height:180px;gap:10px;padding:8px 4px">' + bars + '</div>' : '<div class="empty"><div class="e-ico">📈</div>لا إيراد بعد</div>') + '</div>' +
-      '<div class="card"><h3>🏢 المشتركون حسب الحالة</h3>' +
+      '<div class="card"><h3>📈 ' + t('الإيراد الشهري') + ' <span class="hint">' + t('من الفواتير المدفوعة') + '</span></h3>' +
+      (months.length ? '<div class="flex" style="align-items:flex-end;height:180px;gap:10px;padding:8px 4px">' + bars + '</div>' : '<div class="empty"><div class="e-ico">📈</div>' + t('لا إيراد بعد') + '</div>') + '</div>' +
+      '<div class="card"><h3>🏢 ' + t('المشتركون حسب الحالة') + '</h3>' +
       [['active', st.active], ['trial', st.trial], ['pending', st.pending], ['suspended', st.suspended]].map(function (r) {
         const total = st.tenants || 1; const w = Math.round(((r[1] || 0) / total) * 100);
         return '<div style="margin:10px 0"><div class="flex" style="justify-content:space-between"><span class="small">' + statusChip(r[0]) + '</span><b class="num">' + (r[1] || 0) + '</b></div>' +
           '<div class="bar" style="height:8px;margin-top:4px"><i style="width:' + w + '%"></i></div></div>';
       }).join('') +
-      '<div class="small muted mt">💰 التسعير: <b class="num">' + SAR(st.pricePerProject) + '</b> لكل مشروع / شهر — مشروعان = ' + SAR(st.pricePerProject * 2) + '، ثلاثة = ' + SAR(st.pricePerProject * 3) + ' وهكذا.</div>' +
+      '<div class="small muted mt">💰 ' + t('التسعير:') + ' <b class="num">' + SAR(st.pricePerProject) + '</b> ' + t('لكل مشروع / شهر — مشروعان =') + ' ' + SAR(st.pricePerProject * 2) + (I18n.getLang() === 'en' ? ', ' : '، ') + t('ثلاثة =') + ' ' + SAR(st.pricePerProject * 3) + ' ' + t('وهكذا.') + '</div>' +
       '</div></div>' +
 
-      '<div class="card"><h3>💡 لماذا يشترك العميل في بصير — عيون المالك؟ <span class="hint">قيمة تبيعها لكل دور</span></h3>' +
+      '<div class="card"><h3>💡 ' + t('لماذا يشترك العميل في بصير — عيون المالك؟') + ' <span class="hint">' + t('قيمة تبيعها لكل دور') + '</span></h3>' +
       '<div class="grid g3">' +
-      valueCard('👁 للمالك', ['يرى مشروعه مباشرةً دون زيارة الموقع', 'خريطة إنجاز على مخططاته الحقيقية تضيء مع التنفيذ', 'تقارير دورية ومؤشر صحة مالي/زمني', 'قرارات واعتمادات موثّقة بالاسم والوقت']) +
-      valueCard('🏛️ للاستشاري', ['مراجعة واعتماد المستخلصات والطلبات في مكان واحد', 'سجلّ مكتب فني كامل (RFI/WIR/مخالفات)', 'ربط الكميات بالمخططات والنماذج', 'تقليل الورق والمراسلات المبعثرة']) +
-      valueCard('👷 للمقاول', ['رفع جداول الكميات والبرنامج والمستخلصات بسهولة', 'متابعة المنجز والمتبقّي والتأخير لكل بند', 'توثيق أعماله وطلبات الاستلام', 'سرعة التحصيل بعد الاعتماد']) +
+      valueCard(t('👁 للمالك'), ['يرى مشروعه مباشرةً دون زيارة الموقع', 'خريطة إنجاز على مخططاته الحقيقية تضيء مع التنفيذ', 'تقارير دورية ومؤشر صحة مالي/زمني', 'قرارات واعتمادات موثّقة بالاسم والوقت']) +
+      valueCard(t('🏛️ للاستشاري'), ['مراجعة واعتماد المستخلصات والطلبات في مكان واحد', 'سجلّ مكتب فني كامل (RFI/WIR/مخالفات)', 'ربط الكميات بالمخططات والنماذج', 'تقليل الورق والمراسلات المبعثرة']) +
+      valueCard(t('👷 للمقاول'), ['رفع جداول الكميات والبرنامج والمستخلصات بسهولة', 'متابعة المنجز والمتبقّي والتأخير لكل بند', 'توثيق أعماله وطلبات الاستلام', 'سرعة التحصيل بعد الاعتماد']) +
       '</div></div>';
 
     el.querySelector('#biz-run-billing').addEventListener('click', async function () {
       this.disabled = true;
-      try { const r = await Api.runBilling(); toast('⚙️ تمّت الفوترة — أُصدرت ' + r.issued + ' فاتورة، أُوقف ' + r.suspended + ' مشترك متأخر'); ctx.refresh(); }
+      try { const r = await Api.runBilling(); toast('⚙️ ' + t('تمّت الفوترة — أُصدرت') + ' ' + r.issued + ' ' + t('فاتورة، أُوقف') + ' ' + r.suspended + ' ' + t('مشترك متأخر')); ctx.refresh(); }
       catch (e) { toast(e.message, true); this.disabled = false; }
     });
   }
   function valueCard(title, items) {
-    return '<div class="card" style="background:var(--bg2)"><b>' + title + '</b><ul style="margin:8px 0 0;padding-right:18px">' +
-      items.map(function (x) { return '<li class="small" style="margin:4px 0">' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    const pad = I18n.getLang() === 'en' ? 'padding-left:18px' : 'padding-right:18px';
+    return '<div class="card" style="background:var(--bg2)"><b>' + title + '</b><ul style="margin:8px 0 0;' + pad + '">' +
+      items.map(function (x) { return '<li class="small" style="margin:4px 0">' + esc(t(x)) + '</li>'; }).join('') + '</ul></div>';
   }
   const pct = function (a, b) { return b ? Math.round((Number(a || 0) / Number(b)) * 100) : 0; };
   function growthCard(label, val, growthPct, subNote) {
@@ -14766,29 +14950,29 @@ textarea.inp { resize: vertical; min-height: 80px; }
   // ============ المشتركون (المستأجرون) ============
   function renderTenants(el, ctx) {
     const D = platformData(ctx);
-    const rows = D.tenants.map(function (t) {
-      const amount = (t.projectCount || 1) * (t.pricePerProject || 2000);
-      const nInv = D.invoices.filter(function (i) { return i.tenantId === t.id; }).length;
+    const rows = D.tenants.map(function (tn) {
+      const amount = (tn.projectCount || 1) * (tn.pricePerProject || 2000);
+      const nInv = D.invoices.filter(function (i) { return i.tenantId === tn.id; }).length;
       return '<tr>' +
-        '<td><b>' + esc(t.companyName) + '</b><div class="small muted">' + esc(t.contactName || '') + ' · ' + esc(t.email) + '</div></td>' +
-        '<td class="small">' + esc((D.plans.find(function (p) { return p.id === t.planId; }) || {}).name || t.planId) + '</td>' +
-        '<td class="num small">' + (t.projectCount || 1) + '</td>' +
-        '<td class="num small"><b>' + SAR(amount) + '</b><div class="muted">/شهر · سنوياً ' + SAR(amount * 12) + '</div></td>' +
-        '<td class="small num">' + esc(t.subscriptionStart || '—') + '<div class="muted">إلى ' + esc(t.subscriptionEnd || '—') + '</div></td>' +
-        '<td>' + statusChip(t.status) + (t.statusReason ? '<div class="small muted">' + esc(t.statusReason) + '</div>' : '') + '</td>' +
-        '<td class="small muted num">' + esc(t.lastPaymentAt || '—') + (t.nextInvoiceDate ? '<div class="muted">تجديد ' + esc(t.nextInvoiceDate) + '</div>' : '') + '</td>' +
+        '<td><b>' + esc(tn.companyName) + '</b><div class="small muted">' + esc(tn.contactName || '') + ' · ' + esc(tn.email) + '</div></td>' +
+        '<td class="small">' + esc((D.plans.find(function (p) { return p.id === tn.planId; }) || {}).name || tn.planId) + '</td>' +
+        '<td class="num small">' + (tn.projectCount || 1) + '</td>' +
+        '<td class="num small"><b>' + SAR(amount) + '</b><div class="muted">/' + t('شهر') + ' · ' + t('سنوياً') + ' ' + SAR(amount * 12) + '</div></td>' +
+        '<td class="small num">' + esc(tn.subscriptionStart || '—') + '<div class="muted">' + t('إلى') + ' ' + esc(tn.subscriptionEnd || '—') + '</div></td>' +
+        '<td>' + statusChip(tn.status) + (tn.statusReason ? '<div class="small muted">' + esc(tn.statusReason) + '</div>' : '') + '</td>' +
+        '<td class="small muted num">' + esc(tn.lastPaymentAt || '—') + (tn.nextInvoiceDate ? '<div class="muted">' + t('تجديد') + ' ' + esc(tn.nextInvoiceDate) + '</div>' : '') + '</td>' +
         '<td><div class="flex" style="gap:4px;flex-wrap:wrap">' +
-        (t.status !== 'active' ? '<button class="btn sm" data-activate="' + t.id + '">تفعيل</button>' : '<button class="btn danger sm" data-suspend="' + t.id + '">إيقاف</button>') +
-        '<button class="btn ghost sm" data-invs="' + t.id + '">فواتير (' + nInv + ')</button>' +
+        (tn.status !== 'active' ? '<button class="btn sm" data-activate="' + tn.id + '">' + t('تفعيل') + '</button>' : '<button class="btn danger sm" data-suspend="' + tn.id + '">' + t('إيقاف') + '</button>') +
+        '<button class="btn ghost sm" data-invs="' + tn.id + '">' + t('فواتير') + ' (' + nInv + ')</button>' +
         '</div></td></tr>';
     }).join('');
 
     el.innerHTML =
-      '<div class="card mb"><div class="flex" style="justify-content:space-between;flex-wrap:wrap"><h3 style="margin:0">🏢 المشتركون (المستأجرون) <span class="hint">كل عميل اشترى النظام</span></h3>' +
-      '<button class="btn sm" id="biz-add-tenant">➕ إضافة مشترك</button></div>' +
-      '<div class="small muted mb">يعرض لك: الشركة، الباقة، عدد مشاريعها، قيمة الاشتراك (شهري/سنوي)، بداية ونهاية الاشتراك، الحالة، وآخر دفع والتجديد القادم.</div>' +
-      '<div class="tbl-wrap mt"><table class="tbl"><thead><tr><th>الشركة</th><th>الباقة</th><th>المشاريع</th><th>قيمة الاشتراك</th><th>مدّة الاشتراك</th><th>الحالة</th><th>آخر دفع · التجديد</th><th></th></tr></thead><tbody>' +
-      (rows || '<tr><td colspan="8"><div class="empty"><div class="e-ico">🏢</div>لا مشتركون بعد</div></td></tr>') + '</tbody></table></div></div>';
+      '<div class="card mb"><div class="flex" style="justify-content:space-between;flex-wrap:wrap"><h3 style="margin:0">🏢 ' + t('المشتركون (المستأجرون)') + ' <span class="hint">' + t('كل عميل اشترى النظام') + '</span></h3>' +
+      '<button class="btn sm" id="biz-add-tenant">➕ ' + t('إضافة مشترك') + '</button></div>' +
+      '<div class="small muted mb">' + t('يعرض لك: الشركة، الباقة، عدد مشاريعها، قيمة الاشتراك (شهري/سنوي)، بداية ونهاية الاشتراك، الحالة، وآخر دفع والتجديد القادم.') + '</div>' +
+      '<div class="tbl-wrap mt"><table class="tbl"><thead><tr><th>' + t('الشركة') + '</th><th>' + t('الباقة') + '</th><th>' + t('المشاريع') + '</th><th>' + t('قيمة الاشتراك') + '</th><th>' + t('مدّة الاشتراك') + '</th><th>' + t('الحالة') + '</th><th>' + t('آخر دفع · التجديد') + '</th><th></th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="8"><div class="empty"><div class="e-ico">🏢</div>' + t('لا مشتركون بعد') + '</div></td></tr>') + '</tbody></table></div></div>';
 
     el.querySelectorAll('[data-activate]').forEach(function (b) { b.addEventListener('click', function () { setStatus(ctx, b.getAttribute('data-activate'), 'active'); }); });
     el.querySelectorAll('[data-suspend]').forEach(function (b) { b.addEventListener('click', function () { setStatus(ctx, b.getAttribute('data-suspend'), 'suspended', 'إيقاف يدوي من المالك'); }); });
@@ -14796,25 +14980,25 @@ textarea.inp { resize: vertical; min-height: 80px; }
     el.querySelector('#biz-add-tenant').addEventListener('click', function () { addTenantModal(ctx); });
   }
   async function setStatus(ctx, id, status, reason) {
-    try { await Api.setTenantStatus(id, status, reason); toast(status === 'active' ? '✓ فُعّل المشترك' : '⛔ أُوقف المشترك'); ctx.refresh(); }
+    try { await Api.setTenantStatus(id, status, reason); toast(status === 'active' ? '✓ ' + t('فُعّل المشترك') : '⛔ ' + t('أُوقف المشترك')); ctx.refresh(); }
     catch (e) { toast(e.message, true); }
   }
   function addTenantModal(ctx) {
-    const m = modal('<h3>➕ إضافة مشترك</h3>' +
-      '<label class="fl">اسم الشركة</label><input class="inp" id="ct-name">' +
-      '<label class="fl">اسم المسؤول</label><input class="inp" id="ct-contact">' +
-      '<div class="grid g2"><div><label class="fl">البريد</label><input class="inp" id="ct-email" type="email" dir="ltr"></div>' +
-      '<div><label class="fl">الجوال</label><input class="inp" id="ct-phone" dir="ltr"></div></div>' +
-      '<div class="grid g2"><div><label class="fl">عدد المشاريع</label><input class="inp num" id="ct-proj" type="number" min="1" value="1"></div>' +
-      '<div><label class="fl">الحالة الأولية</label><select class="inp" id="ct-status"><option value="active">فعّال فوراً</option><option value="trial">تجريبي 14 يوم</option><option value="pending">بانتظار الدفع</option></select></div></div>' +
-      '<div class="m-actions"><button class="btn" id="ct-save">حفظ</button><button class="btn mutedb" id="ct-cancel">إلغاء</button></div>');
+    const m = modal('<h3>➕ ' + t('إضافة مشترك') + '</h3>' +
+      '<label class="fl">' + t('اسم الشركة') + '</label><input class="inp" id="ct-name">' +
+      '<label class="fl">' + t('اسم المسؤول') + '</label><input class="inp" id="ct-contact">' +
+      '<div class="grid g2"><div><label class="fl">' + t('البريد') + '</label><input class="inp" id="ct-email" type="email" dir="ltr"></div>' +
+      '<div><label class="fl">' + t('الجوال') + '</label><input class="inp" id="ct-phone" dir="ltr"></div></div>' +
+      '<div class="grid g2"><div><label class="fl">' + t('عدد المشاريع') + '</label><input class="inp num" id="ct-proj" type="number" min="1" value="1"></div>' +
+      '<div><label class="fl">' + t('الحالة الأولية') + '</label><select class="inp" id="ct-status"><option value="active">' + t('فعّال فوراً') + '</option><option value="trial">' + t('تجريبي 14 يوم') + '</option><option value="pending">' + t('بانتظار الدفع') + '</option></select></div></div>' +
+      '<div class="m-actions"><button class="btn" id="ct-save">' + t('حفظ') + '</button><button class="btn mutedb" id="ct-cancel">' + t('إلغاء') + '</button></div>');
     m.querySelector('#ct-cancel').addEventListener('click', function () { m.remove(); });
     m.querySelector('#ct-save').addEventListener('click', async function () {
       const name = m.querySelector('#ct-name').value.trim();
-      if (!name) { toast('أدخل اسم الشركة', true); return; }
+      if (!name) { toast(t('أدخل اسم الشركة'), true); return; }
       try {
         await Api.createTenant({ companyName: name, contactName: m.querySelector('#ct-contact').value, email: m.querySelector('#ct-email').value, phone: m.querySelector('#ct-phone').value, projectCount: m.querySelector('#ct-proj').value, status: m.querySelector('#ct-status').value });
-        m.remove(); toast('✓ أُضيف المشترك'); ctx.refresh();
+        m.remove(); toast('✓ ' + t('أُضيف المشترك')); ctx.refresh();
       } catch (e) { toast(e.message, true); }
     });
   }
@@ -14822,17 +15006,17 @@ textarea.inp { resize: vertical; min-height: 80px; }
     const D = platformData(ctx);
     const tnt = D.tenants.find(function (x) { return x.id === tid; }) || {};
     const invs = D.invoices.filter(function (i) { return i.tenantId === tid; });
-    modal('<h3>🧾 فواتير ' + esc(tnt.companyName || '') + '</h3>' +
-      (invs.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>الرقم</th><th>الفترة</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>' +
-        invs.map(function (i) { return '<tr><td class="num small">' + esc(i.number) + '</td><td class="small num">' + esc(i.period) + '</td><td class="num small">' + SAR(i.amount) + '</td><td>' + invChip(i.status) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty">لا فواتير</div>') +
-      '<div class="m-actions"><button class="btn" onclick="this.closest(\'.modal-back\').remove()">تم</button></div>');
+    modal('<h3>🧾 ' + t('فواتير ') + esc(tnt.companyName || '') + '</h3>' +
+      (invs.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + t('الرقم') + '</th><th>' + t('الفترة') + '</th><th>' + t('المبلغ') + '</th><th>' + t('الحالة') + '</th></tr></thead><tbody>' +
+        invs.map(function (i) { return '<tr><td class="num small">' + esc(i.number) + '</td><td class="small num">' + esc(i.period) + '</td><td class="num small">' + SAR(i.amount) + '</td><td>' + invChip(i.status) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty">' + t('لا فواتير') + '</div>') +
+      '<div class="m-actions"><button class="btn" onclick="this.closest(\'.modal-back\').remove()">' + t('تم') + '</button></div>');
   }
 
   // ============ الفواتير والتحصيل ============
   function renderInvoices(el, ctx) {
     const D = platformData(ctx);
     const invs = D.invoices.slice().sort(function (a, b) { return String(b.issuedAt).localeCompare(String(a.issuedAt)); });
-    const tname = function (id) { return (D.tenants.find(function (t) { return t.id === id; }) || {}).companyName || id; };
+    const tname = function (id) { return (D.tenants.find(function (tn) { return tn.id === id; }) || {}).companyName || id; };
     const rows = invs.map(function (i) {
       return '<tr>' +
         '<td class="num small"><b>' + esc(i.number) + '</b></td>' +
@@ -14840,22 +15024,22 @@ textarea.inp { resize: vertical; min-height: 80px; }
         '<td class="small num">' + esc(i.period) + '</td>' +
         '<td class="num small">' + (i.projectCount || 1) + ' × ' + SAR(i.pricePerProject) + ' = <b>' + SAR(i.amount) + '</b></td>' +
         '<td>' + invChip(i.status) + '</td>' +
-        '<td class="small muted num">' + esc(i.status === 'paid' ? ('دُفعت ' + (i.paidAt || '')) : ('تستحق ' + (i.dueAt || ''))) + '</td>' +
-        '<td>' + (i.status !== 'paid' ? '<button class="btn sm" data-pay="' + i.id + '">💳 تحصيل</button>' : '<span class="pill p-ok">✓</span>') + '</td></tr>';
+        '<td class="small muted num">' + esc(i.status === 'paid' ? (t('دُفعت') + ' ' + (i.paidAt || '')) : (t('تستحق') + ' ' + (i.dueAt || ''))) + '</td>' +
+        '<td>' + (i.status !== 'paid' ? '<button class="btn sm" data-pay="' + i.id + '">💳 ' + t('تحصيل') + '</button>' : '<span class="pill p-ok">✓</span>') + '</td></tr>';
     }).join('');
     el.innerHTML =
-      '<div class="card mb"><div class="flex" style="justify-content:space-between;flex-wrap:wrap"><h3 style="margin:0">🧾 الفواتير والتحصيل</h3>' +
-      '<button class="btn sm" id="biz-run-billing2">⚙️ تشغيل الفوترة (إصدار + إيقاف المتأخرين)</button></div>' +
-      '<div class="small muted mt">الفوترة تلقائية شهرياً لكل مشترك فعّال؛ وعند تأخّر السداد يُوقف الحساب آلياً حتى الدفع.</div>' +
-      '<div class="tbl-wrap mt"><table class="tbl"><thead><tr><th>الرقم</th><th>المشترك</th><th>الفترة</th><th>التفصيل</th><th>الحالة</th><th>التاريخ</th><th></th></tr></thead><tbody>' +
-      (rows || '<tr><td colspan="7"><div class="empty">لا فواتير</div></td></tr>') + '</tbody></table></div></div>';
+      '<div class="card mb"><div class="flex" style="justify-content:space-between;flex-wrap:wrap"><h3 style="margin:0">🧾 ' + t('الفواتير والتحصيل') + '</h3>' +
+      '<button class="btn sm" id="biz-run-billing2">⚙️ ' + t('تشغيل الفوترة (إصدار + إيقاف المتأخرين)') + '</button></div>' +
+      '<div class="small muted mt">' + t('الفوترة تلقائية شهرياً لكل مشترك فعّال؛ وعند تأخّر السداد يُوقف الحساب آلياً حتى الدفع.') + '</div>' +
+      '<div class="tbl-wrap mt"><table class="tbl"><thead><tr><th>' + t('الرقم') + '</th><th>' + t('المشترك') + '</th><th>' + t('الفترة') + '</th><th>' + t('التفصيل') + '</th><th>' + t('الحالة') + '</th><th>' + t('التاريخ') + '</th><th></th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="7"><div class="empty">' + t('لا فواتير') + '</div></td></tr>') + '</tbody></table></div></div>';
     el.querySelectorAll('[data-pay]').forEach(function (b) { b.addEventListener('click', async function () {
-      try { await Api.payTenantInvoice(b.getAttribute('data-pay')); toast('💳 حُصّلت الفاتورة — أُعيد تفعيل الحساب إن كان موقوفاً'); ctx.refresh(); }
+      try { await Api.payTenantInvoice(b.getAttribute('data-pay')); toast('💳 ' + t('حُصّلت الفاتورة — أُعيد تفعيل الحساب إن كان موقوفاً')); ctx.refresh(); }
       catch (e) { toast(e.message, true); }
     }); });
     el.querySelector('#biz-run-billing2').addEventListener('click', async function () {
       this.disabled = true;
-      try { const r = await Api.runBilling(); toast('⚙️ أُصدرت ' + r.issued + ' فاتورة، أُوقف ' + r.suspended + ' مشترك'); ctx.refresh(); }
+      try { const r = await Api.runBilling(); toast('⚙️ ' + t('أُصدرت') + ' ' + r.issued + ' ' + t('فاتورة، أُوقف ') + r.suspended + ' ' + t('مشترك')); ctx.refresh(); }
       catch (e) { toast(e.message, true); this.disabled = false; }
     });
   }
@@ -14863,15 +15047,16 @@ textarea.inp { resize: vertical; min-height: 80px; }
   // ============ الباقات والتسعير ============
   function renderPlans(el, ctx) {
     const D = platformData(ctx);
+    const pad = I18n.getLang() === 'en' ? 'padding-left:18px' : 'padding-right:18px';
     el.innerHTML =
-      '<div class="card mb"><h3>💳 الباقات والتسعير <span class="hint">التسعير لكل مشروع / شهر</span></h3>' +
+      '<div class="card mb"><h3>💳 ' + t('الباقات والتسعير') + ' <span class="hint">' + t('التسعير لكل مشروع / شهر') + '</span></h3>' +
       '<div class="grid g2">' + D.plans.map(function (p) {
-        return '<div class="card" style="background:var(--bg2)"><div class="flex" style="justify-content:space-between"><b style="font-size:17px">' + esc(p.name) + '</b>' +
-          '<span class="pill p-info">' + SAR(p.pricePerProject) + ' / مشروع / شهر</span></div>' +
-          '<ul style="margin:10px 0 0;padding-right:18px">' + (p.features || []).map(function (f) { return '<li class="small" style="margin:5px 0">✓ ' + esc(f) + '</li>'; }).join('') + '</ul></div>';
+        return '<div class="card" style="background:var(--bg2)"><div class="flex" style="justify-content:space-between"><b style="font-size:17px">' + esc(t(p.name)) + '</b>' +
+          '<span class="pill p-info">' + SAR(p.pricePerProject) + ' / ' + t('مشروع / شهر') + '</span></div>' +
+          '<ul style="margin:10px 0 0;' + pad + '">' + (p.features || []).map(function (f) { return '<li class="small" style="margin:5px 0">✓ ' + esc(t(f)) + '</li>'; }).join('') + '</ul></div>';
       }).join('') + '</div>' +
-      '<div class="small muted mt">💡 مثال: مالك لديه 3 مشاريع على الباقة القياسية = <b class="num">' + SAR(2000 * 3) + '</b> شهرياً.</div>' +
-      '<div class="flex mt"><a class="btn" href="/landing.html" target="_blank">🌐 فتح صفحة التسويق والتسجيل</a></div></div>';
+      '<div class="small muted mt">' + t('💡 مثال: مالك لديه 3 مشاريع على الباقة القياسية =') + ' <b class="num">' + SAR(2000 * 3) + '</b> ' + t('شهرياً.') + '</div>' +
+      '<div class="flex mt"><a class="btn" href="/landing.html" target="_blank">🌐 ' + t('فتح صفحة التسويق والتسجيل') + '</a></div></div>';
   }
 
   window.ViewsPlatform = {
@@ -14967,7 +15152,19 @@ textarea.inp { resize: vertical; min-height: 80px; }
     'المستندات والنماذج': 'Documents & Models',
     'التسليم': 'Handover',
     'الإعدادات': 'Settings',
-    'بصير بزنس': 'Bassir Business'
+    'بصير بزنس': 'Bassir Business',
+    // تبويبات الشاشات (tabbed) + رسائل
+    'لا صلاحية لعرض هذا القسم': 'You are not authorized to view this section',
+    'كل السجلات': 'All records',
+    'بانتظار قراري': 'Awaiting my decision',
+    'التقديمات': 'Submissions',
+    'الأداء': 'Performance',
+    'العقود': 'Contracts',
+    'بيانات الشركات': 'Company profiles',
+    'إنشاء': 'Create',
+    'إرسال': 'Send',
+    'النماذج': 'Models',
+    'رفع مخطط/نموذج': 'Upload drawing/model'
   });
 
   /* ============ مصنع الصفحات المبوّبة (Tabbed parent screens · §4-1/§5) ============
@@ -14976,7 +15173,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
   function tabbed(pageId, tabsDef) {
     return function (el, ctx) {
       const tabs = tabsDef.filter(function (t) { return !t.roles || t.roles.indexOf(ctx.U.role) !== -1; });
-      if (!tabs.length) { el.innerHTML = '<div class="empty" style="padding:30px">لا صلاحية لعرض هذا القسم</div>'; return; }
+      if (!tabs.length) { el.innerHTML = '<div class="empty" style="padding:30px">' + I18n.t('لا صلاحية لعرض هذا القسم') + '</div>'; return; }
       const key = 'bassir-tab-' + pageId;
       let active = sessionStorage.getItem(key);
       if (!tabs.some(function (t) { return t.id === active; })) active = tabs[0].id;
@@ -14984,7 +15181,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
         el.innerHTML =
           (tabs.length > 1
             ? '<div class="tabbar">' + tabs.map(function (t) {
-                return '<button class="tab' + (t.id === active ? ' active' : '') + '" data-tab="' + t.id + '">' + esc(t.label) + '</button>';
+                return '<button class="tab' + (t.id === active ? ' active' : '') + '" data-tab="' + t.id + '">' + esc(I18n.t(t.label)) + '</button>';
               }).join('') + '</div>'
             : '') +
           '<div id="tab-body"></div>';
