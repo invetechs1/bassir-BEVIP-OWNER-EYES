@@ -777,7 +777,31 @@
       .filter(function (x) { return !x.projectId || x.projectId === P.id; })
       .slice().sort(function (a, b) { return String(a.month).localeCompare(String(b.month)); });
     if (!hist.length) return '';
-    const points = hist.map(function (x) { return { month: x.month, actual: x.score }; }).concat([{ month: I18n.t('الآن'), actual: h.score }]);
+
+    // محور الأشهر يبدأ من تاريخ انطلاق المشروع الفعلي (startPlanned) لا من أول لقطة مسجّلة،
+    // حتى لا يبدو أن المشروع انطلق في شهر تفعيل الميزة فقط
+    const monthKey = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+    const histMap = {};
+    hist.forEach(function (x) { histMap[String(x.month)] = x.score; });
+    const months = [];
+    const startDate = P.startPlanned ? new Date(P.startPlanned) : null;
+    const lastHistMonth = String(hist[hist.length - 1].month);
+    if (startDate && !isNaN(startDate.getTime()) && monthKey(startDate) < lastHistMonth) {
+      const cursor = new Date(startDate.getFullYear(), startDate.getMonth(), 1);
+      const endCursor = new Date(lastHistMonth + '-01');
+      while (cursor <= endCursor) {
+        months.push(monthKey(cursor));
+        cursor.setMonth(cursor.getMonth() + 1);
+      }
+    }
+    hist.forEach(function (x) { if (months.indexOf(String(x.month)) === -1) months.push(String(x.month)); });
+    months.sort(function (a, b) { return a.localeCompare(b); });
+
+    // خط "المخطط" هو خط أساس مستقيم عند 100 (الاكتمال الكامل بلا مخاطر) لإظهار الفارق بوضوح
+    // أمام منحنى المؤشر الفعلي، بدل الاعتماد على نقطة واحدة لا تُرسم كخط
+    const points = months.map(function (m) {
+      return { month: m, actual: histMap.hasOwnProperty(m) ? histMap[m] : null, planned: 100 };
+    }).concat([{ month: I18n.t('الآن'), actual: h.score, planned: 100 }]);
     const prev = hist[hist.length - 1].score;
     const delta = h.score - prev;
     const first = hist[0].score;

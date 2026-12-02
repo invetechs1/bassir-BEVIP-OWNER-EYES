@@ -244,9 +244,13 @@
           return false;
         });
       }
-      s.scheduleCurve = db.scheduleCurve;
+      // ترتيب نقاط منحنيات S حسب الشهر تصاعدياً — ترتيب الإدخال/الترحيل الفعلي لا يضمن
+      // ذلك (نقطة الأساس مثلاً تُضاف لاحقاً لكن شهرها أقدم)، وبدون هذا الترتيب تُرسم المخططات
+      // بترتيب زمني معكوس أو عشوائي رغم أن البيانات نفسها صحيحة
+      function sortByMonth(arr) { return (arr || []).slice().sort(function (a, b) { return String(a.month).localeCompare(String(b.month)); }); }
+      s.scheduleCurve = sortByMonth(db.scheduleCurve);
       s.scheduleTasks = db.scheduleTasks;
-      s.costCurve = db.costCurve;
+      s.costCurve = sortByMonth(db.costCurve);
       s.aiInsights = db.aiInsights;
       s.photos = db.photos;
       s.dailyReports = db.dailyReports;
@@ -258,8 +262,8 @@
       s.bimDocs = db.bimDocs || [];
       s.phaseLibrary = db.phaseLibrary || [];
       s.phaseTemplates = db.phaseTemplates || {};
-      s.cashFlow = db.cashFlow || [];
-      s.healthHistory = db.healthHistory || [];
+      s.cashFlow = sortByMonth(db.cashFlow);
+      s.healthHistory = sortByMonth(db.healthHistory);
       // وحدة التسليم والإغلاق
       s.handoverItems = db.handoverItems || [];
       s.punchList = db.punchList || [];
