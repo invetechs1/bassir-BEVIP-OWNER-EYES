@@ -42,7 +42,7 @@ Most global systems were built for the general contractor, the consultant, or th
 
 ## 3) How Bassir compares to global systems
 
-The global systems are powerful and mature, but they were built for a different purpose (the large general contractor or enterprise document control), at enterprise price and complexity, and English-first. The table below is an honest comparison on the dimensions that matter to you as an owner:
+The global systems are powerful and mature, but they were built for a different purpose (the large general contractor or enterprise document control), at enterprise complexity, and English-first. The table below is an honest comparison on the dimensions that matter to you as an owner:
 
 | Dimension | Bassir — Owner Eyes | Procore | Autodesk / Aconex | Oracle Primavera / Aconex | Local tools / Excel + WhatsApp |
 |---|---|---|---|---|---|
@@ -54,11 +54,10 @@ The global systems are powerful and mature, but they were built for a different 
 | **Submittals / payment certs / RFI / WIR cycle** | ✅ | ✅ | ✅ | ✅ | ❌ |
 | **Team & discipline governance (single send channel)** | ✅ | Partial | Partial | Partial | ❌ |
 | **Native Arabic + RTL + Saudi context** | ✅ Full | Weak | Weak | Weak | ✅ (manual) |
-| **Pricing model** | Per project/month (transparent) | Large annual contracts | High enterprise | Very high enterprise | "Free" on the surface, costly in reality |
 | **Time to go live** | Days | Weeks/months | Months | Months | Instant but chaotic |
 | **Fit for the mid-size owner & government entity** | ✅ | Costly & complex | Costly & complex | For mega-projects | Unreliable |
 
-> An honest note: Procore, Aconex and Primavera are excellent global systems for those who need their enterprise scale (a huge general contractor, or a PMC on a mega-project). But they are **not designed for the owner's eye**, and their price, complexity and language make them impractical for most owners and entities in the Saudi market. Bassir fills exactly that gap.
+> An honest note: Procore, Aconex and Primavera are excellent global systems for those who need their enterprise scale (a huge general contractor, or a PMC on a mega-project). But they are **not designed for the owner's eye**, and their complexity and language make them impractical for most owners and entities in the Saudi market. Bassir fills exactly that gap.
 
 ---
 
@@ -68,7 +67,7 @@ The global systems are powerful and mature, but they were built for a different 
 3. **Money tied to progress** — a payment certificate is linked to BOQ items linked to the drawing; no lump-sum payment without evidence.
 4. **Native Arabic & Saudi context** — full RTL interface, Saudi Riyal, KSA coordinates, local construction phases, and full English when needed.
 5. **Realistic team governance** — mirrors the actual structure of the consultant office and the contracting company (PM + discipline engineers + document controller + quantity surveyor) with a single send channel.
-6. **Transparent, fair pricing** — you pay per project, no hidden contracts and no per-seat fees.
+6. **Unlimited users** — the owner, the consultant, the contractor and all their teams log in with no cap on the number of accounts.
 
 ---
 
@@ -77,18 +76,11 @@ The global systems are powerful and mature, but they were built for a different 
 Picture this real scenario:
 > A contractor has drawn **46%** of the contract value while actual progress is **31%**. In a traditional setup you might not discover the gap until too late. In Bassir, **the system alerts you automatically** and rejects the certificate that exceeds executed-and-approved.
 
-- **One over-payment caught early can save you many times the cost of years of subscription.**
+- **One over-payment caught early can protect a large share of your project budget.**
 - **Documented decisions** = a stronger position in any dispute or claim.
 - **Early sight of delay** = intervene before delay costs you penalties or lost revenue.
 - **Administrative peace of mind** = you don't need to be an engineer or chase scattered reports; everything is in front of you, up to date.
 
-**In short:** Bassir is not an expense; it is a **financial and oversight shield** that sees on your behalf what you don't have the time or expertise to see yourself — at a price incomparable to what it protects.
+**In short:** Bassir is a **financial and oversight shield** that sees on your behalf what you don't have the time or expertise to see yourself — protecting your project and your investment before any problem can grow.
 
----
-
-## 6) Pricing (reminder)
-- **2,000 SAR per project / month** (Standard plan) — unlimited users.
-- A Pro plan (3,000 SAR/project/month) adds live streaming and AI photo analysis, email/WhatsApp integration, owner-branded reports, and priority support.
-- Example: 3 projects on the Standard plan = just 6,000 SAR per month.
-
-> **Bottom line:** Global systems are used to *manage* projects. **Bassir is used to *see* your project.** And you — as an owner — need to see before you pay.
+> **Bottom line:** Global systems are used to *manage* projects. **Bassir is used to *see* your project.** And you — as an owner — need to see your project as if you were inside it.
