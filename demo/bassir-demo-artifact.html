@@ -1248,7 +1248,9 @@ textarea.inp { resize: vertical; min-height: 80px; }
       { id: 'PD4', projectId: 'P1', floor: 'F2', discipline: 'electrical', ref: 'E-102', title: 'مخطط القوى والإنارة - الدور الثاني', file: { name: 'A-305-section.pdf', url: '/vendor/sample/A-305-section.pdf' }, date: '2026-05-20', by: 'دار العمران للاستشارات' },
       { id: 'PD5', projectId: 'P1', floor: 'MZ', discipline: 'hvac', ref: 'M-101', title: 'مخطط الدكتات - الميزانين', file: { name: 'A-305-section.pdf', url: '/vendor/sample/A-305-section.pdf' }, date: '2026-05-22', by: 'دار العمران للاستشارات' },
       { id: 'PD6', projectId: 'P1', floor: 'ELEV', discipline: 'architectural', ref: 'A-201', title: 'مخطط الواجهة الشمالية والجنوبية', file: { name: 'A-101-ground-floor.pdf', url: '/vendor/sample/A-101-ground-floor.pdf' }, date: '2026-05-15', by: 'دار العمران للاستشارات' },
-      { id: 'PD7', projectId: 'P1', floor: 'GF', discipline: 'architectural', ref: 'A-101-DXF', title: 'المسقط المعماري (DXF متجه قابل للقياس) - الأرضي', file: { name: 'A-101-ground-floor.dxf', url: '/vendor/sample/A-101-ground-floor.dxf' }, date: '2026-05-11', by: 'دار العمران للاستشارات' }
+      { id: 'PD7', projectId: 'P1', floor: 'GF', discipline: 'architectural', ref: 'A-101-DXF', title: 'المسقط المعماري (DXF متجه قابل للقياس) - الأرضي', file: { name: 'A-101-ground-floor.dxf', url: '/vendor/sample/A-101-ground-floor.dxf' }, date: '2026-05-11', by: 'دار العمران للاستشارات' },
+      // مخطط DWG أصلي — يُقرأ مباشرةً داخل النظام (LibreDWG) ويُعرض كمتجه بخطوط ظل تتحول إلى ناصعة باعتماد الكميات
+      { id: 'PD8', projectId: 'P1', floor: 'F1', discipline: 'architectural', ref: 'A-102-DWG', title: 'المسقط المعماري (DWG أصلي — قراءة مباشرة) - الدور الأول', file: { name: 'A-102-first-floor.dwg', url: '/vendor/sample/sample-plan.dwg' }, date: '2026-05-13', by: 'دار العمران للاستشارات' }
     ];
 
     // ============ التقارير الأسبوعية ============
@@ -1389,7 +1391,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
     db.users.push({ id: 'U9', username: 'biz', password: 'biz123', name: 'بصير بزنس — مالك المنصّة', role: 'platform_admin', email: 'business@bassir.app', phone: '0550000000', notifyEmail: true, notifyWhatsapp: false });
 
     // زوّار صفحة الهبوط (دخلوا النظام ولم يشترِ بعضهم) — لقياس التحويل ونمو النظام
-    db.meta = { seq: 1000, seededAt: '2026-07-18', version: 24, docSeq: docSeq, invSeq: invSeq, landingVisits: 342 };
+    db.meta = { seq: 1000, seededAt: '2026-07-18', version: 25, docSeq: docSeq, invSeq: invSeq, landingVisits: 342 };
 
     return db;
   }
@@ -3601,6 +3603,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
   const IMG_EXT = /\.(png|jpe?g|webp|gif|bmp)$/i;
   const PDF_EXT = /\.pdf$/i;
   const DXF_EXT = /\.dxf$/i;
+  const DWG_EXT = /\.dwg$/i;
   const STAMPS = [
     ['اعتُمد ✔', '#2dd4a0'], ['اعتُمد بملاحظات', '#4cc9f0'],
     ['مرفوض ✖', '#ff3b30'], ['أعد التقديم', '#ffcc00'], ['تمت المراجعة', '#ffffff']
@@ -3624,17 +3627,21 @@ textarea.inp { resize: vertical; min-height: 80px; }
 
   function fileOf(item) {
     const f = item.file;
-    if (!f) return { name: '', url: '', isImage: false, isPdf: false, isDxf: false };
-    if (typeof f === 'string') return { name: f, url: '', isImage: false, isPdf: false, isDxf: false };
+    if (!f) return { name: '', url: '', isImage: false, isPdf: false, isDxf: false, isDwg: false };
+    if (typeof f === 'string') return { name: f, url: '', isImage: false, isPdf: false, isDxf: false, isDwg: false };
     const name = f.name || '', url = f.url || '', mime = f.mime || '';
     // الاسم قد يكون مبتوراً (امتداد ناقص من ملفات رُفعت قبل إصلاح storeUpload) — نوع المحتوى الحقيقي أوثق منه
     return {
       name: name, url: url,
       isImage: !!url && (IMG_EXT.test(name || url) || /^image\//.test(mime)),
       isPdf: !!url && (PDF_EXT.test(name || url) || mime === 'application/pdf'),
-      isDxf: !!url && DXF_EXT.test(name || url)
+      isDxf: !!url && DXF_EXT.test(name || url),
+      // DWG يُقرأ بتحويله إلى DXF داخل المتصفح (LibreDWG WASM) ثم يُعرض كمتجه
+      isDwg: !!url && DWG_EXT.test(name || url)
     };
   }
+  // المخططات المتجهة (DXF أصلاً أو DWG مُحوَّل): نفس العارض والقياس والظل→الناصع
+  function isVector(f) { return !!(f && (f.isDxf || f.isDwg)); }
 
   /**
    * فتح العارض.
@@ -3711,16 +3718,16 @@ textarea.inp { resize: vertical; min-height: 80px; }
         '</span></div>' : '') +
 
       '<div class="dv-body"><div class="dv-stage-wrap"><div class="dv-stage" id="dv-stage"' +
-      (f.isDxf ? ' style="min-height:60vh"' : '') + '>' + // dv-dxf-host أدناه absolute بلا ارتفاع طبيعي؛ بلا هذا يبقى dv-stage صفر الارتفاع
+      (isVector(f) ? ' style="min-height:60vh"' : '') + '>' + // dv-dxf-host أدناه absolute بلا ارتفاع طبيعي؛ بلا هذا يبقى dv-stage صفر الارتفاع
 
       (f.isImage
         ? '<img id="dv-img" src="' + esc(f.url) + '" alt="" draggable="false">'
         : f.isPdf
           ? '<canvas id="dv-pdf"></canvas>'
-          : f.isDxf
+          : isVector(f)
             ? '<div id="dv-dxf-host" style="position:absolute;inset:0;display:flex;flex-direction:column;background:#0f1720">' +
               '<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#0c141c;border-bottom:1px solid #1e2a36;color:#e8eaed;font:600 13px system-ui,sans-serif">' +
-              '<span>📐 مخطط متجه (DXF) — خطوط حقيقية قابلة للقياس</span>' +
+              '<span>📐 ' + (f.isDwg ? 'مخطط DWG (مقروء كمتجه حقيقي)' : 'مخطط متجه (DXF)') + ' — خطوط حقيقية قابلة للقياس</span>' +
               '<button class="btn mutedb sm" id="dv-dxf-fit" style="margin-inline-start:auto">⤢ احتواء</button>' +
               '<button class="btn mutedb sm" id="dv-dxf-measure">📏 قياس</button>' +
               '<span id="dv-dxf-coord" style="color:#90a4ae;font-weight:400;font-size:12px;min-width:150px">—</span></div>' +
@@ -3729,7 +3736,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
             : '<div class="dv-sheet" id="dv-sheet"><div class="dv-sheet-title">📐 ' + esc(item.title || 'المخطط') + '</div>' +
               '<div class="dv-sheet-sub">' + esc(item.ref || '') + (f.name ? ' · ' + esc(f.name) : '') + '</div>' +
               '<div class="dv-sheet-note">ورقة ترميز — الملف الأصلي بصيغة غير قابلة للمعاينة داخل المتصفح' + (f.url ? ' (حمّله من الزر أعلاه)' : '') + '</div></div>') +
-      '<canvas id="dv-canvas"' + (f.isDxf ? ' style="display:none"' : '') + '></canvas>' +
+      '<canvas id="dv-canvas"' + (isVector(f) ? ' style="display:none"' : '') + '></canvas>' +
       (showMap ? '<div id="dv-maplayer" style="position:absolute;inset:0;display:none"></div>' : '') +
       '</div></div>' +
 
@@ -3781,9 +3788,17 @@ textarea.inp { resize: vertical; min-height: 80px; }
         dcanvas.height = Math.max(200, Math.floor(box.height));
       }
       try {
-        const res = await fetch(new URL(f.url, location.href).href);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const text = await res.text();
+        let text;
+        if (f.isDwg) {
+          // DWG: نقرؤه بتحويله إلى DXF داخل المتصفح عبر LibreDWG (WASM)
+          if (!window.DwgViewer) throw new Error('محرك قراءة DWG غير متوفر.');
+          if (dstatus) dstatus.textContent = 'جارٍ قراءة ملف DWG وتحويله…';
+          text = await window.DwgViewer.urlToDxf(f.url);
+        } else {
+          const res = await fetch(new URL(f.url, location.href).href);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          text = await res.text();
+        }
         const model = window.DxfViewer.parse(text);
         if (!model.entities.length) { dstatus.textContent = 'لا توجد كيانات قابلة للرسم في هذا الملف.'; return; }
         sizeCanvas();
@@ -4353,7 +4368,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
 
     if (img) { img.addEventListener('load', fit); if (img.complete) fit(); }
     else if (f.isPdf) openPdf();
-    else if (f.isDxf) setTimeout(openDxf, 30);
+    else if (isVector(f)) setTimeout(openDxf, 30);
     else setTimeout(fit, 30);
     window.addEventListener('resize', fit);
   }
@@ -4364,7 +4379,7 @@ textarea.inp { resize: vertical; min-height: 80px; }
     const n = (item.annotations || []).length;
     const f = fileOf(item);
     return '<button class="btn ghost sm" data-dview="' + item.id + '"' + (extra || '') + '>' +
-      (f.isPdf ? '📄 PDF' : f.isDxf ? '📐 DXF' : '🖊 المخطط') +
+      (f.isPdf ? '📄 PDF' : f.isDwg ? '📐 DWG' : f.isDxf ? '📐 DXF' : '🖊 المخطط') +
       (n ? ' <span class="pill p-warn" style="font-size:10px;padding:1px 7px">' + n + '</span>' : '') + '</button>';
   }
 
@@ -4372,12 +4387,46 @@ textarea.inp { resize: vertical; min-height: 80px; }
    * يعرض مخططاً (الصفحة الأولى من PDF أو صورة) داخل حاوية — يُستخدم كخلفية
    * حقيقية في خريطة الإنجاز. يرجع true عند النجاح، false إن لم يوجد محتوى.
    */
+  // ذاكرة مؤقتة لنماذج المخططات المتجهة المحلّلة (DXF مباشرة أو DWG بعد التحويل) حسب الرابط
+  const _vecModelCache = {};
+  async function vectorModel(f) {
+    if (!isVector(f) || !f.url || !window.DxfViewer) return null;
+    if (_vecModelCache[f.url]) return _vecModelCache[f.url];
+    let text;
+    if (f.isDwg) {
+      if (!window.DwgViewer) return null;
+      text = await window.DwgViewer.urlToDxf(f.url);
+    } else {
+      const res = await fetch(new URL(f.url, location.href).href);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      text = await res.text();
+    }
+    const model = window.DxfViewer.parse(text);
+    if (!model || !model.entities || !model.entities.length) return null;
+    _vecModelCache[f.url] = model;
+    return model;
+  }
+  // يرسم المخطط المتجه داخل حاوية مع ظل/خطوط ناصعة حسب مناطق الإنجاز (zones اختيارية)
+  async function renderVectorPlan(container, f, zones) {
+    const model = await vectorModel(f).catch(function () { return null; });
+    if (!model) return false;
+    container.innerHTML = '';
+    const canvas = document.createElement('canvas');
+    const w = Math.max(600, container.clientWidth || 760);
+    canvas.width = w; canvas.height = Math.round(w * 0.64);
+    canvas.style.cssText = 'width:100%;height:auto;display:block;background:#0b1016';
+    container.appendChild(canvas);
+    window.DxfViewer.drawModelProgress(canvas, model, zones || []);
+    return true;
+  }
+
   async function renderPlanInto(container, item) {
     if (!container) return false;
     const f = fileOf(item);
     if (!f.url) return false;
     container.innerHTML = '';
     try {
+      if (isVector(f)) return await renderVectorPlan(container, f, []);
       if (f.isImage) {
         const img = document.createElement('img');
         img.src = f.url;
@@ -4451,6 +4500,12 @@ textarea.inp { resize: vertical; min-height: 80px; }
    */
   async function renderPlanProgress(container, item, zones) {
     if (!container) return false;
+    // مخطط متجه (DXF/DWG): ظل كامل + خطوط ناصعة داخل المناطق المعتمدة
+    const fv = fileOf(item);
+    if (isVector(fv)) {
+      const ok = await renderVectorPlan(container, fv, zones).catch(function () { return false; });
+      if (ok) return true;
+    }
     const data = await planToDataURL(item, Math.max(900, container.clientWidth || 900)).catch(function () { return null; });
     if (!data) return false;
     container.innerHTML = '';
@@ -5504,9 +5559,66 @@ textarea.inp { resize: vertical; min-height: 80px; }
            'border-radius:6px;padding:6px 12px;font:600 13px system-ui,sans-serif;cursor:pointer;';
   }
 
+  /**
+   * رسم «الظل→الخطوط الناصعة» على مخطط متجه (DXF/DWG) مربوط بجدول الكميات.
+   * يرسم كل الخطوط باهتة (ظل)، ثم يُعيد رسم الخطوط داخل كل منطقة منفَّذة ومعتمدة
+   * بلون ناصع متوهّج بمقدار نسبة إنجازها — فيتحوّل الجزء المعتمد من ظل إلى خطوط ناصعة.
+   * zones: [{ left, top, width, height (كسور 0..1 فوق الكانفس), progress (0..100) }]
+   */
+  function drawModelProgress(canvas, model, zones, opts) {
+    opts = opts || {};
+    if (!canvas || !model || !model.entities) return;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    var b = model.bounds, pad = 12;
+    var cw = W - pad * 2, ch = H - pad * 2;
+    var scale = Math.min(b.w > 0 ? cw / b.w : 1, b.h > 0 ? ch / b.h : 1) || 1;
+    var tx = pad + (cw - b.w * scale) / 2 - b.minX * scale;
+    var ty = pad + (ch - b.h * scale) / 2 - b.minY * scale;
+    // كائن عرض خفيف يُعيد استخدام منطق رسم الكيانات نفسه (_drawEntity)
+    var view = {
+      ctx: ctx, scale: scale, canvas: { height: H },
+      worldToScreen: function (x, y) { return { x: x * scale + tx, y: H - (y * scale + ty) }; }
+    };
+    function paint() {
+      model.entities.forEach(function (e) {
+        var lay = model.layers[e.layer];
+        if (lay && lay.visible === false) return;
+        DxfView.prototype._drawEntity.call(view, e);
+      });
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = opts.bgColor || '#0b1016';
+    ctx.fillRect(0, 0, W, H);
+    // 1) الظل: كل المخطط باهتاً
+    ctx.save();
+    ctx.globalAlpha = opts.faintAlpha != null ? opts.faintAlpha : 0.22;
+    ctx.strokeStyle = opts.faintColor || '#6b7a93';
+    ctx.fillStyle = opts.faintColor || '#6b7a93';
+    ctx.lineWidth = 1;
+    paint();
+    ctx.restore();
+    // 2) الخطوط الناصعة: داخل كل منطقة منفَّذة ومعتمدة
+    (zones || []).forEach(function (z) {
+      var p = Math.max(0, Math.min(1, (z.progress || 0) / 100));
+      if (p <= 0.01) return;
+      var zx = z.left * W, zy = z.top * H, zw = z.width * W, zh = z.height * H;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(zx, zy, zw, zh); ctx.clip();
+      ctx.globalAlpha = Math.max(0.4, p);
+      var col = opts.brightColor || '#38e1b0';
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.6;
+      ctx.shadowColor = col; ctx.shadowBlur = 6;
+      paint();
+      ctx.restore();
+    });
+  }
+
   window.DxfViewer = {
     open: openModal,
     parse: parse,
+    drawModelProgress: drawModelProgress,
     _last: null,
     _DxfView: DxfView
   };

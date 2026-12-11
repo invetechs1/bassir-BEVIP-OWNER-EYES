@@ -14,6 +14,7 @@
     "test:brightness": "node tests/drawing-boq-brightness.js",
     "test:cycle": "node tests/e2e-cycle.js",
     "test:bim": "node tests/bim-render.js",
+    "test:dwg": "node tests/dwg-read.js",
     "test:team": "node tests/team-governance.js && node tests/team-flow.js && node tests/team-draft.js",
     "gen:ifc": "node tests/gen-ifc.js",
     "test:full": "npm test && node tests/crawl-all.js",

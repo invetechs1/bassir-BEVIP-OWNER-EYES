@@ -90,6 +90,17 @@
 
 ---
 
+## 4-ج) قراءة المخططات DWG/DXF/BIM والظل→الخطوط الناصعة (ميزة جديدة)
+- **DWG (جديد):** تُقرأ ملفات AutoCAD DWG الأصلية **داخل المتصفح مباشرةً** عبر LibreDWG (WebAssembly، مُضمَّن في `public/vendor/libredwg/`)، فتُحوَّل إلى DXF ثم تُعرض كمتجه حقيقي قابل للقياس. المُحمِّل: `public/js/dwg-viewer.js` (`window.DwgViewer.toDxf/urlToDxf`).
+- **DXF وBIM/IFC:** كانا يُقرآن أصلًا (`dxf-viewer.js` و`bim-viewer.js` عبر web-ifc).
+- **الظل→الخطوط الناصعة:** كل مخطط متجه يُرسم بخطوط **باهتة (ظل)**، ثم تتحول الخطوط داخل كل منطقة **منفَّذة ومعتمدة من الاستشاري** إلى **خطوط ناصعة متوهّجة** بمقدار نسبة الإنجاز — عبر `DxfViewer.drawModelProgress` و`DrawingViewer.renderPlanProgress`/`renderVectorPlan` (في `viewer.js`)، مربوطة بجدول الكميات (`drawingMappings` + خريطة الإنجاز). اختبار: `npm run test:dwg`.
+- **رفع المخطط:** صفحة «رفع مخطط/نموذج» تقبل `.dwg,.dxf,.pdf,.png,.jpg` للمخططات و`.ifc` للنماذج.
+- **ملاحظتان مهمتان:**
+  1. **التغطية:** LibreDWG يغطي معظم إصدارات DWG؛ ضمان **100% لكل إصدار** (خصوصًا 2018+) يتطلب مسار **Autodesk APS/ODA** التجاري.
+  2. **الترخيص:** LibreDWG تحت **GPL-3.0** — لمنتج تجاري مغلق المصدر، يُفضَّل اعتماد APS/ODA (ترخيص تجاري) بدل تضمين LibreDWG.
+
+---
+
 ## 5) نموذج البيانات (ملخّص)
 **المستأجر (tenant):** `id, companyName, contactName, email, phone, planId, pricePerProject, projectCount, status (active|trial|suspended|pending), createdAt, activatedAt, subscriptionStart, subscriptionEnd, billingCycle, nextInvoiceDate, lastPaymentAt, usersCount, cardLast4`.
 **الفاتورة (invoice):** `id, number, tenantId, period, projectCount, pricePerProject, amount, currency, status (paid|unpaid|overdue), issuedAt, dueAt, paidAt, method, cardLast4`.

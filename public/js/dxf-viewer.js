@@ -560,9 +560,66 @@
            'border-radius:6px;padding:6px 12px;font:600 13px system-ui,sans-serif;cursor:pointer;';
   }
 
+  /**
+   * رسم «الظل→الخطوط الناصعة» على مخطط متجه (DXF/DWG) مربوط بجدول الكميات.
+   * يرسم كل الخطوط باهتة (ظل)، ثم يُعيد رسم الخطوط داخل كل منطقة منفَّذة ومعتمدة
+   * بلون ناصع متوهّج بمقدار نسبة إنجازها — فيتحوّل الجزء المعتمد من ظل إلى خطوط ناصعة.
+   * zones: [{ left, top, width, height (كسور 0..1 فوق الكانفس), progress (0..100) }]
+   */
+  function drawModelProgress(canvas, model, zones, opts) {
+    opts = opts || {};
+    if (!canvas || !model || !model.entities) return;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    var b = model.bounds, pad = 12;
+    var cw = W - pad * 2, ch = H - pad * 2;
+    var scale = Math.min(b.w > 0 ? cw / b.w : 1, b.h > 0 ? ch / b.h : 1) || 1;
+    var tx = pad + (cw - b.w * scale) / 2 - b.minX * scale;
+    var ty = pad + (ch - b.h * scale) / 2 - b.minY * scale;
+    // كائن عرض خفيف يُعيد استخدام منطق رسم الكيانات نفسه (_drawEntity)
+    var view = {
+      ctx: ctx, scale: scale, canvas: { height: H },
+      worldToScreen: function (x, y) { return { x: x * scale + tx, y: H - (y * scale + ty) }; }
+    };
+    function paint() {
+      model.entities.forEach(function (e) {
+        var lay = model.layers[e.layer];
+        if (lay && lay.visible === false) return;
+        DxfView.prototype._drawEntity.call(view, e);
+      });
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = opts.bgColor || '#0b1016';
+    ctx.fillRect(0, 0, W, H);
+    // 1) الظل: كل المخطط باهتاً
+    ctx.save();
+    ctx.globalAlpha = opts.faintAlpha != null ? opts.faintAlpha : 0.22;
+    ctx.strokeStyle = opts.faintColor || '#6b7a93';
+    ctx.fillStyle = opts.faintColor || '#6b7a93';
+    ctx.lineWidth = 1;
+    paint();
+    ctx.restore();
+    // 2) الخطوط الناصعة: داخل كل منطقة منفَّذة ومعتمدة
+    (zones || []).forEach(function (z) {
+      var p = Math.max(0, Math.min(1, (z.progress || 0) / 100));
+      if (p <= 0.01) return;
+      var zx = z.left * W, zy = z.top * H, zw = z.width * W, zh = z.height * H;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(zx, zy, zw, zh); ctx.clip();
+      ctx.globalAlpha = Math.max(0.4, p);
+      var col = opts.brightColor || '#38e1b0';
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.6;
+      ctx.shadowColor = col; ctx.shadowBlur = 6;
+      paint();
+      ctx.restore();
+    });
+  }
+
   window.DxfViewer = {
     open: openModal,
     parse: parse,
+    drawModelProgress: drawModelProgress,
     _last: null,
     _DxfView: DxfView
   };

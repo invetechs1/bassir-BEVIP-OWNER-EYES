@@ -35,6 +35,7 @@
   const IMG_EXT = /\.(png|jpe?g|webp|gif|bmp)$/i;
   const PDF_EXT = /\.pdf$/i;
   const DXF_EXT = /\.dxf$/i;
+  const DWG_EXT = /\.dwg$/i;
   const STAMPS = [
     ['اعتُمد ✔', '#2dd4a0'], ['اعتُمد بملاحظات', '#4cc9f0'],
     ['مرفوض ✖', '#ff3b30'], ['أعد التقديم', '#ffcc00'], ['تمت المراجعة', '#ffffff']
@@ -58,17 +59,21 @@
 
   function fileOf(item) {
     const f = item.file;
-    if (!f) return { name: '', url: '', isImage: false, isPdf: false, isDxf: false };
-    if (typeof f === 'string') return { name: f, url: '', isImage: false, isPdf: false, isDxf: false };
+    if (!f) return { name: '', url: '', isImage: false, isPdf: false, isDxf: false, isDwg: false };
+    if (typeof f === 'string') return { name: f, url: '', isImage: false, isPdf: false, isDxf: false, isDwg: false };
     const name = f.name || '', url = f.url || '', mime = f.mime || '';
     // الاسم قد يكون مبتوراً (امتداد ناقص من ملفات رُفعت قبل إصلاح storeUpload) — نوع المحتوى الحقيقي أوثق منه
     return {
       name: name, url: url,
       isImage: !!url && (IMG_EXT.test(name || url) || /^image\//.test(mime)),
       isPdf: !!url && (PDF_EXT.test(name || url) || mime === 'application/pdf'),
-      isDxf: !!url && DXF_EXT.test(name || url)
+      isDxf: !!url && DXF_EXT.test(name || url),
+      // DWG يُقرأ بتحويله إلى DXF داخل المتصفح (LibreDWG WASM) ثم يُعرض كمتجه
+      isDwg: !!url && DWG_EXT.test(name || url)
     };
   }
+  // المخططات المتجهة (DXF أصلاً أو DWG مُحوَّل): نفس العارض والقياس والظل→الناصع
+  function isVector(f) { return !!(f && (f.isDxf || f.isDwg)); }
 
   /**
    * فتح العارض.
@@ -145,16 +150,16 @@
         '</span></div>' : '') +
 
       '<div class="dv-body"><div class="dv-stage-wrap"><div class="dv-stage" id="dv-stage"' +
-      (f.isDxf ? ' style="min-height:60vh"' : '') + '>' + // dv-dxf-host أدناه absolute بلا ارتفاع طبيعي؛ بلا هذا يبقى dv-stage صفر الارتفاع
+      (isVector(f) ? ' style="min-height:60vh"' : '') + '>' + // dv-dxf-host أدناه absolute بلا ارتفاع طبيعي؛ بلا هذا يبقى dv-stage صفر الارتفاع
 
       (f.isImage
         ? '<img id="dv-img" src="' + esc(f.url) + '" alt="" draggable="false">'
         : f.isPdf
           ? '<canvas id="dv-pdf"></canvas>'
-          : f.isDxf
+          : isVector(f)
             ? '<div id="dv-dxf-host" style="position:absolute;inset:0;display:flex;flex-direction:column;background:#0f1720">' +
               '<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#0c141c;border-bottom:1px solid #1e2a36;color:#e8eaed;font:600 13px system-ui,sans-serif">' +
-              '<span>📐 مخطط متجه (DXF) — خطوط حقيقية قابلة للقياس</span>' +
+              '<span>📐 ' + (f.isDwg ? 'مخطط DWG (مقروء كمتجه حقيقي)' : 'مخطط متجه (DXF)') + ' — خطوط حقيقية قابلة للقياس</span>' +
               '<button class="btn mutedb sm" id="dv-dxf-fit" style="margin-inline-start:auto">⤢ احتواء</button>' +
               '<button class="btn mutedb sm" id="dv-dxf-measure">📏 قياس</button>' +
               '<span id="dv-dxf-coord" style="color:#90a4ae;font-weight:400;font-size:12px;min-width:150px">—</span></div>' +
@@ -163,7 +168,7 @@
             : '<div class="dv-sheet" id="dv-sheet"><div class="dv-sheet-title">📐 ' + esc(item.title || 'المخطط') + '</div>' +
               '<div class="dv-sheet-sub">' + esc(item.ref || '') + (f.name ? ' · ' + esc(f.name) : '') + '</div>' +
               '<div class="dv-sheet-note">ورقة ترميز — الملف الأصلي بصيغة غير قابلة للمعاينة داخل المتصفح' + (f.url ? ' (حمّله من الزر أعلاه)' : '') + '</div></div>') +
-      '<canvas id="dv-canvas"' + (f.isDxf ? ' style="display:none"' : '') + '></canvas>' +
+      '<canvas id="dv-canvas"' + (isVector(f) ? ' style="display:none"' : '') + '></canvas>' +
       (showMap ? '<div id="dv-maplayer" style="position:absolute;inset:0;display:none"></div>' : '') +
       '</div></div>' +
 
@@ -215,9 +220,17 @@
         dcanvas.height = Math.max(200, Math.floor(box.height));
       }
       try {
-        const res = await fetch(new URL(f.url, location.href).href);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const text = await res.text();
+        let text;
+        if (f.isDwg) {
+          // DWG: نقرؤه بتحويله إلى DXF داخل المتصفح عبر LibreDWG (WASM)
+          if (!window.DwgViewer) throw new Error('محرك قراءة DWG غير متوفر.');
+          if (dstatus) dstatus.textContent = 'جارٍ قراءة ملف DWG وتحويله…';
+          text = await window.DwgViewer.urlToDxf(f.url);
+        } else {
+          const res = await fetch(new URL(f.url, location.href).href);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          text = await res.text();
+        }
         const model = window.DxfViewer.parse(text);
         if (!model.entities.length) { dstatus.textContent = 'لا توجد كيانات قابلة للرسم في هذا الملف.'; return; }
         sizeCanvas();
@@ -787,7 +800,7 @@
 
     if (img) { img.addEventListener('load', fit); if (img.complete) fit(); }
     else if (f.isPdf) openPdf();
-    else if (f.isDxf) setTimeout(openDxf, 30);
+    else if (isVector(f)) setTimeout(openDxf, 30);
     else setTimeout(fit, 30);
     window.addEventListener('resize', fit);
   }
@@ -798,7 +811,7 @@
     const n = (item.annotations || []).length;
     const f = fileOf(item);
     return '<button class="btn ghost sm" data-dview="' + item.id + '"' + (extra || '') + '>' +
-      (f.isPdf ? '📄 PDF' : f.isDxf ? '📐 DXF' : '🖊 المخطط') +
+      (f.isPdf ? '📄 PDF' : f.isDwg ? '📐 DWG' : f.isDxf ? '📐 DXF' : '🖊 المخطط') +
       (n ? ' <span class="pill p-warn" style="font-size:10px;padding:1px 7px">' + n + '</span>' : '') + '</button>';
   }
 
@@ -806,12 +819,46 @@
    * يعرض مخططاً (الصفحة الأولى من PDF أو صورة) داخل حاوية — يُستخدم كخلفية
    * حقيقية في خريطة الإنجاز. يرجع true عند النجاح، false إن لم يوجد محتوى.
    */
+  // ذاكرة مؤقتة لنماذج المخططات المتجهة المحلّلة (DXF مباشرة أو DWG بعد التحويل) حسب الرابط
+  const _vecModelCache = {};
+  async function vectorModel(f) {
+    if (!isVector(f) || !f.url || !window.DxfViewer) return null;
+    if (_vecModelCache[f.url]) return _vecModelCache[f.url];
+    let text;
+    if (f.isDwg) {
+      if (!window.DwgViewer) return null;
+      text = await window.DwgViewer.urlToDxf(f.url);
+    } else {
+      const res = await fetch(new URL(f.url, location.href).href);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      text = await res.text();
+    }
+    const model = window.DxfViewer.parse(text);
+    if (!model || !model.entities || !model.entities.length) return null;
+    _vecModelCache[f.url] = model;
+    return model;
+  }
+  // يرسم المخطط المتجه داخل حاوية مع ظل/خطوط ناصعة حسب مناطق الإنجاز (zones اختيارية)
+  async function renderVectorPlan(container, f, zones) {
+    const model = await vectorModel(f).catch(function () { return null; });
+    if (!model) return false;
+    container.innerHTML = '';
+    const canvas = document.createElement('canvas');
+    const w = Math.max(600, container.clientWidth || 760);
+    canvas.width = w; canvas.height = Math.round(w * 0.64);
+    canvas.style.cssText = 'width:100%;height:auto;display:block;background:#0b1016';
+    container.appendChild(canvas);
+    window.DxfViewer.drawModelProgress(canvas, model, zones || []);
+    return true;
+  }
+
   async function renderPlanInto(container, item) {
     if (!container) return false;
     const f = fileOf(item);
     if (!f.url) return false;
     container.innerHTML = '';
     try {
+      if (isVector(f)) return await renderVectorPlan(container, f, []);
       if (f.isImage) {
         const img = document.createElement('img');
         img.src = f.url;
@@ -885,6 +932,12 @@
    */
   async function renderPlanProgress(container, item, zones) {
     if (!container) return false;
+    // مخطط متجه (DXF/DWG): ظل كامل + خطوط ناصعة داخل المناطق المعتمدة
+    const fv = fileOf(item);
+    if (isVector(fv)) {
+      const ok = await renderVectorPlan(container, fv, zones).catch(function () { return false; });
+      if (ok) return true;
+    }
     const data = await planToDataURL(item, Math.max(900, container.clientWidth || 900)).catch(function () { return null; });
     if (!data) return false;
     container.innerHTML = '';

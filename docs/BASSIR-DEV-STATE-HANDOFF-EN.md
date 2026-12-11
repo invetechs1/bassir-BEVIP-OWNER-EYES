@@ -90,6 +90,17 @@ Each org (consultant/contractor) now has an internal team. Every account gets tw
 
 ---
 
+## 4c) DWG/DXF/BIM drawing reading & shadow→bright lines (new feature)
+- **DWG (new):** native AutoCAD DWG files are now read **directly in the browser** via LibreDWG (WebAssembly, vendored in `public/vendor/libredwg/`), converted to DXF, and shown as real measurable vector. Loader: `public/js/dwg-viewer.js` (`window.DwgViewer.toDxf/urlToDxf`).
+- **DXF & BIM/IFC:** already read natively (`dxf-viewer.js` and `bim-viewer.js` via web-ifc).
+- **Shadow→bright lines:** every vector drawing is drawn with **faint (shadow)** lines; the lines inside each zone that is **executed and consultant-approved** turn into **bright, glowing lines** proportional to progress — via `DxfViewer.drawModelProgress` and `DrawingViewer.renderPlanProgress`/`renderVectorPlan` (in `viewer.js`), linked to the BOQ (`drawingMappings` + progress map). Test: `npm run test:dwg`.
+- **Upload:** the "Upload drawing/model" page accepts `.dwg,.dxf,.pdf,.png,.jpg` for drawings and `.ifc` for models.
+- **Two important notes:**
+  1. **Coverage:** LibreDWG covers most DWG versions; guaranteeing **100% of every version** (especially 2018+) requires the commercial **Autodesk APS/ODA** path.
+  2. **License:** LibreDWG is **GPL-3.0** — for a closed-source commercial product, prefer APS/ODA (commercial license) instead of bundling LibreDWG.
+
+---
+
 ## 5) Data model (summary)
 **Tenant:** `id, companyName, contactName, email, phone, planId, pricePerProject, projectCount, status (active|trial|suspended|pending), createdAt, activatedAt, subscriptionStart, subscriptionEnd, billingCycle, nextInvoiceDate, lastPaymentAt, usersCount, cardLast4`.
 **Invoice:** `id, number, tenantId, period, projectCount, pricePerProject, amount, currency, status (paid|unpaid|overdue), issuedAt, dueAt, paidAt, method, cardLast4`.

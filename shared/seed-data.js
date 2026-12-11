@@ -711,7 +711,9 @@
       { id: 'PD4', projectId: 'P1', floor: 'F2', discipline: 'electrical', ref: 'E-102', title: 'مخطط القوى والإنارة - الدور الثاني', file: { name: 'A-305-section.pdf', url: '/vendor/sample/A-305-section.pdf' }, date: '2026-05-20', by: 'دار العمران للاستشارات' },
       { id: 'PD5', projectId: 'P1', floor: 'MZ', discipline: 'hvac', ref: 'M-101', title: 'مخطط الدكتات - الميزانين', file: { name: 'A-305-section.pdf', url: '/vendor/sample/A-305-section.pdf' }, date: '2026-05-22', by: 'دار العمران للاستشارات' },
       { id: 'PD6', projectId: 'P1', floor: 'ELEV', discipline: 'architectural', ref: 'A-201', title: 'مخطط الواجهة الشمالية والجنوبية', file: { name: 'A-101-ground-floor.pdf', url: '/vendor/sample/A-101-ground-floor.pdf' }, date: '2026-05-15', by: 'دار العمران للاستشارات' },
-      { id: 'PD7', projectId: 'P1', floor: 'GF', discipline: 'architectural', ref: 'A-101-DXF', title: 'المسقط المعماري (DXF متجه قابل للقياس) - الأرضي', file: { name: 'A-101-ground-floor.dxf', url: '/vendor/sample/A-101-ground-floor.dxf' }, date: '2026-05-11', by: 'دار العمران للاستشارات' }
+      { id: 'PD7', projectId: 'P1', floor: 'GF', discipline: 'architectural', ref: 'A-101-DXF', title: 'المسقط المعماري (DXF متجه قابل للقياس) - الأرضي', file: { name: 'A-101-ground-floor.dxf', url: '/vendor/sample/A-101-ground-floor.dxf' }, date: '2026-05-11', by: 'دار العمران للاستشارات' },
+      // مخطط DWG أصلي — يُقرأ مباشرةً داخل النظام (LibreDWG) ويُعرض كمتجه بخطوط ظل تتحول إلى ناصعة باعتماد الكميات
+      { id: 'PD8', projectId: 'P1', floor: 'F1', discipline: 'architectural', ref: 'A-102-DWG', title: 'المسقط المعماري (DWG أصلي — قراءة مباشرة) - الدور الأول', file: { name: 'A-102-first-floor.dwg', url: '/vendor/sample/sample-plan.dwg' }, date: '2026-05-13', by: 'دار العمران للاستشارات' }
     ];
 
     // ============ التقارير الأسبوعية ============
@@ -852,7 +854,7 @@
     db.users.push({ id: 'U9', username: 'biz', password: 'biz123', name: 'بصير بزنس — مالك المنصّة', role: 'platform_admin', email: 'business@bassir.app', phone: '0550000000', notifyEmail: true, notifyWhatsapp: false });
 
     // زوّار صفحة الهبوط (دخلوا النظام ولم يشترِ بعضهم) — لقياس التحويل ونمو النظام
-    db.meta = { seq: 1000, seededAt: '2026-07-18', version: 24, docSeq: docSeq, invSeq: invSeq, landingVisits: 342 };
+    db.meta = { seq: 1000, seededAt: '2026-07-18', version: 25, docSeq: docSeq, invSeq: invSeq, landingVisits: 342 };
 
     return db;
   }
