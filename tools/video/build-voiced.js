@@ -41,7 +41,12 @@ async function doAct(page, act) {
   const timeline = [];
   let prevPage = null;
   for (let i = 0; i < scenes.length; i++) {
-    const sc = scenes[i]; const clip = durs[i].file; const clipDur = durs[i].dur;
+    const sc = scenes[i];
+    // الصوت قد يكون وُلّد في بيئة أخرى بمسار مطلق مختلف — نحلّه محليًا بالاسم داخل مجلد الدور
+    let clip = durs[i].file;
+    if (!fs.existsSync(clip)) clip = path.join(AUD, path.basename(durs[i].file));
+    if (!fs.existsSync(clip)) clip = path.join(AUD, 'a' + String(i).padStart(2, '0') + '.wav');
+    const clipDur = durs[i].dur;
     if (sc.step === 'افتتاح') await L.card(page, R.intro[0], R.intro[1], R.roleAr, 50);
     if (sc.page && sc.page !== prevPage) { await L.nav(page, sc.page); prevPage = sc.page; }
     if (sc.act) await doAct(page, sc.act);
