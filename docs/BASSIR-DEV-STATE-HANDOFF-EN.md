@@ -63,11 +63,41 @@ Platform owner (`platform_admin`/`admin`):
 | Owner's rep | `rep / rep123` | owner_rep |
 | Consultant | `consultant / consult123` | consultant |
 | Project manager | `pm / pm123` | project_manager |
-| Contractor | `cont-str / cont123` · `cont-arch / cont123` | contractor |
+| Contractor (PM) | `cont-str / cont123` · `cont-arch / cont123` | contractor · orgRole=pm |
 | Admin | `admin / admin123` | admin |
 | **Platform owner** | `biz / biz123` | **platform_admin** |
 
+**Internal team members (the new send-governance feature):**
+| Account | User/Pass | Org · position · discipline |
+|---|---|---|
+| Mechanical eng. (consultant) | `con-mech / team123` | Consultant · engineer · hvac |
+| Electrical eng. (consultant) | `con-elec / team123` | Consultant · engineer · electrical |
+| Document controller (consultant) | `con-dc / team123` | Consultant · dc |
+| Site eng. (contractor C1) | `c1-eng / team123` | Contractor · engineer · structural |
+| Quantity surveyor (contractor C1) | `c1-qs / team123` | Contractor · qs |
+| Document controller (contractor C1) | `c1-dc / team123` | Contractor · dc |
+
 **Platform-owner login:** from the website via the "Platform owner login" button (footer) → password modal → `/app#biz-overview`. Or on the `/app` page, **triple-click the eye logo 👁** to reveal the gate.
+
+---
+
+## 4b) Team governance & internal routing (new feature)
+Each org (consultant/contractor) now has an internal team. Every account gets two new fields: `orgRole` (`pm` = Project Manager, sends externally | `engineer`/`dc`/`qs` = internal only) and `discipline`. Rule: **only the Project Manager sends to the other party.**
+- **Consultant flow:** a contractor submittal reaches the PM → PM routes it internally to the discipline engineer (`assignSubmittal`) → the engineer records a technical recommendation (`internalReview`) that reaches the PM only → the PM issues the external decision (`review`) to the contractor/owner.
+- **Contractor flow:** engineers/QS/DC prepare a submittal as a **draft** (`status: 'draft'`) → the PM sends it externally (`submitDraft`), becoming `pending` at the consultant.
+- **Hiding:** drafts and the internal deliberation (routing/recommendation) are stripped in `getState` (`sanitizeTeamGovernance`) so nothing leaks to the other party before the decision.
+- **Team management:** each org's PM adds/removes their own team from the **"Team"** page (admin/owner_rep can too). Functions in `shared/api-core.js`: `assignSubmittal`, `internalReview`, `submitDraft`, `createTeamMember` (+ routes `/api/actions/assign-submittal`, `internal-review`, `submit-draft`). Tests: `npm run test:team`.
+
+---
+
+## 4c) DWG/DXF/BIM drawing reading & shadow→bright lines (new feature)
+- **DWG (new):** native AutoCAD DWG files are now read **directly in the browser** via LibreDWG (WebAssembly, vendored in `public/vendor/libredwg/`), converted to DXF, and shown as real measurable vector. Loader: `public/js/dwg-viewer.js` (`window.DwgViewer.toDxf/urlToDxf`).
+- **DXF & BIM/IFC:** already read natively (`dxf-viewer.js` and `bim-viewer.js` via web-ifc).
+- **Shadow→bright lines:** every vector drawing is drawn with **faint (shadow)** lines; the lines inside each zone that is **executed and consultant-approved** turn into **bright, glowing lines** proportional to progress — via `DxfViewer.drawModelProgress` and `DrawingViewer.renderPlanProgress`/`renderVectorPlan` (in `viewer.js`), linked to the BOQ (`drawingMappings` + progress map). Test: `npm run test:dwg`.
+- **Upload:** the "Upload drawing/model" page accepts `.dwg,.dxf,.pdf,.png,.jpg` for drawings and `.ifc` for models.
+- **Two important notes:**
+  1. **Coverage:** LibreDWG covers most DWG versions; guaranteeing **100% of every version** (especially 2018+) requires the commercial **Autodesk APS/ODA** path.
+  2. **License:** LibreDWG is **GPL-3.0** — for a closed-source commercial product, prefer APS/ODA (commercial license) instead of bundling LibreDWG.
 
 ---
 

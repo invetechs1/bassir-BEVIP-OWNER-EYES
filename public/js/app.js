@@ -81,7 +81,19 @@
     'المستندات والنماذج': 'Documents & Models',
     'التسليم': 'Handover',
     'الإعدادات': 'Settings',
-    'بصير بزنس': 'Bassir Business'
+    'بصير بزنس': 'Bassir Business',
+    // تبويبات الشاشات (tabbed) + رسائل
+    'لا صلاحية لعرض هذا القسم': 'You are not authorized to view this section',
+    'كل السجلات': 'All records',
+    'بانتظار قراري': 'Awaiting my decision',
+    'التقديمات': 'Submissions',
+    'الأداء': 'Performance',
+    'العقود': 'Contracts',
+    'بيانات الشركات': 'Company profiles',
+    'إنشاء': 'Create',
+    'إرسال': 'Send',
+    'النماذج': 'Models',
+    'رفع مخطط/نموذج': 'Upload drawing/model'
   });
 
   /* ============ مصنع الصفحات المبوّبة (Tabbed parent screens · §4-1/§5) ============
@@ -90,7 +102,7 @@
   function tabbed(pageId, tabsDef) {
     return function (el, ctx) {
       const tabs = tabsDef.filter(function (t) { return !t.roles || t.roles.indexOf(ctx.U.role) !== -1; });
-      if (!tabs.length) { el.innerHTML = '<div class="empty" style="padding:30px">لا صلاحية لعرض هذا القسم</div>'; return; }
+      if (!tabs.length) { el.innerHTML = '<div class="empty" style="padding:30px">' + I18n.t('لا صلاحية لعرض هذا القسم') + '</div>'; return; }
       const key = 'bassir-tab-' + pageId;
       let active = sessionStorage.getItem(key);
       if (!tabs.some(function (t) { return t.id === active; })) active = tabs[0].id;
@@ -98,7 +110,7 @@
         el.innerHTML =
           (tabs.length > 1
             ? '<div class="tabbar">' + tabs.map(function (t) {
-                return '<button class="tab' + (t.id === active ? ' active' : '') + '" data-tab="' + t.id + '">' + esc(t.label) + '</button>';
+                return '<button class="tab' + (t.id === active ? ' active' : '') + '" data-tab="' + t.id + '">' + esc(I18n.t(t.label)) + '</button>';
               }).join('') + '</div>'
             : '') +
           '<div id="tab-body"></div>';
@@ -175,6 +187,7 @@
     // === 7 · الإعدادات ===
     { id: 'project-settings', title: 'إعدادات المشروع', icon: '⚙️', sec: 'الإعدادات', roles: ['admin', 'consultant', 'project_manager'], render: VH.renderPhases },
     { id: 'users', title: 'المستخدمون والصلاحيات', icon: '👥', sec: 'الإعدادات', roles: ['admin', 'owner_rep'], render: VR.renderUsers },
+    { id: 'team', title: 'فريق العمل', icon: '👥', sec: 'الإعدادات', roles: ['consultant', 'project_manager'], render: VR.renderTeam },
     { id: 'system-settings', title: 'إعدادات النظام', icon: '🔧', sec: 'الإعدادات', roles: ['admin'], render: VR.renderSystem },
 
     // === الإدارة (أدمن/ممثل المالك) ===
@@ -189,6 +202,7 @@
     { id: 'submittals-c', title: 'تقديماتي', icon: '📋', sec: 'أعمالي', roles: ['contractor'], render: VM.renderSubmissions },
     { id: 'handover-c', title: 'ملاحظاتي وضماناتي', icon: '🏁', sec: 'أعمالي', roles: ['contractor'], render: VH.renderHandover },
     { id: 'documents-c', title: 'مستنداتي', icon: '📚', sec: 'أعمالي', roles: ['contractor'], render: VR.renderArchive },
+    { id: 'team-c', title: 'فريق العمل', icon: '👥', sec: 'أعمالي', roles: ['contractor'], render: VR.renderTeam },
 
     // === بصير بزنس (مالك المنصّة) ===
     { id: 'biz-overview', title: 'لوحة المنصّة', icon: '📊', sec: 'بصير بزنس', roles: ['platform_admin', 'admin'], render: VP.renderPlatformOverview },

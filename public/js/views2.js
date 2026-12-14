@@ -6,6 +6,63 @@
   const esc = VS.esc, pill = VS.pill, money = VS.money, toast = VS.toast, modal = VS.modal, discOf = VS.discOf;
 
   I18n.registerDict({
+    // ============ حوكمة الفريق (الأدوار الفرعية + التوجيه الداخلي) ============
+    'مسودة داخلية': 'Internal draft',
+    'فريق العمل': 'Team',
+    'المكتب الاستشاري': 'Consultant Office',
+    'مدير المشروع': 'Project Manager',
+    'مهندس تخصص': 'Discipline Engineer',
+    'مراقب وثائق': 'Document Controller',
+    'حاسب كميات': 'Quantity Surveyor',
+    '🔒 حوكمة الإرسال: أعضاء الفريق الداخليون يراجعون ويجهّزون ضمن تخصصهم فقط، ولا يرسلون أي شيء للطرف الآخر مباشرةً — الإرسال والقرار الخارجي حصري لمدير المشروع.':
+      '🔒 Send governance: internal team members review and prepare within their discipline only, and never send anything to the other party directly — external sending and decisions are exclusive to the Project Manager.',
+    'أعضاء الفريق': 'Team members',
+    'عضو': 'member(s)',
+    'الدور الوظيفي': 'Position',
+    'الإرسال الخارجي': 'External sending',
+    'يرسل خارجياً': 'Can send externally',
+    'داخلي فقط': 'Internal only',
+    'لا يوجد أعضاء فريق بعد': 'No team members yet',
+    'إضافة عضو فريق': 'Add team member',
+    'إنشاء العضو وتسليم بياناته': 'Create member & hand over credentials',
+    'حذف هذا العضو؟': 'Delete this member?',
+    'حُذف العضو': 'Member deleted',
+    // التوجيه الداخلي والتوصية الفنية
+    'توجيه': 'Route',
+    'توصية الفريق': 'Team recommendation',
+    'توجيه داخلي للمراجعة الفنية': 'Internal routing for technical review',
+    'يُراجع المهندس التقديم فنياً ويعطي توصيته لك — لا يصل المقاول. القرار النهائي يبقى بيدك.':
+      'The engineer reviews the submittal technically and gives you their recommendation — it does not reach the contractor. The final decision stays with you.',
+    'المهندس المختص': 'Specialist engineer',
+    'لا يوجد مهندسون في فريقك بعد — أضِفهم من «فريق العمل»': 'No engineers in your team yet — add them from "Team"',
+    'تم التوجيه وإشعار المهندس': 'Routed and engineer notified',
+    'توصية فنية للفريق': 'Technical recommendation to the team',
+    'توصيتك تصل مدير المشروع فقط — هو من يصدر القرار الرسمي للمقاول. لا ترسل شيئاً خارجياً مباشرةً.':
+      'Your recommendation reaches the Project Manager only — they issue the official decision to the contractor. Do not send anything externally yourself.',
+    'التوصية': 'Recommendation',
+    'يوصى بالاعتماد': 'Recommend approval',
+    'يوصى بالإرجاع للمقاول': 'Recommend return to contractor',
+    'ملاحظات فنية': 'Technical notes',
+    'اكتب ملاحظاتك الفنية لمدير المشروع...': 'Write your technical notes for the Project Manager...',
+    'إرسال التوصية للمدير': 'Send recommendation to the manager',
+    'سُجّلت توصيتك وأُشعر مدير المشروع': 'Your recommendation was recorded and the Project Manager notified',
+    'موجّه إلى ': 'Routed to ',
+    'يوصي بالاعتماد': 'Recommends approval',
+    'يوصي بالإرجاع': 'Recommends return',
+    'إرسال خارجي': 'Send externally',
+    'إرسال هذه المسودة رسمياً للطرف الآخر؟ بعد الإرسال لا يمكن التراجع.': 'Officially send this draft to the other party? This cannot be undone.',
+    'أُرسل التقديم رسمياً وأُشعر الاستشاري': 'Submittal officially sent and the consultant notified',
+    // باني هيكل المشروع (rep-projects / إنشاء مشروع)
+    'نوع المشروع': 'Project type',
+    'عدد الأقبية': 'Number of basements',
+    'عدد الأدوار المتكررة': 'Number of typical floors',
+    'يوجد': 'Yes', 'سطح': 'Roof',
+    'الطول الكلي (كم)': 'Total length (km)',
+    'طول المقطع (كم)': 'Segment length (km)',
+    'مثال: 12': 'e.g. 12',
+    'عدد الوحدات': 'Number of units',
+    'أسماء الوحدات (سطر لكل وحدة)': 'Unit names (one per line)',
+    'المرحلة الأولى': 'Phase One', 'المرحلة الثانية': 'Phase Two', 'الموقع العام': 'General site',
     // ============ التسليم والإغلاق (Handover) ============
     'شهادة تسليم ابتدائية': 'Preliminary Handover Certificate',
     'شهادة تسليم نهائية': 'Final Handover Certificate',
@@ -694,8 +751,29 @@
   // ============ صفحة اعتمادات الاستشاري ============
   const apprState = { tab: 'shopDrawings' };
 
+  // وسم التوصية الداخلية للعرض
+  function recLabelUi(rec) {
+    return rec === 'approve' ? '✅ ' + I18n.t('يوصي بالاعتماد')
+      : rec === 'approve_notes' ? '📝 ' + I18n.t('اعتماد مع ملاحظات')
+      : '↩ ' + I18n.t('يوصي بالإرجاع');
+  }
+  // سطر حالة التوجيه/التوصية الداخلية (يظهر لفريق الاستشاري فقط — الخادم يحجبه عن المقاول)
+  function routingInfo(ctx, it) {
+    let h = '';
+    if (it.assignedToName) {
+      const d = it.assignedDiscipline ? discOf(ctx, it.assignedDiscipline) : null;
+      h += '<div class="small" style="color:var(--accent2)">🧭 ' + I18n.t('موجّه إلى ') + esc(it.assignedToName) + (d ? ' · ' + d.icon + ' ' + esc(I18n.t(d.name)) : '') + '</div>';
+    }
+    if (it.internalReview) {
+      h += '<div class="small muted">🧪 ' + recLabelUi(it.internalReview.recommendation) + ' — ' + esc(it.internalReview.by) + (it.internalReview.notes ? ' · ' + esc(it.internalReview.notes) : '') + '</div>';
+    }
+    return h;
+  }
+
   function renderApprovals(el, ctx) {
     const tab = apprState.tab;
+    const internal = VS.isInternalMember(ctx.U);
+    const canAssign = !internal && ['consultant', 'project_manager', 'admin'].indexOf(ctx.U.role) !== -1;
     const items = (ctx.S[tab] || []).slice().sort(function (a, b) {
       return (a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1);
     });
@@ -727,11 +805,14 @@
             '<td class="small muted num">' + esc(it.date) + '</td>' +
             '<td>' + pill(it.status) + '</td>' +
             '<td class="small" style="max-width:220px">' + (it.notes ? esc(it.notes) : '<span class="muted">—</span>') +
-            (it.signature ? '<div class="sig">✍️ ' + esc(it.signature) + ' · ' + esc(it.signDate) + '</div>' : '') + '</td>' +
+            (it.signature ? '<div class="sig">✍️ ' + esc(it.signature) + ' · ' + esc(it.signDate) + '</div>' : '') +
+            routingInfo(ctx, it) + '</td>' +
             '<td><div class="flex" style="gap:6px;flex-wrap:wrap">' + window.DrawingViewer.btn(it) +
-            (it.status === 'pending' ? '<button class="btn sm" data-review="' + it.id + '">' + I18n.t('مراجعة وقرار') + '</button>' : '') +
-            (VS.canManage(ctx) ? '<button class="btn ghost sm" data-arv-edit="' + it.id + '">✏️</button>' : '') +
-            (VS.canDelete(ctx, tab) ? '<button class="btn danger sm" data-arv-del="' + it.id + '">🗑️</button>' : '') +
+            (it.status === 'pending' && canAssign ? '<button class="btn ghost sm" data-assign="' + it.id + '">🧭 ' + I18n.t('توجيه') + '</button>' : '') +
+            (it.status === 'pending' && internal ? '<button class="btn sm" data-irev="' + it.id + '">🧪 ' + I18n.t('توصية الفريق') + '</button>' : '') +
+            (it.status === 'pending' && !internal ? '<button class="btn sm" data-review="' + it.id + '">' + I18n.t('مراجعة وقرار') + '</button>' : '') +
+            (VS.canManage(ctx) && !internal ? '<button class="btn ghost sm" data-arv-edit="' + it.id + '">✏️</button>' : '') +
+            (VS.canDelete(ctx, tab) && !internal ? '<button class="btn danger sm" data-arv-del="' + it.id + '">🗑️</button>' : '') +
             '</div></td>' +
             '</tr>';
         }).join('') + '</tbody></table></div>'
@@ -745,6 +826,18 @@
       b.addEventListener('click', function () {
         const it = items.find(function (x) { return x.id === b.getAttribute('data-review'); });
         openReviewModal(ctx, tab, it);
+      });
+    });
+    el.querySelectorAll('[data-assign]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const it = items.find(function (x) { return x.id === b.getAttribute('data-assign'); });
+        openAssignModal(ctx, tab, it);
+      });
+    });
+    el.querySelectorAll('[data-irev]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const it = items.find(function (x) { return x.id === b.getAttribute('data-irev'); });
+        openInternalReviewModal(ctx, tab, it);
       });
     });
     // فتح المخطط للترميز والاعتماد/الإرجاع من داخل العارض
@@ -863,7 +956,7 @@
           const overCeiling = bq && l.progress > ceilingPct + 1e-6;
           return '<div class="small muted" style="margin-top:6px">• ' + (bq ? esc(bq.description) + ' (' + esc(bq.floor) + ')' : l.boqItemId) + I18n.t(' ← إنجاز ') +
             '<b class="num" style="color:var(--ok)">' + l.progress + '%</b>' +
-            (bq ? ' <span class="small muted">(' + I18n.t('الكمية:') + ' ' + bq.qty + ' ' + esc(bq.unit) + ' · ' + I18n.t('المعتمَد والمنفَّذ حالياً:') + ' ' + ceilingPct + '%)</span>' : '') +
+            (bq ? ' <span class="small muted">(' + I18n.t('الكمية:') + ' ' + bq.qty + ' ' + esc(I18n.t(bq.unit)) + ' · ' + I18n.t('المعتمَد والمنفَّذ حالياً:') + ' ' + ceilingPct + '%)</span>' : '') +
             (overCeiling ? '<div style="color:var(--danger)">⚠ ' + I18n.t('يتجاوز ما اعتمده الاستشاري وتم تنفيذه فعلياً — سيُرفض الاعتماد') + '</div>' : '') +
             '</div>';
         }).join('') +
@@ -895,6 +988,64 @@
     });
   }
 
+  /** توجيه داخلي: مدير مشروع الاستشاري يُسند التقديم لمهندس التخصص المختص داخل فريقه */
+  function openAssignModal(ctx, collection, it) {
+    const engineers = (ctx.S.users || []).filter(function (u) {
+      return u.role === 'consultant' && VS.INTERNAL_ORG_ROLES.indexOf(u.orgRole) !== -1;
+    });
+    if (!engineers.length) {
+      toast(I18n.t('لا يوجد مهندسون في فريقك بعد — أضِفهم من «فريق العمل»'), true);
+      return;
+    }
+    const m = modal(
+      '<h3>🧭 ' + I18n.t('توجيه داخلي للمراجعة الفنية') + '</h3>' +
+      '<div class="m-sub">' + esc(it.ref || '') + ' · ' + esc(it.title || '') + '</div>' +
+      '<div class="small muted" style="margin:6px 0 10px">' + I18n.t('يُراجع المهندس التقديم فنياً ويعطي توصيته لك — لا يصل المقاول. القرار النهائي يبقى بيدك.') + '</div>' +
+      '<label class="fl">' + I18n.t('المهندس المختص') + '</label><select class="inp" id="as-eng">' +
+      engineers.map(function (u) {
+        const d = u.discipline ? discOf(ctx, u.discipline) : null;
+        return '<option value="' + u.id + '">' + esc(u.name) + (d ? ' — ' + d.icon + ' ' + esc(I18n.t(d.name)) : '') + '</option>';
+      }).join('') + '</select>' +
+      '<div class="m-actions"><button class="btn" id="as-ok">' + I18n.t('توجيه') + '</button><button class="btn mutedb" id="as-cancel">' + I18n.t('إلغاء') + '</button></div>'
+    );
+    m.querySelector('#as-cancel').addEventListener('click', function () { m.remove(); });
+    m.querySelector('#as-ok').addEventListener('click', async function () {
+      const engId = m.querySelector('#as-eng').value;
+      const eng = engineers.find(function (u) { return u.id === engId; });
+      try {
+        await Api.assignSubmittal({ collection: collection, id: it.id, assignedTo: engId, discipline: eng && eng.discipline });
+        m.remove();
+        toast('✅ ' + I18n.t('تم التوجيه وإشعار المهندس'));
+        ctx.refresh();
+      } catch (e) { toast(e.message, true); }
+    });
+  }
+
+  /** توصية داخلية: مهندس التخصص يسجّل توصيته لمدير المشروع (لا تصل الطرف الآخر) */
+  function openInternalReviewModal(ctx, collection, it) {
+    const m = modal(
+      '<h3>🧪 ' + I18n.t('توصية فنية للفريق') + '</h3>' +
+      '<div class="m-sub">' + esc(it.ref || '') + ' · ' + esc(it.title || '') + '</div>' +
+      '<div class="small muted" style="margin:6px 0 10px">' + I18n.t('توصيتك تصل مدير المشروع فقط — هو من يصدر القرار الرسمي للمقاول. لا ترسل شيئاً خارجياً مباشرةً.') + '</div>' +
+      attachmentBlock(it.file) +
+      '<label class="fl">' + I18n.t('التوصية') + '</label><select class="inp" id="ir-rec">' +
+      '<option value="approve">✅ ' + I18n.t('يوصى بالاعتماد') + '</option>' +
+      '<option value="approve_notes">📝 ' + I18n.t('اعتماد مع ملاحظات') + '</option>' +
+      '<option value="reject">↩ ' + I18n.t('يوصى بالإرجاع للمقاول') + '</option></select>' +
+      '<label class="fl">' + I18n.t('ملاحظات فنية') + '</label><textarea class="inp" id="ir-notes" placeholder="' + I18n.t('اكتب ملاحظاتك الفنية لمدير المشروع...') + '"></textarea>' +
+      '<div class="m-actions"><button class="btn" id="ir-ok">' + I18n.t('إرسال التوصية للمدير') + '</button><button class="btn mutedb" id="ir-cancel">' + I18n.t('إلغاء') + '</button></div>'
+    );
+    m.querySelector('#ir-cancel').addEventListener('click', function () { m.remove(); });
+    m.querySelector('#ir-ok').addEventListener('click', async function () {
+      try {
+        await Api.internalReview({ collection: collection, id: it.id, recommendation: m.querySelector('#ir-rec').value, notes: m.querySelector('#ir-notes').value });
+        m.remove();
+        toast('✅ ' + I18n.t('سُجّلت توصيتك وأُشعر مدير المشروع'));
+        ctx.refresh();
+      } catch (e) { toast(e.message, true); }
+    });
+  }
+
   // ============ إدارة المقاولين (الاستشاري) ============
   function renderManageContractors(el, ctx) {
     const sums = VS.summarize(ctx);
@@ -906,7 +1057,7 @@
         const d = discOf(ctx, s.type);
         const acc = (ctx.S.users || []).find(function (u) { return u.contractorId === s.id; });
         return '<tr><td><b>' + esc(s.name) + '</b></td>' +
-          '<td>' + d.icon + ' ' + esc(d.name) + '</td>' +
+          '<td>' + d.icon + ' ' + esc(I18n.t(d.name)) + '</td>' +
           '<td>' + money(s.contractValue) + '</td>' +
           '<td class="small muted num">' + esc(s.startDate) + '<br>' + esc(s.endDate) + '</td>' +
           '<td><b class="num">' + s.progress + '%</b></td>' +
@@ -922,7 +1073,7 @@
       (ctx.Sall.projects || ctx.S.projects).map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === ctx.projectId ? ' selected' : '') + '>🏗️ ' + esc(p.name) + '</option>'; }).join('') + '</select>' +
       '<label class="fl">' + I18n.t('اسم المقاول') + '</label><input class="inp" id="nc-name" placeholder="' + I18n.t('شركة ...') + '">' +
       '<label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="nc-type">' +
-      ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(d.name) + '</option>'; }).join('') + '</select>' +
+      ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') + '</select>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('قيمة العقد (ر.س)') + '</label><input class="inp num" id="nc-value" type="number" placeholder="1000000"></div>' +
       '<div><label class="fl">' + I18n.t('الجوال') + '</label><input class="inp num" id="nc-phone" placeholder="05xxxxxxxx"></div></div>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('تاريخ البدء') + '</label><input class="inp" id="nc-start" type="date"></div>' +
@@ -982,7 +1133,7 @@
       '<h3>✏️ ' + I18n.t('تعديل بيانات المقاول') + '</h3>' +
       '<label class="fl">' + I18n.t('اسم المقاول') + '</label><input class="inp" id="ec-name" value="' + esc(c.name) + '">' +
       '<label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="ec-type">' +
-      ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '"' + (d.id === c.type ? ' selected' : '') + '>' + d.icon + ' ' + esc(d.name) + '</option>'; }).join('') + '</select>' +
+      ctx.S.projects[0].disciplines.map(function (d) { return '<option value="' + d.id + '"' + (d.id === c.type ? ' selected' : '') + '>' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') + '</select>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('قيمة العقد (ر.س)') + '</label><input class="inp num" id="ec-value" type="number" value="' + (Number(c.contractValue) || 0) + '"></div>' +
       '<div><label class="fl">' + I18n.t('الجوال') + '</label><input class="inp num" id="ec-phone" value="' + esc(c.phone || '') + '"></div></div>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('تاريخ البدء') + '</label><input class="inp" id="ec-start" type="date" value="' + esc(c.startDate || '') + '"></div>' +
@@ -1041,12 +1192,12 @@
         return '<tr><td class="num small">' + esc(b.code) + '</td>' +
           '<td>' + d.icon + ' ' + esc(b.description) + '</td>' +
           '<td class="small">' + esc(VS.floorName(ctx, b.floor)) + '</td>' +
-          '<td class="small">' + esc(b.unit) + '</td><td class="num">' + b.qty + '</td>' +
+          '<td class="small">' + esc(I18n.t(b.unit)) + '</td><td class="num">' + b.qty + '</td>' +
           '<td class="num">' + b.unitPrice.toLocaleString('en-US') + '</td>' +
           '<td class="num">' + (b.qty * b.unitPrice).toLocaleString('en-US') + '</td>' +
           '<td><div class="flex"><div class="bar" style="flex:1"><i style="width:' + b.progress + '%"></i></div>' +
           '<b class="num small">' + b.progress + '%</b></div></td>' +
-          '<td class="num small">' + (pending ? '<span class="pill p-warn">' + pending + ' ' + esc(b.unit) + '</span>' : '—') + '</td>' +
+          '<td class="num small">' + (pending ? '<span class="pill p-warn">' + pending + ' ' + esc(I18n.t(b.unit)) + '</span>' : '—') + '</td>' +
           (canEdit ? '<td><div class="flex" style="gap:6px;flex-wrap:nowrap">' +
             (pending ? '<button class="btn sm" data-approve-exec="' + b.id + '">✅ ' + I18n.t('اعتماد') + '</button>' : '') +
             '<button class="btn ghost sm" data-bqedit="' + b.id + '">✏️</button>' +
@@ -1113,7 +1264,7 @@
         const pending = Math.max(0, (Number(b.executedQty) || 0) - (Number(b.approvedQty) || 0));
         const m = modal(
           '<h3>✅ ' + I18n.t('اعتماد كمية منفَّذة') + ' — ' + esc(b.description) + '</h3>' +
-          '<div class="m-sub">' + I18n.t('المنفَّذ غير المعتمَد بعد (حسب النظام):') + ' <b class="num">' + pending + '</b> ' + esc(b.unit) + '</div>' +
+          '<div class="m-sub">' + I18n.t('المنفَّذ غير المعتمَد بعد (حسب النظام):') + ' <b class="num">' + pending + '</b> ' + esc(I18n.t(b.unit)) + '</div>' +
           '<label class="fl">' + I18n.t('الكمية المذكورة في مستند الاستلام الموقَّع') + '</label><input class="inp num" id="av-signed" type="number" min="0" max="' + pending + '" step="any" value="' + pending + '" dir="ltr">' +
           '<label class="fl">' + I18n.t('الكمية المُعتمَدة الآن') + '</label><input class="inp num" id="av-qty" type="number" min="0" max="' + pending + '" step="any" value="' + pending + '" dir="ltr">' +
           '<div id="av-warn" class="small mt" style="color:var(--warn,#f5a524);display:none"></div>' +
@@ -1365,7 +1516,7 @@
       '<select class="inp" id="np-city"><option value="">— ' + I18n.t('اختر مدينة لتعبئة الإحداثيات تلقائياً') + ' —</option>' +
       Object.keys((window.ViewsShared && window.ViewsShared.CITY_COORDS) || {}).map(function (c) {
         var ll = window.ViewsShared.CITY_COORDS[c];
-        return '<option value="' + ll[0] + ',' + ll[1] + '">' + esc(c) + '</option>';
+        return '<option value="' + ll[0] + ',' + ll[1] + '">' + esc(I18n.t(c)) + '</option>';
       }).join('') + '</select>' +
       '<div class="grid g2"><div><label class="fl">' + I18n.t('خط العرض (Latitude)') + '</label><input class="inp num" id="np-lat" type="number" step="0.0001" min="16" max="33" placeholder="24.7136" dir="ltr"></div>' +
       '<div><label class="fl">' + I18n.t('خط الطول (Longitude)') + '</label><input class="inp num" id="np-lng" type="number" step="0.0001" min="34" max="56" placeholder="46.6753" dir="ltr"></div></div>' +
@@ -1412,20 +1563,20 @@
       let html = '';
       if (ty.model === 'building') {
         html = '<div class="grid g4">' +
-          '<div><label class="fl">عدد الأقبية</label><input class="inp num" id="st-base" type="number" min="0" value="1"></div>' +
-          '<div><label class="fl">عدد الأدوار المتكررة</label><input class="inp num" id="st-floors" type="number" min="0" value="3"></div>' +
-          '<div><label class="fl">ميزانين</label><div><label class="small"><input type="checkbox" id="st-mz"> يوجد</label></div></div>' +
-          '<div><label class="fl">سطح</label><div><label class="small"><input type="checkbox" id="st-rf" checked> يوجد</label></div></div>' +
+          '<div><label class="fl">' + I18n.t('عدد الأقبية') + '</label><input class="inp num" id="st-base" type="number" min="0" value="1"></div>' +
+          '<div><label class="fl">' + I18n.t('عدد الأدوار المتكررة') + '</label><input class="inp num" id="st-floors" type="number" min="0" value="3"></div>' +
+          '<div><label class="fl">' + I18n.t('ميزانين') + '</label><div><label class="small"><input type="checkbox" id="st-mz"> ' + I18n.t('يوجد') + '</label></div></div>' +
+          '<div><label class="fl">' + I18n.t('سطح') + '</label><div><label class="small"><input type="checkbox" id="st-rf" checked> ' + I18n.t('يوجد') + '</label></div></div>' +
           '</div>';
       } else if (ty.model === 'linear') {
         html = '<div class="grid g2">' +
-          '<div><label class="fl">الطول الكلي (كم)</label><input class="inp num" id="st-len" type="number" min="0" step="any" value="5" placeholder="مثال: 12"></div>' +
-          '<div><label class="fl">طول المقطع (كم)</label><input class="inp num" id="st-seg" type="number" min="0.1" step="any" value="1"></div>' +
+          '<div><label class="fl">' + I18n.t('الطول الكلي (كم)') + '</label><input class="inp num" id="st-len" type="number" min="0" step="any" value="5" placeholder="' + I18n.t('مثال: 12') + '"></div>' +
+          '<div><label class="fl">' + I18n.t('طول المقطع (كم)') + '</label><input class="inp num" id="st-seg" type="number" min="0.1" step="any" value="1"></div>' +
           '</div>';
       } else if (ty.model === 'zones') {
-        html = '<div><label class="fl">عدد الوحدات (' + esc(ty.unit) + ')</label><input class="inp num" id="st-count" type="number" min="1" value="5" style="max-width:160px"></div>';
+        html = '<div><label class="fl">' + I18n.t('عدد الوحدات') + ' (' + esc(I18n.t(ty.unit)) + ')</label><input class="inp num" id="st-count" type="number" min="1" value="5" style="max-width:160px"></div>';
       } else {
-        html = '<div><label class="fl">أسماء الوحدات (سطر لكل وحدة)</label><textarea class="inp" id="st-names" rows="4" placeholder="المرحلة الأولى&#10;المرحلة الثانية&#10;الموقع العام"></textarea></div>';
+        html = '<div><label class="fl">' + I18n.t('أسماء الوحدات (سطر لكل وحدة)') + '</label><textarea class="inp" id="st-names" rows="4" placeholder="' + I18n.t('المرحلة الأولى') + '&#10;' + I18n.t('المرحلة الثانية') + '&#10;' + I18n.t('الموقع العام') + '"></textarea></div>';
       }
       box.innerHTML = html + '<div class="small muted mt" id="st-preview"></div>';
       box.querySelectorAll('input,textarea').forEach(function (i) { i.addEventListener('input', previewStruct); });
@@ -1435,8 +1586,8 @@
       const type = el.querySelector('#np-type').value;
       const res = VS.buildStructure(type, structParams());
       const prev = el.querySelector('#st-preview');
-      if (prev) prev.innerHTML = '🧱 سيُنشأ <b class="num">' + res.floors.length + '</b> ' + esc(VS.projectTypeOf(type).unit) +
-        ': ' + res.floors.slice(0, 8).map(function (f) { return esc(f.name); }).join(' · ') + (res.floors.length > 8 ? ' …' : '');
+      if (prev) prev.innerHTML = '🧱 ' + I18n.t('سيُنشأ') + ' <b class="num">' + res.floors.length + '</b> ' + esc(I18n.t(VS.projectTypeOf(type).unit)) +
+        ': ' + res.floors.slice(0, 8).map(function (f) { return esc(I18n.t(f.name)); }).join(' · ') + (res.floors.length > 8 ? ' …' : '');
     }
     el.querySelector('#np-type').addEventListener('change', renderStruct);
     renderStruct();
@@ -1700,6 +1851,104 @@
     });
   }
 
+  // ============ فريق العمل (يديره مدير مشروع الجهة: استشاري/مقاول) ============
+  // كل جهة فريق داخلي: مدير المشروع (يرسل خارجياً) + مهندسو تخصص/مراقب وثائق/حاسب كميات (داخليون).
+  function renderTeam(el, ctx) {
+    const U = ctx.U;
+    const isPM = VS.isOrgPM(ctx);
+    const isContractor = U.role === 'contractor';
+    const team = VS.myTeam(ctx).slice().sort(function (a, b) {
+      return (a.orgRole === 'pm' ? 0 : 1) - (b.orgRole === 'pm' ? 0 : 1);
+    });
+    const orgName = isContractor
+      ? ((ctx.S.contractors || []).find(function (c) { return c.id === U.contractorId; }) || {}).name || U.name
+      : I18n.t('المكتب الاستشاري');
+    const discs = (ctx.S.projects[0] && ctx.S.projects[0].disciplines) || [];
+    // الأدوار الفرعية المتاحة للإضافة بحسب الجهة
+    const addable = isContractor ? ['engineer', 'qs', 'dc'] : ['engineer', 'dc'];
+
+    el.innerHTML =
+      '<div class="card mb"><h3>👥 ' + I18n.t('فريق العمل') + ' — <span style="color:var(--accent2)">' + esc(orgName) + '</span></h3>' +
+      '<div class="small muted" style="line-height:1.9">' +
+      '🔒 ' + I18n.t('حوكمة الإرسال: أعضاء الفريق الداخليون يراجعون ويجهّزون ضمن تخصصهم فقط، ولا يرسلون أي شيء للطرف الآخر مباشرةً — الإرسال والقرار الخارجي حصري لمدير المشروع.') +
+      '</div></div>' +
+
+      '<div class="grid" style="grid-template-columns:' + (isPM ? '1.4fr 1fr' : '1fr') + '">' +
+      '<div class="card"><h3>🧩 ' + I18n.t('أعضاء الفريق') + ' <span class="hint">' + team.length + ' ' + I18n.t('عضو') + '</span></h3>' +
+      (team.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+        '<th>' + I18n.t('الاسم') + '</th><th>' + I18n.t('اسم المستخدم') + '</th><th>' + I18n.t('الدور الوظيفي') + '</th><th>' + I18n.t('التخصص') + '</th><th>' + I18n.t('الإرسال الخارجي') + '</th>' + (isPM ? '<th></th>' : '') + '</tr></thead><tbody>' +
+        team.map(function (u) {
+          const d = u.discipline ? discOf(ctx, u.discipline) : null;
+          const sends = (VS.INTERNAL_ORG_ROLES.indexOf(u.orgRole) === -1);
+          return '<tr><td><b>' + esc(u.name) + '</b></td><td class="num small">' + esc(u.username) + '</td>' +
+            '<td><span class="pill ' + (u.orgRole === 'pm' ? 'p-ok' : 'p-info') + '">' + esc(VS.orgRoleLabel(u.orgRole || 'pm')) + '</span></td>' +
+            '<td class="small">' + (d ? d.icon + ' ' + esc(I18n.t(d.name)) : '<span class="muted">—</span>') + '</td>' +
+            '<td class="small">' + (sends ? '<span class="pill p-ok" style="font-size:10px">✅ ' + I18n.t('يرسل خارجياً') + '</span>' : '<span class="pill p-muted" style="font-size:10px">🔒 ' + I18n.t('داخلي فقط') + '</span>') + '</td>' +
+            (isPM ? '<td>' + (u.id !== U.id && u.orgRole !== 'pm' ? '<button class="btn danger sm" data-tdel="' + u.id + '">' + I18n.t('حذف') + '</button>' : '') + '</td>' : '') +
+            '</tr>';
+        }).join('') + '</tbody></table></div>'
+        : '<div class="empty"><div class="e-ico">👥</div>' + I18n.t('لا يوجد أعضاء فريق بعد') + '</div>') +
+      '</div>' +
+
+      (isPM ?
+      '<div class="card"><h3>➕ ' + I18n.t('إضافة عضو فريق') + '</h3>' +
+      '<label class="fl">' + I18n.t('الدور الوظيفي') + '</label><select class="inp" id="tm-role">' +
+      addable.map(function (r) { return '<option value="' + r + '">' + VS.orgRoleLabel(r) + '</option>'; }).join('') + '</select>' +
+      '<div id="tm-disc-box"><label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="tm-disc">' +
+      discs.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') + '</select></div>' +
+      '<label class="fl">' + I18n.t('الاسم الكامل') + '</label><input class="inp" id="tm-name" placeholder="' + I18n.t('م. فلان الفلاني') + '">' +
+      '<label class="fl">' + I18n.t('اسم المستخدم') + '</label><input class="inp num" id="tm-user" dir="ltr" placeholder="username">' +
+      '<label class="fl">' + I18n.t('كلمة المرور (اتركها فارغة للتوليد التلقائي)') + '</label><input class="inp num" id="tm-pass" dir="ltr" placeholder="••••••••">' +
+      '<div class="grid g2"><div><label class="fl">' + I18n.t('البريد الإلكتروني (للإشعارات)') + '</label><input class="inp num" id="tm-email" type="email" dir="ltr" placeholder="you@company.com"></div>' +
+      '<div><label class="fl">' + I18n.t('الجوال (واتساب)') + '</label><input class="inp num" id="tm-phone" dir="ltr" placeholder="05xxxxxxxx"></div></div>' +
+      '<div class="m-actions"><button class="btn block" id="tm-save">' + I18n.t('إنشاء العضو وتسليم بياناته') + '</button></div>' +
+      '</div>' : '') +
+      '</div>';
+
+    if (!isPM) return;
+
+    const roleSel = el.querySelector('#tm-role');
+    const discBox = el.querySelector('#tm-disc-box');
+    function syncDisc() { discBox.style.display = (roleSel.value === 'engineer') ? '' : 'none'; }
+    syncDisc();
+    roleSel.addEventListener('change', syncDisc);
+
+    el.querySelector('#tm-save').addEventListener('click', async function () {
+      const orgRole = roleSel.value;
+      const name = el.querySelector('#tm-name').value.trim();
+      const username = el.querySelector('#tm-user').value.trim();
+      if (!name || !username) { toast(I18n.t('أدخل الاسم واسم المستخدم'), true); return; }
+      const phone = el.querySelector('#tm-phone').value.trim();
+      const data = {
+        orgRole: orgRole,
+        discipline: orgRole === 'engineer' ? el.querySelector('#tm-disc').value : '',
+        name: name, username: username,
+        password: el.querySelector('#tm-pass').value || Math.random().toString(36).slice(2, 10),
+        email: el.querySelector('#tm-email').value.trim(),
+        phone: phone, notifyEmail: true, notifyWhatsapp: !!phone
+      };
+      try {
+        const created = await Api.create('users', data);
+        modal('<h3>✅ ' + I18n.t('أُنشئ الحساب — سلّم هذه البيانات لصاحبها') + '</h3>' +
+          '<div class="m-sub">' + I18n.t('كلمة المرور تظهر الآن مرة واحدة فقط ولا يمكن استرجاعها لاحقاً (مشفرة في النظام)') + '</div>' +
+          '<div class="card" style="padding:16px">' +
+          '<div>' + VS.orgRoleLabel(orgRole) + ' — <b>' + esc(name) + '</b></div>' +
+          '<div class="mt">' + I18n.t('👤 اسم المستخدم: ') + '<b class="num">' + esc(username) + '</b></div>' +
+          '<div class="mt">' + I18n.t('🔑 كلمة المرور: ') + '<b class="num">' + esc(created.password || data.password) + '</b></div></div>' +
+          '<div class="m-actions"><button class="btn" data-close-modal="1">' + I18n.t('تم التسليم') + '</button></div>');
+        ctx.refresh();
+      } catch (e) { toast(e.message, true); }
+    });
+
+    el.querySelectorAll('[data-tdel]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        if (!confirm(I18n.t('حذف هذا العضو؟'))) return;
+        try { await Api.remove('users', b.getAttribute('data-tdel')); toast(I18n.t('حُذف العضو')); ctx.refresh(); }
+        catch (e) { toast(e.message, true); }
+      });
+    });
+  }
+
   /** تعديل حساب مستخدم قائم — الاسم والتواصل، وربطه بمقاول/مشاريع محدَّدة، وإعادة تعيين كلمة المرور اختيارياً */
   function openEditUser(ctx, id) {
     const u = (ctx.S.users || []).find(function (x) { return x.id === id; });
@@ -1864,7 +2113,7 @@
       P.disciplines.map(function (d) {
         const n = ctx.S.boqItems.filter(function (b) { return b.discipline === d.id; }).length;
         return '<div class="flex" style="justify-content:space-between;border-bottom:1px solid rgba(34,44,64,.5);padding:10px 2px">' +
-          '<span>' + d.icon + ' ' + esc(d.name) + '</span>' +
+          '<span>' + d.icon + ' ' + esc(I18n.t(d.name)) + '</span>' +
           '<span class="small"><b class="num">' + n + '</b>' + I18n.t(' بند مربوط ') + '<span class="pill p-ok">✓</span></span></div>';
       }).join('') +
       '<div class="small muted mt">' + I18n.t('💡 كل بند كميات مربوط بعناصر النموذج، فيتلوّن العنصر ساطعاً في عرض المالك عند اكتمال البند واعتماد مستخلصه.') + '</div></div></div>' +
@@ -1878,7 +2127,7 @@
       '<div><label class="fl">' + I18n.t('المنطقة') + '</label><select class="inp" id="pd-zone"><option value="">' + I18n.t('كامل الدور') + '</option>' +
       ((VS.ZONE_NAMES || []).map(function (zn, zi) { return '<option value="' + zi + '">' + esc(I18n.t(zn)) + '</option>'; }).join('')) + '</select></div>' +
       '<div><label class="fl">' + I18n.t('التخصص') + '</label><select class="inp" id="pd-disc">' +
-      P.disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(d.name) + '</option>'; }).join('') + '</select></div>' +
+      P.disciplines.map(function (d) { return '<option value="' + d.id + '">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</option>'; }).join('') + '</select></div>' +
       '<div><label class="fl">' + I18n.t('الملف') + '</label><input class="inp" id="pd-file" type="file" accept=".dwg,.dxf,.pdf,.png,.jpg,.jpeg,.webp"></div>' +
       '</div>' +
       '<button class="btn sm mb" id="pd-add">' + I18n.t('➕ رفع المخطط وربطه بجدول الكميات') + '</button>' +
@@ -1890,7 +2139,7 @@
         return '<tr><td class="num small"><b>' + esc(dr.ref) + '</b></td><td>' + esc(dr.title) + '<div class="small muted">📎 ' + VS.att(dr.file) + '</div></td>' +
           '<td class="small">' + (dr.floor === 'ELEV' ? I18n.t('الواجهات') : esc(VS.floorName(ctx, dr.floor))) + '</td>' +
           '<td class="small">' + esc(zoneLbl) + '</td>' +
-          '<td class="small">' + d.icon + ' ' + esc(d.name) + '</td>' +
+          '<td class="small">' + d.icon + ' ' + esc(I18n.t(d.name)) + '</td>' +
           '<td class="small muted num">' + esc(dr.date || '') + '</td>' +
           '<td>' + (nLinked ? '<span class="pill p-ok">' + nLinked + ' ' + I18n.t('منطقة مربوطة') + '</span>' : '<span class="pill p-muted">' + I18n.t('غير مربوط') + '</span>') + '</td>' +
           '<td><button class="btn ghost sm" data-dview="' + esc(dr.id) + '">' + I18n.t('فتح') + ' ↗</button></td></tr>';
@@ -1961,7 +2210,7 @@
 
     el.innerHTML =
       '<div class="grid g4 mb">' +
-      '<div class="card kpi"><div class="lbl">' + I18n.t('عقد ') + d.icon + ' ' + esc(d.name) + '</div><div class="val">' + VS.millions(c.contractValue) + '</div>' +
+      '<div class="card kpi"><div class="lbl">' + I18n.t('عقد ') + d.icon + ' ' + esc(I18n.t(d.name)) + '</div><div class="val">' + VS.millions(c.contractValue) + '</div>' +
       '<div class="sub num">' + esc(c.startDate) + ' ← ' + esc(c.endDate) + '</div></div>' +
       '<div class="card kpi ' + (sums.delayed ? 'k-danger' : 'k-ok') + '"><div class="lbl">' + I18n.t('نسبة الإنجاز') + '</div><div class="val num">' + sums.progress + '%</div>' +
       '<div class="sub">' + I18n.t('المخطط ') + '<b class="num">' + sums.plannedProgress + '%</b>' + (sums.delayed ? ' · <span class="trend-down">' + I18n.t('متأخر') + '</span>' : ' · <span class="trend-up">' + I18n.t('ضمن الجدول') + '</span>') + '</div></div>' +
@@ -2092,7 +2341,7 @@
           return '<tr data-boq-row="' + esc(b.id) + '" data-search="' + esc(searchKey) + '"' + (ceilingPct <= 0 ? ' class="m-boq-zero"' : '') + '>' +
             '<td class="num small">' + esc(b.code || '') + '</td>' +
             '<td>' + esc(b.description) + '<div class="small muted">' + esc(b.floor === 'ALL' ? I18n.t('كامل المشروع') : b.floor) + '</div></td>' +
-            '<td class="num small">' + (b.qty || 0) + ' <span class="muted">' + esc(b.unit || '') + '</span></td>' +
+            '<td class="num small">' + (b.qty || 0) + ' <span class="muted">' + esc(I18n.t(b.unit || '')) + '</span></td>' +
             '<td class="num small">' + (b.progress || 0) + '%</td>' +
             '<td class="num small" style="color:var(--status-ok)">' + ceilingPct + '%</td>' +
             '<td class="m-boq-action">' +
@@ -2852,6 +3101,7 @@
     renderDailyReport: renderDailyReport,
     renderRepProjects: renderRepProjects,
     renderUsers: renderUsers,
+    renderTeam: renderTeam,
     renderAudit: renderAudit,
     renderBimUpload: renderBimUpload,
     renderContractorHome: renderContractorHome
