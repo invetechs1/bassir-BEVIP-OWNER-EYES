@@ -276,7 +276,7 @@
     const m = modal(
       '<h3>🏢 ' + esc(opts.title || t('توزيع يدوي على الأدوار')) + '</h3>' +
       (mode === 'qty'
-        ? '<div class="m-sub">' + t('الإجمالي المطلوب توزيعه:') + ' <b class="num">' + total + '</b> ' + esc(opts.unit || '') + '</div>'
+        ? '<div class="m-sub">' + t('الإجمالي المطلوب توزيعه:') + ' <b class="num">' + total + '</b> ' + esc(I18n.t(opts.unit || '')) + '</div>'
         : '<div class="m-sub">' + t('أدخل نسبة كل دور — يجب أن يكون المجموع 100% (تُطبَّق على كل بنود الملف)') + '</div>') +
       '<div class="tbl-wrap" style="max-height:48vh;overflow:auto"><table class="tbl"><thead><tr><th>' + t('الدور') + '</th><th>' + (mode === 'percent' ? t('النسبة %') : t('الكمية')) + '</th></tr></thead><tbody>' +
       floors.map(function (f) { return '<tr><td class="small">' + esc(f.name) + '</td><td><input class="inp num dm-in" data-f="' + esc(f.id) + '" type="number" min="0" step="any" style="max-width:130px" dir="ltr"></td></tr>'; }).join('') +
@@ -347,7 +347,7 @@
       return '<tr>' +
         '<td class="num small">' + esc(b.code) + '</td>' +
         '<td>' + d.icon + ' ' + esc(b.description) + '<div class="small muted">' + esc(b.floor === 'ALL' ? t('كامل المشروع') : floorName(ctx, b.floor)) + '</div></td>' +
-        '<td class="num small">' + b.unitPrice.toLocaleString('en-US') + '<div class="muted">' + esc(b.unit) + '</div></td>' +
+        '<td class="num small">' + b.unitPrice.toLocaleString('en-US') + '<div class="muted">' + esc(I18n.t(b.unit)) + '</div></td>' +
         '<td class="num small">' + qty + '</td>' +
         '<td class="num small" style="color:var(--status-ok)">' + fmt(approvedQty) + '<div class="muted">' + approved + '%</div></td>' +
         '<td class="num small" style="color:var(--status-info)">' + fmt(pendingVerifyQty) + (pendPct ? '<div class="muted">' + t('بانتظار اعتماد الاستشاري') + ' +' + pendPct + '%</div>' : '') + '</td>' +
@@ -433,11 +433,11 @@
         const remainingAmount = Math.round(remaining * unitPrice * 100) / 100;
         const m = VS.modal(
           '<h3>➕ ' + t('تسجيل تنفيذ') + ' — ' + esc(b.description) + '</h3>' +
-          '<div class="m-sub">' + t('المتبقي من إجمالي كمية البند:') + ' <b class="num">' + remaining + '</b> ' + esc(b.unit) +
+          '<div class="m-sub">' + t('المتبقي من إجمالي كمية البند:') + ' <b class="num">' + remaining + '</b> ' + esc(I18n.t(b.unit)) +
             (totalQty ? ' (' + remainingPct + '%)' : '') + (unitPrice ? ' · ' + money(remainingAmount) : '') + '</div>' +
           '<label class="fl">' + t('أدخل الكمية المُنفَّذة بأي من الطرق الثلاث التالية — القيم الثلاث مرتبطة تلقائياً وتتحدّث معاً') + '</label>' +
           '<div class="grid g3" style="gap:8px">' +
-            '<div><label class="fl small">' + t('الكمية') + ' (' + esc(b.unit || '') + ')</label>' +
+            '<div><label class="fl small">' + t('الكمية') + ' (' + esc(I18n.t(b.unit || '')) + ')</label>' +
               '<input class="inp num" id="rx-qty" type="number" min="0" max="' + remaining + '" step="any" dir="ltr"></div>' +
             '<div><label class="fl small">' + t('النسبة %') + '</label>' +
               '<input class="inp num" id="rx-pct" type="number" min="0" max="' + remainingPct + '" step="any" dir="ltr"' + (totalQty ? '' : ' disabled') + '></div>' +
@@ -555,7 +555,7 @@
             '<div class="flex" style="justify-content:space-between;flex-wrap:wrap"><b class="small">✅ ' + working.length + ' ' + t('بند') + ' (' + t('قيمة') + ' ' + money(Math.round(totalVal)) + ')</b>' +
             '<button class="btn sm" id="cboq-send">📤 ' + (hasBaseline ? t('إرسال طلب التعديل للاعتماد') : t('إرسال للاستشاري للاعتماد')) + '</button></div>' +
             '<div class="tbl-wrap mt" style="max-height:32vh;overflow:auto"><table class="tbl"><thead><tr><th>' + t('الوصف') + '</th><th>' + t('الدور') + '</th><th>' + t('الوحدة') + '</th><th>' + t('الكمية') + '</th><th>' + t('السعر') + '</th></tr></thead><tbody>' +
-            working.slice(0, 300).map(function (p) { return '<tr><td class="small">' + esc(p.description) + '</td><td class="small">' + esc(fname(p.floor)) + '</td><td class="small">' + esc(p.unit) + '</td><td class="num small">' + p.qty + '</td><td class="num small">' + p.unitPrice.toLocaleString('en-US') + '</td></tr>'; }).join('') +
+            working.slice(0, 300).map(function (p) { return '<tr><td class="small">' + esc(p.description) + '</td><td class="small">' + esc(fname(p.floor)) + '</td><td class="small">' + esc(I18n.t(p.unit)) + '</td><td class="num small">' + p.qty + '</td><td class="num small">' + p.unitPrice.toLocaleString('en-US') + '</td></tr>'; }).join('') +
             '</tbody></table></div>';
           el.querySelector('#cboq-apply-dist').addEventListener('click', function () {
             const method = el.querySelector('#cboq-dist').value;
@@ -602,7 +602,7 @@
         '<div class="tbl-wrap mt" style="max-height:32vh;overflow:auto"><table class="tbl"><thead><tr>' +
         '<th>' + t('الوصف') + '</th><th>' + t('الوحدة') + '</th><th>' + t('الكمية') + '</th><th>' + t('السعر') + '</th><th>' + t('الدور') + '</th><th>' + t('المنطقة') + '</th><th></th></tr></thead><tbody>' +
         boqDraft.map(function (it, i) {
-          return '<tr><td class="small">' + esc(it.description) + '</td><td class="small">' + esc(it.unit) + '</td>' +
+          return '<tr><td class="small">' + esc(it.description) + '</td><td class="small">' + esc(I18n.t(it.unit)) + '</td>' +
             '<td class="num small">' + it.qty + '</td><td class="num small">' + it.unitPrice.toLocaleString('en-US') + '</td>' +
             '<td class="small">' + esc(it.floor === 'ALL' ? t('كامل المشروع') : floorName(ctx, it.floor)) + '</td>' +
             '<td class="small">' + esc(t((VS.ZONE_NAMES || [])[Number(it.zone)] || '')) + '</td>' +

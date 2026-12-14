@@ -296,6 +296,34 @@
     'التكييف HVAC': 'HVAC',
     'الصحية': 'Plumbing',
     'الحريق': 'Fire',
+    // وحدات القياس
+    'م3': 'm³', 'م²': 'm²', 'م2': 'm²', 'طن': 'ton', 'عدد': 'no.', 'نقطة': 'point', 'م.ط': 'lm',
+    'رأس': 'head', 'طقم': 'set', 'كم': 'km', 'مقطع': 'section', 'بحر': 'span', 'قطاع': 'sector',
+    'منطقة': 'zone', 'وحدة': 'unit', 'دور': 'floor', 'لتر': 'L', 'كجم': 'kg', 'ساعة': 'hr', 'يوم عمل': 'workday',
+    // المدن
+    'الرياض': 'Riyadh', 'جدة': 'Jeddah', 'مكة': 'Makkah', 'المدينة': 'Madinah', 'الدمام': 'Dammam',
+    'الخبر': 'Khobar', 'الظهران': 'Dhahran', 'الطائف': 'Taif', 'تبوك': 'Tabuk', 'أبها': 'Abha',
+    'خميس مشيط': 'Khamis Mushait', 'بريدة': 'Buraidah', 'عنيزة': 'Unaizah', 'حائل': 'Hail', 'نجران': 'Najran',
+    'جازان': 'Jazan', 'ينبع': 'Yanbu', 'الجبيل': 'Jubail', 'العلا': 'AlUla', 'الأحساء': 'Al-Ahsa',
+    'الهفوف': 'Hofuf', 'القطيف': 'Qatif', 'رابغ': 'Rabigh', 'نيوم': 'NEOM', 'عرعر': 'Arar', 'سكاكا': 'Sakaka',
+    'الباحة': 'Al-Baha', 'بيشة': 'Bisha', 'حفر الباطن': 'Hafar Al-Batin',
+    // أنواع المشاريع
+    'مبنى / إنشائي (أبراج، فلل، مجمعات)': 'Building / Structural (towers, villas, complexes)',
+    'طرق': 'Roads', 'بنية تحتية': 'Infrastructure', 'شبكات مياه وصرف صحي': 'Water & Sewerage Networks',
+    'جسور وأنفاق': 'Bridges & Tunnels', 'سدود': 'Dams', 'صناعي / محطات': 'Industrial / Plants',
+    'أعمال خارجية وتنسيق مواقع': 'External Works & Landscaping', 'أخرى / مخصّص': 'Other / Custom',
+    'برج تجاري / إداري': 'Commercial / Office Tower',
+    // فئات المستندات
+    'العقود': 'Contracts', 'جداول الكميات BOQ': 'Bills of Quantities (BOQ)', 'التصاميم الأولية': 'Preliminary Designs',
+    'مخططات IFC': 'IFC Drawings', 'المواصفات': 'Specifications', 'متطلبات المالك': 'Owner Requirements',
+    'وثائق فنية': 'Technical Documents', 'تقارير': 'Reports', 'أخرى': 'Other',
+    'سيُنشأ': 'Will create', 'القبو': 'Basement', 'الميزانين': 'Mezzanine', 'غير محدد': 'Unspecified',
+    'مساحات الأدوار (م²)': 'Floor areas (m²)',
+    'تُستخدم لتوزيع كميات جدول الكميات على الأدوار «حسب المساحة»': 'Used to distribute BOQ quantities across floors "by area"',
+    'حفظ المساحات': 'Save areas',
+    'أدخل مساحة البناء لكل دور مرة واحدة؛ يستعملها النظام لتوزيع البنود الإجمالية (كالدهان والبلاط) على الأدوار تلقائياً.':
+      'Enter each floor\'s built-up area once; the system uses it to auto-distribute lump-sum items (like paint and tiling) across floors.',
+    'الإجمالي الحالي:': 'Current total:',
     'المخططات ثنائية الأبعاد': '2D Drawings',
     'واجهات المبنى': 'Building Facades',
     'نموذج BIM ثلاثي الأبعاد': '3D BIM Model',
@@ -487,6 +515,7 @@
      فيبقى المعنى واضحاً لمن لا يميّز الأحمر عن الأخضر (~1 من 12) وعند الطباعة أبيض/أسود. */
   const STATUS = {
     // دورة الاعتماد / المعاملات
+    draft: ['مسودة داخلية', 'p-muted', '✎'],
     pending: ['قيد المراجعة', 'p-info', '●'],
     under_review: ['قيد المراجعة', 'p-info', '●'],
     approved: ['معتمد', 'p-ok', '✓'],
@@ -1837,7 +1866,7 @@
         const done = b.progress >= 100;
         return '<div style="border:1px solid ' + (done ? d.color : 'var(--border)') + ';border-radius:10px;padding:10px 12px;margin-bottom:9px;background:var(--bg2)' + (done ? ';box-shadow:0 0 12px ' + d.color + '33' : '') + '">' +
           '<div class="flex" style="justify-content:space-between"><b class="small">' + esc(b.description) + '</b><span class="pill ' + (done ? 'p-ok' : b.progress > 0 ? 'p-warn' : 'p-muted') + '">' + esc(I18n.t(b.status)) + '</span></div>' +
-          '<div class="small muted num">' + esc(b.code) + ' · ' + b.qty + ' ' + esc(b.unit) + ' × ' + b.unitPrice.toLocaleString('en-US') + I18n.t(' ر.س') + ' · ' + d.icon + ' ' + esc(I18n.t(d.name)) + '</div>' +
+          '<div class="small muted num">' + esc(b.code) + ' · ' + b.qty + ' ' + esc(I18n.t(b.unit)) + ' × ' + b.unitPrice.toLocaleString('en-US') + I18n.t(' ر.س') + ' · ' + d.icon + ' ' + esc(I18n.t(d.name)) + '</div>' +
           '<div class="flex mt" style="margin-top:8px"><div class="bar" style="flex:1"><i style="width:' + b.progress + '%;background:linear-gradient(90deg,' + d.color + '88,' + d.color + ')"></i></div><b class="num small">' + b.progress + '%</b></div>' +
           '</div>';
       }).join('') : '<div class="empty"><div class="e-ico">🗂️</div>' + I18n.t('لا توجد بنود مطابقة للتصفية الحالية') + '</div>') +
@@ -1920,7 +1949,7 @@
         const done = b.progress >= 100;
         return '<div style="border:1px solid ' + (done ? d.color : 'var(--border)') + ';border-radius:10px;padding:10px 12px;margin-bottom:9px;background:var(--bg2)' + (done ? ';box-shadow:0 0 12px ' + d.color + '33' : '') + '">' +
           '<div class="flex" style="justify-content:space-between"><b class="small">' + esc(b.description) + '</b><span class="pill ' + (done ? 'p-ok' : b.progress > 0 ? 'p-warn' : 'p-muted') + '">' + esc(I18n.t(b.status)) + '</span></div>' +
-          '<div class="small muted num">' + esc(b.code) + ' · ' + b.qty + ' ' + esc(b.unit) + ' × ' + b.unitPrice.toLocaleString('en-US') + I18n.t(' ر.س') + ' · ' + d.icon + ' ' + esc(I18n.t(d.name)) + '</div>' +
+          '<div class="small muted num">' + esc(b.code) + ' · ' + b.qty + ' ' + esc(I18n.t(b.unit)) + ' × ' + b.unitPrice.toLocaleString('en-US') + I18n.t(' ر.س') + ' · ' + d.icon + ' ' + esc(I18n.t(d.name)) + '</div>' +
           '<div class="flex mt" style="margin-top:8px"><div class="bar" style="flex:1"><i style="width:' + b.progress + '%;background:linear-gradient(90deg,' + d.color + '88,' + d.color + ')"></i></div><b class="num small">' + b.progress + '%</b></div>' +
           '</div>';
       }).join('') : '<div class="empty"><div class="e-ico">🗂️</div>' + I18n.t('لا توجد بنود مطابقة للتصفية الحالية') + '</div>') +
@@ -2214,6 +2243,31 @@
   ];
   /** هل يملك المستخدم الحالي صلاحية تعديل/إدارة عامة (ليست خاصة بمقاول) */
   function canManage(ctx) { return MANAGE_ROLES.indexOf(ctx.U.role) !== -1; }
+
+  // ====== حوكمة الفريق (واجهة) — مطابقة لـ shared/api-core.js ======
+  const INTERNAL_ORG_ROLES = ['engineer', 'dc', 'qs'];
+  const ORG_ROLE_META = {
+    pm:       { ar: 'مدير المشروع', en: 'Project Manager', icon: '👔' },
+    engineer: { ar: 'مهندس تخصص',   en: 'Discipline Engineer', icon: '🧑‍🔧' },
+    dc:       { ar: 'مراقب وثائق',  en: 'Document Controller', icon: '🗂️' },
+    qs:       { ar: 'حاسب كميات',   en: 'Quantity Surveyor', icon: '🧮' }
+  };
+  function isInternalMember(u) { return !!u && INTERNAL_ORG_ROLES.indexOf(u.orgRole) !== -1; }
+  /** مدير مشروع جهته (المخوَّل بالإرسال/القرار الخارجي) — يشمل حسابات الجهة القديمة بلا orgRole */
+  function isOrgPM(ctx) {
+    const u = ctx.U; if (!u) return false;
+    return (u.role === 'consultant' || u.role === 'project_manager' || u.role === 'contractor') && !isInternalMember(u);
+  }
+  function orgRoleLabel(orgRole) {
+    const m = ORG_ROLE_META[orgRole]; if (!m) return '';
+    return m.icon + ' ' + (I18n.getLang && I18n.getLang() === 'en' ? m.en : m.ar);
+  }
+  /** أعضاء فريق المستخدم الحالي (نفس الجهة) */
+  function myTeam(ctx) {
+    const u = ctx.U;
+    if (u.role === 'contractor') return (ctx.S.users || []).filter(function (x) { return x.role === 'contractor' && x.contractorId === u.contractorId; });
+    return (ctx.S.users || []).filter(function (x) { return x.role === 'consultant'; });
+  }
   /** هل يُظهَر زر الحذف لهذا المستخدم على هذه المجموعة — يطابق قاعدة الخادم تماماً */
   function canDelete(ctx, collection) {
     if (ctx.U.role === 'admin') return true;
@@ -2285,6 +2339,7 @@
     thresholds: thresholdsOf, DEFAULT_THRESHOLDS: DEFAULT_THRESHOLDS,
     summarize: summarize, STATUS: STATUS, esc: esc, att: att,
     canManage: canManage, canDelete: canDelete, openGenericEdit: openGenericEdit, genericDelete: genericDelete,
+    isInternalMember: isInternalMember, isOrgPM: isOrgPM, orgRoleLabel: orgRoleLabel, myTeam: myTeam, ORG_ROLE_META: ORG_ROLE_META, INTERNAL_ORG_ROLES: INTERNAL_ORG_ROLES,
     CITY_COORDS: CITY_COORDS, projectLatLng: projectLatLng, mapStatus: mapStatus,
     projectsMapHtml: projectsMapHtml, wireProjectsMap: wireProjectsMap,
     ZONE_NAMES: ZONES.map(function (z) { return z.name; }),
