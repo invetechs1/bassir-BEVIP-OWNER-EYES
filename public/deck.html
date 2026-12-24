@@ -67,6 +67,13 @@
     .tier h3{font-size:clamp(18px,2.2vw,28px)} .tier .seg{color:var(--muted);font-size:clamp(12px,1.3vw,16px);margin:.6vh 0 1.4vh}
     .tier .amt{font-size:clamp(20px,2.6vw,34px);font-weight:900} .tier .amt small{font-size:.44em;color:var(--muted);font-weight:600}
     .tier ul{margin-top:1.6vh} .tier li{font-size:clamp(12px,1.4vw,18px);margin:1vh 0}
+    /* comparison matrix */
+    .cmp{width:100%;border-collapse:collapse;margin-top:3vh;font-size:clamp(11px,1.35vw,19px)}
+    .cmp th,.cmp td{border:1px solid var(--border);padding:1.25vh .7vw;text-align:center;line-height:1.35}
+    .cmp th{background:var(--bg2);color:var(--muted);font-weight:800;font-size:clamp(11px,1.3vw,18px)}
+    .cmp td:first-child,.cmp th:first-child{text-align:start;color:var(--text);font-weight:700;background:var(--bg2)}
+    .cmp th.me{color:var(--brand)} .cmp .me{background:rgba(224,164,88,.14);color:var(--brand);font-weight:900}
+    .cmp .yes{color:var(--ok);font-weight:900} .cmp .no{color:var(--danger);font-weight:800} .cmp .mid{color:var(--muted)}
     /* cover + close */
     .center{align-items:center;text-align:center}
     .eye{font-size:clamp(70px,11vw,150px);line-height:1}
@@ -290,6 +297,32 @@
         <div class="box x"><div class="v num">~٤٢×</div><div class="l">عائد على كل ريال</div></div>
       </div>
       <p class="lead" style="margin:3vh auto 0;font-size:clamp(14px,1.6vw,20px)">السعر دائمًا ٠.١٪–٠.٢٥٪ من قيمة المشروع — جزء بسيط أمام ملايين التوفير.</p>
+    </section>
+
+    <!-- 10b comparison vs global systems -->
+    <section class="slide">
+      <div class="kick">المقارنة</div>
+      <h2>بصير مقابل الأنظمة العالمية — <span class="g">من منظور المالك</span></h2>
+      <table class="cmp">
+        <thead><tr>
+          <th>البُعد الذي يهمّ المالك</th>
+          <th class="me">👁 بصير</th>
+          <th>Procore</th>
+          <th>Autodesk / Aconex</th>
+          <th>أدوات محلية<br><small>إكسل + واتساب</small></th>
+        </tr></thead>
+        <tbody>
+          <tr><td>موجّه للمالك — رؤية بلا زيارة</td><td class="me">✓ جوهر النظام</td><td class="mid">جزئي (للمقاول)</td><td class="mid">جزئي (مستندات)</td><td class="no">✕</td></tr>
+          <tr><td>خريطة إنجاز تضيء على مخططاتك</td><td class="me">✓</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td></tr>
+          <tr><td>قراءة DWG/DXF و BIM/IFC داخل النظام</td><td class="me">✓</td><td class="mid">جزئي</td><td class="yes">✓ (BIM)</td><td class="no">✕</td></tr>
+          <tr><td>رصد بصري بالذكاء الاصطناعي + كاميرات</td><td class="me">✓</td><td class="mid">محدود</td><td class="no">✕</td><td class="no">✕</td></tr>
+          <tr><td>تنبيه مبكر للصرف الزائد</td><td class="me">✓ تلقائي</td><td class="mid">جزئي</td><td class="no">✕</td><td class="no">✕</td></tr>
+          <tr><td>حوكمة فرق وتخصصات — قناة إرسال واحدة</td><td class="me">✓</td><td class="mid">جزئي</td><td class="mid">جزئي</td><td class="no">✕</td></tr>
+          <tr><td>عربي أصيل + RTL + سياق سعودي</td><td class="me">✓ بالكامل</td><td class="mid">ضعيف</td><td class="mid">ضعيف</td><td class="mid">يدوي</td></tr>
+          <tr><td>التكلفة والسرعة</td><td class="me">معقول · أيام</td><td class="mid">مرتفع · أشهر</td><td class="mid">مؤسسي · أشهر</td><td class="mid">«مجاني» فوضوي</td></tr>
+        </tbody>
+      </table>
+      <p class="lead" style="font-size:clamp(13px,1.5vw,20px);margin-top:2.6vh">الأنظمة العالمية قوية — لكنها بُنيت للمقاول العام أو المؤسسة، بالإنجليزية وبتعقيد وسعر مؤسسي. <b style="color:var(--text)">بصير بُني لعين المالك</b>: عربيًّا، بصريًّا، وبسرعة — ويتفوّق في كل بُعد يهمّك.</p>
     </section>
 
     <!-- 11 why bassir -->
