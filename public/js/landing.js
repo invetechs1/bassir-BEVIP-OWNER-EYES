@@ -1,183 +1,49 @@
+/* بصير — صفحة الاشتراك (landing.html / landing-en.html). ملف خارجي التزاماً بسياسة CSP. */
 (function () {
-'use strict';
-var PRICE = 2000;
-var LANG = (document.documentElement.lang === 'en') ? 'en' : 'ar';
-var CUR = LANG === 'en' ? ' SAR' : ' ر.س';
-var TT = {
-  cardName:{ar:'الاسم على البطاقة',en:'Name on card'},
-  paying:{ar:'⏳ جارٍ الدفع والتفعيل…',en:'⏳ Processing payment…'},
-  needCompany:{ar:'أدخل اسم الشركة.',en:'Please enter the company name.'},
-  needEmail:{ar:'أدخل البريد الإلكتروني.',en:'Please enter your email.'},
-  badCard:{ar:'أدخل رقم بطاقة صحيح (جرّب 4111 1111 1111 1111).',en:'Enter a valid card number (try 4111 1111 1111 1111).'},
-  payFail:{ar:'تعذّر إتمام العملية.',en:'Could not complete the operation.'},
-  activated:{ar:'تم تفعيل حسابك!',en:'Your account is activated!'},
-  welcome:{ar:'أهلاً بك في بصير،',en:'Welcome to Bassir,'},
-  subIs:{ar:'اشتراكك:',en:'Your subscription:'},
-  perMonthFor:{ar:' / شهر لـ ',en:' / month for '},
-  projectsWord:{ar:' مشروع.',en:' project(s).'},
-  paidInvoice:{ar:'صدرت فاتورة مدفوعة',en:'A paid invoice was issued'},
-  cardEnding:{ar:' على بطاقة تنتهي بـ ',en:' on a card ending in '},
-  enterDash:{ar:'ادخل إلى لوحتك الآن',en:'Enter your dashboard now'},
-  close:{ar:'إغلاق',en:'Close'}
-};
-function tr(k){ return (TT[k]&&TT[k][LANG])||(TT[k]&&TT[k].ar)||k; }
-
-// ====== طبقة اتصال: الخادم الحقيقي إن وُجد، وإلا نواة داخل المتصفح ======
-var _core = null;
-function localCore() {
-if (_core) return _core;
-var db = null;
-try { var s = localStorage.getItem('bassir-demo-db'); if (s) db = JSON.parse(s); } catch (e) {}
-var fresh = window.BassirSeed.buildSeed();
-if (!db || !db.meta || db.meta.version !== fresh.meta.version) db = fresh;
-_core = window.BassirCore.createCore(db, function () {
-  try { localStorage.setItem('bassir-demo-db', JSON.stringify(db)); } catch (e) {}
-});
-return _core;
-}
-async function apiCall(path, body) {
-try {
-  var res = await fetch(path, {
-    method: body ? 'POST' : 'GET',
-    headers: { 'Content-Type': 'application/json' },
-    body: body ? JSON.stringify(body) : undefined
-  });
-  if (res.ok) return await res.json();
-  // الخادم موجود لكنه رفض الطلب — مرّر الخطأ للمستخدم
-  var d = await res.json().catch(function () { return {}; });
-  var e = new Error(d.error || ('خطأ ' + res.status)); e.status = res.status; throw e;
-} catch (netErr) {
-  if (netErr && netErr.status) throw netErr;   // خطأ حقيقي من الخادم
-  // تعذّر الوصول للخادم (عرض ثابت) — شغّل النواة محلياً
-  var c = localCore();
-  if (path === '/api/platform/visit') return c.recordVisit();
-  if (path === '/api/platform/subscribe') return c.subscribeTenant(body);
-  if (path === '/api/platform/register') return c.registerTenant(body);
-  throw netErr;
-}
-}
-
-function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
-function clampCount(v) { v = parseInt(v, 10); if (!v || v < 1) v = 1; if (v > 200) v = 200; return v; }
-
-// ====== حاسبة الأسعار (قسم الأسعار) ======
-var pCount = document.getElementById('p-count');
-function syncPrice() {
-var n = clampCount(pCount.value); pCount.value = n;
-var total = fmt(n * PRICE);
-document.getElementById('p-total').textContent = total;
-document.getElementById('p-total2').textContent = total;
-}
-document.getElementById('p-plus').onclick = function () { pCount.value = clampCount(pCount.value) + 1; syncPrice(); };
-document.getElementById('p-minus').onclick = function () { pCount.value = clampCount(pCount.value) - 1; syncPrice(); };
-pCount.oninput = syncPrice;
-document.getElementById('price-cta').onclick = function () {
-document.getElementById('f-proj').value = clampCount(pCount.value); syncForm();
-};
-
-// ====== نموذج الاشتراك ======
-var fProj = document.getElementById('f-proj');
-function syncForm() {
-var n = clampCount(fProj.value); fProj.value = n;
-var total = fmt(n * PRICE);
-document.getElementById('f-total').textContent = total;
-document.getElementById('pay-amount').textContent = total;
-}
-document.getElementById('f-plus').onclick = function () { fProj.value = clampCount(fProj.value) + 1; syncForm(); };
-document.getElementById('f-minus').onclick = function () { fProj.value = clampCount(fProj.value) - 1; syncForm(); };
-fProj.oninput = syncForm;
-
-// ====== معاينة البطاقة الحيّة ======
-var cNum = document.getElementById('c-num'), cName = document.getElementById('c-name'), cExp = document.getElementById('c-exp');
-cNum.oninput = function () {
-var d = cNum.value.replace(/\D/g, '').slice(0, 16);
-cNum.value = d.replace(/(.{4})/g, '$1 ').trim();
-document.getElementById('cf-num').textContent = (cNum.value || '•••• •••• •••• ••••').padEnd(19, '•');
-};
-cName.oninput = function () { document.getElementById('cf-name').textContent = cName.value.toUpperCase() || tr('cardName'); };
-cExp.oninput = function () {
-var d = cExp.value.replace(/\D/g, '').slice(0, 4);
-if (d.length >= 3) d = d.slice(0, 2) + '/' + d.slice(2);
-cExp.value = d;
-document.getElementById('cf-exp').textContent = d || 'MM/YY';
-};
-
-function showErr(msg) { var e = document.getElementById('err'); e.textContent = '⚠️ ' + msg; e.style.display = 'block'; }
-function hideErr() { document.getElementById('err').style.display = 'none'; }
-
-function successModal(res) {
-var t = res.tenant || {}, amount = res.amount || (clampCount(fProj.value) * PRICE);
-var back = document.createElement('div');
-back.className = 'modal-back';
-back.innerHTML =
-  '<div class="modal">' +
-  '<div class="big">🎉</div>' +
-  '<h2 style="margin:0 0 6px">' + tr('activated') + '</h2>' +
-  '<p style="color:var(--muted);margin:0 0 6px">' + tr('welcome') + ' <b>' + (t.companyName || '') + '</b>.</p>' +
-  '<p style="margin:0 0 4px">' + tr('subIs') + ' <b class="num">' + fmt(amount) + CUR + '</b>' + tr('perMonthFor') + '<b class="num">' + (t.projectCount || 1) + '</b>' + tr('projectsWord') + '</p>' +
-  '<p style="color:var(--muted);font-size:13px">' + tr('paidInvoice') + (t.cardLast4 ? tr('cardEnding') + '<b class="num">' + t.cardLast4 + '</b>' : '') + '.</p>' +
-  '<a class="btn primary lg" href="/app" style="width:100%;justify-content:center;margin-top:12px">' + tr('enterDash') + '</a>' +
-  '<button class="btn ghost" id="m-close" style="margin-top:10px">' + tr('close') + '</button>' +
-  '</div>';
-document.body.appendChild(back);
-back.querySelector('#m-close').onclick = function () { back.remove(); };
-back.onclick = function (ev) { if (ev.target === back) back.remove(); };
-}
-
-document.getElementById('sub-form').onsubmit = async function (ev) {
-ev.preventDefault();
-hideErr();
-var company = document.getElementById('f-company').value.trim();
-var email = document.getElementById('f-email').value.trim();
-if (!company) { showErr(tr('needCompany')); return; }
-if (!email) { showErr(tr('needEmail')); return; }
-var cardNum = cNum.value.replace(/\D/g, '');
-if (cardNum.length < 12) { showErr(tr('badCard')); return; }
-var btn = document.getElementById('pay-btn');
-btn.disabled = true; var old = btn.innerHTML; btn.innerHTML = tr('paying');
-try {
-  var payload = {
-    companyName: company,
-    contactName: document.getElementById('f-contact').value.trim(),
-    email: email,
-    phone: document.getElementById('f-phone').value.trim(),
-    projectCount: clampCount(fProj.value),
-    planId: 'standard',
-    card: { number: cardNum, name: cName.value.trim(), exp: cExp.value, cvc: document.getElementById('c-cvc').value.trim() }
-  };
-  var res = await apiCall('/api/platform/subscribe', payload);
-  successModal(res);
-} catch (e) {
-  showErr(e.message || tr('payFail'));
-} finally {
-  btn.disabled = false; btn.innerHTML = old;
-}
-};
-
-syncPrice(); syncForm();
-
-// ====== سجّل زيارة (لقياس نمو النظام ونسبة التحويل في لوحة مالك المنصّة) ======
-try { apiCall('/api/platform/visit', {}).catch(function () {}); } catch (e) {}
-
-// ====== حاسبة العائد (كم يوفّر عليك بصير) ======
-var rVal = document.getElementById('roi-value'), rCount = document.getElementById('roi-count');
-function parseNum(s) { return Number(String(s).replace(/[^\d]/g, '')) || 0; }
-function calcRoi() {
-var v = parseNum(rVal.value); var n = clampCount(rCount.value); rCount.value = n;
-rVal.value = v.toLocaleString('en-US');
-var s1 = v * 0.03, s2 = v * 0.015, s3 = v * 0.005;
-var totalPer = s1 + s2 + s3;
-var total = totalPer * n;
-var cost = n * PRICE * 12;
-document.getElementById('roi-s1').textContent = fmt(Math.round(s1 * n)) + CUR;
-document.getElementById('roi-s2').textContent = fmt(Math.round(s2 * n)) + CUR;
-document.getElementById('roi-s3').textContent = fmt(Math.round(s3 * n)) + CUR;
-document.getElementById('roi-total').textContent = fmt(Math.round(total)) + CUR;
-document.getElementById('roi-cost').textContent = fmt(cost) + CUR;
-document.getElementById('roi-x').textContent = cost ? Math.round(total / cost) : '—';
-}
-document.getElementById('roi-plus').onclick = function () { rCount.value = clampCount(rCount.value) + 1; calcRoi(); };
-document.getElementById('roi-minus').onclick = function () { rCount.value = clampCount(rCount.value) - 1; calcRoi(); };
-rVal.oninput = calcRoi; rCount.oninput = calcRoi;
-calcRoi();
+"use strict";
+const $=i=>document.getElementById(i),fmt=n=>Math.round(n).toLocaleString('en-US'),PRICE=2000;const en=document.documentElement.lang==='en';const T=(a,e)=>en?e:a;
+const cnt=e=>Math.min(200,Math.max(1,parseInt(e.value,10)||1));
+// tower: bilinear cells on the logo's own parallelogram, plus a side face
+const F=12,cells=[],P=(q,u,v)=>{const[a,b,c,d]=q,m=(p,r,t)=>[p[0]+(r[0]-p[0])*t,p[1]+(r[1]-p[1])*t];return m(m(a,b,u),m(d,c,u),v).map(x=>x.toFixed(1)).join(' ')};
+const front=[[248,332],[358,291],[358,93],[248,153]],side=[[212,316],[248,332],[248,153],[212,138]];
+const cell=(q,c,n,f,k)=>`<path class="u ${k}" d="M${P(q,c/n,f/F)}L${P(q,(c+1)/n,f/F)}L${P(q,(c+1)/n,(f+1)/F)}L${P(q,c/n,(f+1)/F)}Z"/>`;
+for(let f=0;f<F;f++){for(let c=0;c<2;c++)cells.push(cell(side,c,2,f,'s'));for(let c=0;c<6;c++)cells.push(cell(front,c,6,f,''))}
+$('tower').innerHTML=cells.join('');const U=[...$('tower').children];
+const S=w=>{const t=Math.min(1,Math.max(0,w/48));return 3*t*t-2*t**3},lag=w=>w<16||w>42?0:w<28?(w-16)/3:(42-w)*4/14;
+const draw=()=>{const w=+$('week').value,d=lag(w),a=S(w-d),n=Math.round(a*U.length),late=Math.round(d);
+U.forEach((u,i)=>{u.classList.toggle('on',i<n);u.classList.toggle('now',w>0&&i>=n&&i<n+4)});$('tower').classList.toggle('full',a===1);
+$('wk').textContent=T(`الأسبوع ${w} من 48`,`Week ${w} of 48`);$('act').textContent=Math.round(a*100)+'%';$('plan').textContent=Math.round(S(w)*100)+'%';
+$('hl').textContent=late?T('متأخر '+(late===1?'أسبوعاً':late===2?'أسبوعين':late+' أسابيع'),`${late} week${late>1?'s':''} late`):w==48?T('مكتمل','Complete'):T('ضمن الخطة','On schedule');$('hl').className=late?'late':''};
+$('week').oninput=draw;
+document.querySelectorAll('#steps svg').forEach(s=>{const k=+s.dataset.k,q=[[0,240],[110,199],[110,0],[0,60]];s.innerHTML=[0,1,2,3].map(f=>`<path class="${f<=k?'b':'a'}" d="M${P(q,0,f/4)}L${P(q,1,f/4)}L${P(q,1,(f+.94)/4)}L${P(q,0,(f+.94)/4)}Z"/>`).join('')});
+const roi=()=>{const v=Number($('roi-value').value.replace(/\D/g,''))||0,n=cnt($('roi-count')),t=v*.05*n,c=n*PRICE*12,cur=T(' ر.س',' SAR'),top=Math.max(v*.03*n,c);
+$('bars').innerHTML=[[T('منع تجاوز الميزانية (3%)','Preventing overruns (3%)'),v*.03*n],[T('تقليل الهدر وإعادة العمل (1.5%)','Less waste and rework (1.5%)'),v*.015*n],[T('تسريع الاعتماد والتحصيل (0.5%)','Faster approval and collection (0.5%)'),v*.005*n],[T('تكلفة اشتراك بصير سنوياً','Bassir annual subscription'),c,1]].map(b=>`<div class="bar${b[2]?' c':''}"><p><span>${b[0]}</span><b class="n">${fmt(b[1])}${cur}</b></p><i style="width:${b[1]/top*100}%"></i></div>`).join('');
+$('roi-total').textContent=fmt(t)+cur;$('roi-x').textContent=T(`نحو ${fmt(t/c)} ريال مقابل كل ريال اشتراك`,`About ${fmt(t/c)} riyals for every riyal of subscription`)};
+$('roi-value').oninput=e=>{const x=e.target.value.replace(/\D/g,'').slice(0,12);e.target.value=x?(+x).toLocaleString('en-US'):'';roi()};
+const total=()=>{$('f-total').textContent=fmt(cnt($('f-proj'))*PRICE)};
+$('roi-count').oninput=roi;$('f-proj').oninput=total;
+for(const i of['roi-count','f-proj'])$(i).onchange=e=>{e.target.value=cnt(e.target)};
+document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('input');i.value=Math.min(200,Math.max(1,cnt(i)+ +b.dataset.d));i.dispatchEvent(new Event('input',{bubbles:true}))});
+// ====== اتصال الخادم ======
+const api=async(path,body)=>{let r;try{r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){throw new Error(T('تعذّر الاتصال بالخادم. حاول مرة أخرى.','Could not reach the server. Please try again.'))}
+const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||T('تعذّر إتمام العملية.','Could not complete the operation.'));return d};
+// ====== الاشتراك: بيانات المنشأة ثم الدفع ======
+const digits=e=>e.value.replace(/\D/g,''),fail=(m,e)=>{$('err').textContent=m;if(e)e.focus();return false};
+$('c-num').oninput=e=>{e.target.value=digits(e.target).slice(0,16).replace(/(.{4})(?=.)/g,'$1 ')};
+$('c-exp').oninput=e=>{const d=digits(e.target).slice(0,4);e.target.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d};
+const valid=()=>{$('err').textContent='';const m=$('f-email');
+if(!$('f-company').value.trim())return fail(T('أدخل اسم المنشأة.','Enter the company name.'),$('f-company'));
+if(!m.value.trim()||!m.checkValidity())return fail(T('أدخل بريداً إلكترونياً صحيحاً.','Enter a valid email.'),m);return true};
+$('sub-form').onsubmit=async e=>{e.preventDefault();if(!valid())return;
+if($('pay').hidden){$('pay').hidden=false;$('next-btn').hidden=true;$('c-num').focus();return}
+const num=digits($('c-num'));if(num.length<12)return fail(T('أدخل رقم بطاقة صحيحاً.','Enter a valid card number.'),$('c-num'));
+const b=$('pay-btn'),l=b.firstElementChild,old=l.textContent;b.disabled=true;l.textContent=T('جارٍ الدفع والتفعيل…','Processing payment…');
+try{const n=cnt($('f-proj')),res=await api('/api/platform/subscribe',{companyName:$('f-company').value.trim(),contactName:$('f-contact').value.trim(),email:$('f-email').value.trim(),phone:$('f-phone').value.trim(),projectCount:n,planId:'standard',card:{number:num,name:$('c-name').value.trim(),exp:$('c-exp').value,cvc:$('c-cvc').value.trim()}});
+const a=fmt(res.amount||n*PRICE);$('done-t').textContent=T(`أهلاً بك في بصير، ${res.tenant.companyName}. اشتراكك ${a} ر.س شهرياً، وصدرت فاتورتك.`,`Welcome to Bassir, ${res.tenant.companyName}. Your subscription is ${a} SAR per month and your invoice has been issued.`);
+e.target.reset();$('pay').hidden=true;$('next-btn').hidden=false;total();$('done').showModal()}
+catch(x){fail(x.message)}finally{b.disabled=false;l.textContent=old}};
+$('done-x').onclick=()=>$('done').close();
+draw();roi();total();
+// سجّل زيارة (قمع التحويل في لوحة مالك المنصّة)
+api('/api/platform/visit',{}).catch(()=>{});
 })();
