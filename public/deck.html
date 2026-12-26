@@ -67,6 +67,13 @@
     .tier h3{font-size:clamp(18px,2.2vw,28px)} .tier .seg{color:var(--muted);font-size:clamp(12px,1.3vw,16px);margin:.6vh 0 1.4vh}
     .tier .amt{font-size:clamp(20px,2.6vw,34px);font-weight:900} .tier .amt small{font-size:.44em;color:var(--muted);font-weight:600}
     .tier ul{margin-top:1.6vh} .tier li{font-size:clamp(12px,1.4vw,18px);margin:1vh 0}
+    /* comparison matrix */
+    .cmp{width:100%;border-collapse:collapse;margin-top:3vh;font-size:clamp(11px,1.35vw,19px)}
+    .cmp th,.cmp td{border:1px solid var(--border);padding:1.25vh .7vw;text-align:center;line-height:1.35}
+    .cmp th{background:var(--bg2);color:var(--muted);font-weight:800;font-size:clamp(11px,1.3vw,18px)}
+    .cmp td:first-child,.cmp th:first-child{text-align:start;color:var(--text);font-weight:700;background:var(--bg2)}
+    .cmp th.me{color:var(--brand)} .cmp .me{background:rgba(224,164,88,.14);color:var(--brand);font-weight:900}
+    .cmp .yes{color:var(--ok);font-weight:900} .cmp .no{color:var(--danger);font-weight:800} .cmp .mid{color:var(--muted)}
     /* cover + close */
     .center{align-items:center;text-align:center}
     .eye{font-size:clamp(70px,11vw,150px);line-height:1}
@@ -195,6 +202,70 @@
       </div>
     </section>
 
+    <!-- 7b financial health -->
+    <section class="slide">
+      <div class="cols">
+        <div class="txt"><div class="kick">الصحة المالية والزمنية</div>
+          <h2>🩺 مؤشّر واحد يقول لك: مشروعك بخير أم في خطر</h2>
+          <ul>
+            <li class="bad"><span class="mk">✕</span> مؤشّر صحة المشروع <b style="color:var(--danger)">54% — حرِج</b> ويتطلّب تدخّلًا عاجلًا</li>
+            <li class="bad"><span class="mk">✕</span> الإنجاز الفعلي <b>52%</b> مقابل مخطّط <b>99%</b> — انحراف <b style="color:var(--danger)">−47%</b></li>
+            <li><span class="mk">✓</span> يجمع الجدول والتكلفة والجودة والسلامة وأداء المقاولين في رقم واحد</li>
+          </ul>
+          <p class="lead">لا تحتاج أن تكون مهندسًا — لون ورقم واحد يخبرك متى تتدخّل.</p>
+        </div>
+        <div class="frame"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i></div><img src="/vendor/deck/card-health.png" alt="مؤشر صحة المشروع"></div>
+      </div>
+    </section>
+
+    <!-- 7c cash flow -->
+    <section class="slide">
+      <div class="cols">
+        <div class="txt"><div class="kick">التدفّق المالي</div>
+          <h2>💵 إلى أين يذهب صرفك — مقابل الإنجاز الفعلي</h2>
+          <ul>
+            <li><span class="mk">✓</span> الالتزام المخطّط مقابل المنصرف الفعلي للمقاولين، شهرًا بشهر</li>
+            <li><span class="mk">✓</span> <b>صافي التدفّق</b> ظاهر لحظيًّا — ترى أي تسارع في الصرف قبل الإنجاز</li>
+            <li><span class="mk">✓</span> كل صرف مرتبط بنسبة الإنجاز في فترته</li>
+          </ul>
+          <p class="lead">تعرف أنك تدفع أسرع من التنفيذ — قبل أن يصبح خسارة.</p>
+        </div>
+        <div class="frame"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i></div><img src="/vendor/deck/card-cashflow.png" alt="التدفق النقدي مقابل الإنجاز"></div>
+      </div>
+    </section>
+
+    <!-- 7d reported vs AI -->
+    <section class="slide">
+      <div class="cols">
+        <div class="txt"><div class="kick">الرصد البصري</div>
+          <h2>👁 ما يُرفع في التقارير مقابل ما يُرى فعلًا</h2>
+          <ul>
+            <li><span class="mk">✓</span> الإنجاز المُبلَّغ <b>52%</b> مقابل رصد بصري بالذكاء الاصطناعي <b>52.1%</b></li>
+            <li class="bad"><span class="mk">✕</span> يكشف أي فجوة: مثال — لياسة مرفوعة <b>55%</b> والمرصود <b>49%</b> (انحراف يستوجب تحقّقًا)</li>
+            <li><span class="mk">✓</span> يقارن كل بند بمصدره: كاميرا أو صورة موقع</li>
+          </ul>
+          <p class="lead">لا تعتمد على تقرير ورقي — تحقّق بصريًّا قبل أن تعتمد المستخلص.</p>
+        </div>
+        <div class="frame"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i></div><img src="/vendor/deck/card-ai-donuts.png" alt="المُبلّغ مقابل الرصد البصري"></div>
+      </div>
+    </section>
+
+    <!-- 7e early damage alert -->
+    <section class="slide">
+      <div class="cols">
+        <div class="txt"><div class="kick">رصد الضرر مبكرًا</div>
+          <h2>🚨 ينبّهك قبل أن تدفع أكثر من المستحق</h2>
+          <ul>
+            <li class="bad"><span class="mk">✕</span> «مقاول الحريق استلم <b style="color:var(--danger)">46%</b> من قيمة العقد مقابل إنجاز فعلي <b style="color:var(--danger)">31%</b>»</li>
+            <li><span class="mk">✓</span> تنبيه <b>تلقائي</b> يربط الدفعات بالمستخلصات الموثّقة بصريًّا</li>
+            <li><span class="mk">✓</span> توقف النزيف قبل الدفعة القادمة — لا بعد فوات الأوان</li>
+          </ul>
+          <p class="lead">هذا هو الفرق: ترى الضرر <b style="color:var(--text)">من أوّل ما يصير</b>، لا في نهاية المشروع.</p>
+        </div>
+        <div class="frame"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i></div><img src="/vendor/deck/card-overpay.png" alt="تنبيه التجاوز المالي" style="object-fit:contain;max-height:40vh;background:#0b0e14;padding:3vh 0"></div>
+      </div>
+    </section>
+
     <!-- 8 governance -->
     <section class="slide center">
       <div class="kick">الحوكمة والنزاهة</div>
@@ -222,10 +293,36 @@
       <p class="lead" style="margin:1vh auto 0">مثال: مشروع بقيمة <b style="color:var(--text)">١٠٠ مليون ر.س</b></p>
       <div class="roi">
         <div class="box save"><div class="v num">~٥ مليون</div><div class="l">توفير تقديري سنوي</div></div>
-        <div class="box cost"><div class="v num">١٢٠ ألف</div><div class="l">تكلفة اشتراك بصير سنويًا</div></div>
+        <div class="box cost"><div class="v num">١٠,٠٠٠ <small style="font-size:.42em;color:var(--muted)">ر.س</small></div><div class="l">اشتراك بصير — شهريًا لكل مشروع</div></div>
         <div class="box x"><div class="v num">~٤٢×</div><div class="l">عائد على كل ريال</div></div>
       </div>
-      <p class="lead" style="margin:3vh auto 0;font-size:clamp(14px,1.6vw,20px)">السعر دائمًا ٠.١٪–٠.٢٥٪ من قيمة المشروع — جزء بسيط أمام ملايين التوفير.</p>
+      <p class="lead" style="margin:3vh auto 0;font-size:clamp(14px,1.6vw,20px)">اشتراك شهري بسيط — جزء ضئيل أمام ملايين التوفير.</p>
+    </section>
+
+    <!-- 10b comparison vs global systems -->
+    <section class="slide">
+      <div class="kick">المقارنة</div>
+      <h2>بصير مقابل الأنظمة العالمية — <span class="g">من منظور المالك</span></h2>
+      <table class="cmp">
+        <thead><tr>
+          <th>البُعد الذي يهمّ المالك</th>
+          <th class="me">👁 بصير</th>
+          <th>Procore</th>
+          <th>Autodesk / Aconex</th>
+          <th>أدوات محلية<br><small>إكسل + واتساب</small></th>
+        </tr></thead>
+        <tbody>
+          <tr><td>موجّه للمالك — رؤية بلا زيارة</td><td class="me">✓ جوهر النظام</td><td class="mid">جزئي (للمقاول)</td><td class="mid">جزئي (مستندات)</td><td class="no">✕</td></tr>
+          <tr><td>خريطة إنجاز تضيء على مخططاتك</td><td class="me">✓</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td></tr>
+          <tr><td>قراءة DWG/DXF و BIM/IFC داخل النظام</td><td class="me">✓</td><td class="mid">جزئي</td><td class="yes">✓ (BIM)</td><td class="no">✕</td></tr>
+          <tr><td>رصد بصري بالذكاء الاصطناعي + كاميرات</td><td class="me">✓</td><td class="mid">محدود</td><td class="no">✕</td><td class="no">✕</td></tr>
+          <tr><td>تنبيه مبكر للصرف الزائد</td><td class="me">✓ تلقائي</td><td class="mid">جزئي</td><td class="no">✕</td><td class="no">✕</td></tr>
+          <tr><td>حوكمة فرق وتخصصات — قناة إرسال واحدة</td><td class="me">✓</td><td class="mid">جزئي</td><td class="mid">جزئي</td><td class="no">✕</td></tr>
+          <tr><td>عربي أصيل + RTL + سياق سعودي</td><td class="me">✓ بالكامل</td><td class="mid">ضعيف</td><td class="mid">ضعيف</td><td class="mid">يدوي</td></tr>
+          <tr><td>التكلفة والسرعة</td><td class="me">معقول · أيام</td><td class="mid">مرتفع · أشهر</td><td class="mid">مؤسسي · أشهر</td><td class="mid">«مجاني» فوضوي</td></tr>
+        </tbody>
+      </table>
+      <p class="lead" style="font-size:clamp(13px,1.5vw,20px);margin-top:2.6vh">الأنظمة العالمية قوية — لكنها بُنيت للمقاول العام أو المؤسسة، بالإنجليزية وبتعقيد وسعر مؤسسي. <b style="color:var(--text)">بصير بُني لعين المالك</b>: عربيًّا، بصريًّا، وبسرعة — ويتفوّق في كل بُعد يهمّك.</p>
     </section>
 
     <!-- 11 why bassir -->
