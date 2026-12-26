@@ -268,11 +268,11 @@
       { id: 'U1', username: 'admin',      password: 'admin123',   name: 'مدير النظام',                    role: 'admin', email: 'admin@bassir.app', phone: '0500000001', notifyEmail: true, notifyWhatsapp: false },
       { id: 'U2', username: 'owner',      password: 'owner123',   name: 'م. عبدالله الراشد',              role: 'owner', projectIds: ['P1', 'P2'], email: 'owner@bassir.app', phone: '0500000002', notifyEmail: true, notifyWhatsapp: true },
       { id: 'U3', username: 'rep',        password: 'rep123',     name: 'م. سالم الحربي (ممثل المالك)',   role: 'owner_rep', email: 'rep@bassir.app', phone: '0500000003', notifyEmail: true, notifyWhatsapp: false },
-      { id: 'U4', username: 'consultant', password: 'consult123', name: 'م. خالد العمران (الاستشاري)',    role: 'consultant', orgRole: 'pm', discipline: 'structural', email: 'consultant@bassir.app', phone: '0500000004', notifyEmail: true, notifyWhatsapp: true },
+      { id: 'U4', username: 'consultant', password: 'consult123', name: 'م. خالد العمران (الاستشاري)',    role: 'consultant', projectIds: ['P1', 'P2'], orgRole: 'pm', discipline: 'structural', email: 'consultant@bassir.app', phone: '0500000004', notifyEmail: true, notifyWhatsapp: true },
       { id: 'U5', username: 'cont-str',   password: 'cont123',    name: 'شركة الإعمار الحديثة',           role: 'contractor', contractorId: 'C1', orgRole: 'pm', discipline: 'structural', email: 'str@bassir.app', phone: '0500000005', notifyEmail: true, notifyWhatsapp: true },
       { id: 'U6', username: 'cont-arch',  password: 'cont123',    name: 'مؤسسة البناء المعماري',          role: 'contractor', contractorId: 'C2', orgRole: 'pm', discipline: 'architectural', email: 'arch@bassir.app', phone: '0500000006', notifyEmail: true, notifyWhatsapp: true },
       { id: 'U7', username: 'cont-elec',  password: 'cont123',    name: 'شركة الطاقة المتحدة',            role: 'contractor', contractorId: 'C3', orgRole: 'pm', discipline: 'electrical', email: 'elec@bassir.app', phone: '0500000007', notifyEmail: true, notifyWhatsapp: false },
-      { id: 'U8', username: 'pm',         password: 'pm123',      name: 'م. سلطان الحربي (مدير المشروع)', role: 'project_manager', orgRole: 'pm', projectIds: ['P1'], email: 'pm@bassir.app', phone: '0500000008', notifyEmail: true, notifyWhatsapp: true },
+      { id: 'U8', username: 'pm',         password: 'pm123',      name: 'م. سلطان الحربي (مدير المشروع)', role: 'project_manager', projectIds: ['P1'], orgRole: 'pm', email: 'pm@bassir.app', phone: '0500000008', notifyEmail: true, notifyWhatsapp: true },
 
       // ====== فرق العمل الداخلية (مهندسو التخصص + مراقب الوثائق + حاسب الكميات) ======
       // مبدأ الحوكمة: أعضاء الفريق الداخليون يراجعون/يجهّزون داخل تخصصهم، ولا يرسلون خارجياً أبداً —
