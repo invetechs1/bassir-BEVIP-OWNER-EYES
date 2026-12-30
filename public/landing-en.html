@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bassir — Owner Eyes | Subscribe & pay</title>
   <meta name="description" content="Subscribe to Bassir — a Saudi construction project monitoring platform. 2,000 SAR per project per month, instant activation.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁</text></svg>">
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/logo/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/logo/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/logo/apple-touch-icon.png">
   <style>
     :root{
       --bg:#0b0e14; --bg2:#0f131c; --panel:#121724; --border:#1f2635;
@@ -26,7 +29,8 @@
     nav{position:sticky;top:0;z-index:40;background:rgba(11,14,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
     nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
     .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
-    .logo .eye{font-size:26px}
+    .logo .eye img{height:26px;width:auto;display:block}
+    .logo.footer-logo img{height:22px;width:auto;display:inline;vertical-align:middle}
     .logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:600}
     .nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--bg2);color:var(--text);
@@ -121,7 +125,7 @@
 <body>
   <nav>
     <div class="wrap">
-      <a class="logo" href="#top"><span class="eye">👁</span><span>Bassir<small>OWNER EYES</small></span></a>
+      <a class="logo" href="#top"><span class="eye"><img src="/img/logo/logo-mark.png" alt=""></span><span>Bassir<small>OWNER EYES</small></span></a>
       <div class="nav-links">
         <a class="btn ghost" href="#why">Value</a>
         <a class="btn ghost" href="#roi">ROI</a>
@@ -372,7 +376,7 @@
 
   <footer>
     <div class="wrap">
-      <div class="logo" style="justify-content:center">👁 <span>Bassir — Owner Eyes</span></div>
+      <div class="logo footer-logo" style="justify-content:center"><img src="/img/logo/logo-mark.png" alt=""> <span>Bassir — Owner Eyes</span></div>
       <div class="trust">
         <span>🔒 Your data is isolated per project</span>
         <span>🇸🇦 Built for the Saudi market</span>

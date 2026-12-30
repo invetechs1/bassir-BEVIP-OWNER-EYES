@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>بصير — عيون المالك | عرض المبيعات</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁</text></svg>">
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/logo/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/logo/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/logo/apple-touch-icon.png">
   <style>
     :root{
       --bg:#0b0e14; --bg2:#0f131c; --panel:#121724; --border:#1f2635;
@@ -76,12 +79,13 @@
     .cmp .yes{color:var(--ok);font-weight:900} .cmp .no{color:var(--danger);font-weight:800} .cmp .mid{color:var(--muted)}
     /* cover + close */
     .center{align-items:center;text-align:center}
-    .eye{font-size:clamp(70px,11vw,150px);line-height:1}
+    .eye{line-height:1}
+    .eye img{height:clamp(70px,11vw,150px);width:auto;filter:drop-shadow(0 0 20px rgba(0,145,130,.35))}
     .sub{color:var(--muted);letter-spacing:6px;font-size:clamp(13px,1.6vw,20px);margin-top:1vh}
     .cta-pill{display:inline-block;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#1a1206;font-weight:900;border-radius:999px;padding:1.6vh 3vw;font-size:clamp(16px,2vw,26px);margin-top:4vh}
     /* chrome */
     .wm{position:fixed;bottom:2.4vh;right:3vw;display:flex;align-items:center;gap:10px;opacity:.8;z-index:5}
-    .wm .e{font-size:clamp(20px,2vw,28px)} .wm b{font-size:clamp(14px,1.4vw,19px)} .wm small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+    .wm .e img{height:clamp(20px,2vw,28px);width:auto;display:block} .wm b{font-size:clamp(14px,1.4vw,19px)} .wm small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
     .brandbar{position:fixed;bottom:0;inset-inline:0;height:6px;background:linear-gradient(90deg,var(--brand),var(--brand2));z-index:6}
     .dots{position:fixed;bottom:2.4vh;left:3vw;display:flex;gap:8px;z-index:7}
     .dots i{width:9px;height:9px;border-radius:50%;background:#2a3346;cursor:pointer;transition:.2s}
@@ -109,7 +113,7 @@
 
     <!-- 1 cover -->
     <section class="slide center">
-      <div class="eye">👁</div>
+      <div class="eye"><img src="/img/logo/logo-mark.png" alt="بصير"></div>
       <h1>بصير <span class="g">— عيون المالك</span></h1>
       <div class="sub">BASSIR · OWNER EYES</div>
       <p class="lead" style="margin-top:3vh">راقب مشاريعك الإنشائية <b style="color:var(--brand)">بعينيك أنت</b> — دون أن تغادر مكتبك.</p>
@@ -364,7 +368,7 @@
 
     <!-- 14 close -->
     <section class="slide center">
-      <div class="eye">👁</div>
+      <div class="eye"><img src="/img/logo/logo-mark.png" alt="بصير"></div>
       <h2 style="margin-top:1vh">ابدأ برؤية مشروعك <span class="g">كما لم ترَه من قبل</span></h2>
       <p class="lead" style="margin:1vh auto 0">رؤية بصرية · مؤشّرات حيّة · قرارات موثّقة · توفير بالملايين.</p>
       <div class="cta-pill">اطلب عرضًا تجريبيًا على مشروعك</div>
@@ -376,7 +380,7 @@
   <div class="pageno" id="pageno" dir="ltr">1 / 14</div>
   <div class="hint">استخدم ← → للتنقّل · F11 لملء الشاشة</div>
   <div class="dots" id="dots"></div>
-  <div class="wm"><span class="e">👁</span><div><b>بصير</b><small>OWNER EYES</small></div></div>
+  <div class="wm"><span class="e"><img src="/img/logo/logo-mark.png" alt="بصير"></span><div><b>بصير</b><small>OWNER EYES</small></div></div>
   <div class="brandbar"></div>
 
   <script src="/js/deck.js"></script>

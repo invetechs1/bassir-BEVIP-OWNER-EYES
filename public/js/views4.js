@@ -251,6 +251,7 @@
 
   const VS = window.ViewsShared;
   const esc = VS.esc, pill = VS.pill, toast = VS.toast, modal = VS.modal;
+  const LOGO_SRC = (typeof window !== 'undefined' && window.BASSIR_LOGO_DATA_URI) || '/img/logo/logo-mark.png';
 
   function contractorName(ctx, id) {
     const c = (ctx.Sall || ctx.S).contractors.find(function (x) { return x.id === id; });
@@ -275,10 +276,10 @@
       'table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}' +
       'th,td{border:1px solid #bbb;padding:7px 9px;text-align:right}th{background:#eef6f2}' +
       '.muted{color:#666;font-size:12px}.ok{color:#0b8457;font-weight:700}.bad{color:#c0392b;font-weight:700}' +
-      '.head{display:flex;justify-content:space-between;align-items:center}.logo{font-size:26px}' +
+      '.head{display:flex;justify-content:space-between;align-items:center}.logo{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px}.logo img{height:24px;width:auto}' +
       '.badge{display:inline-block;border:1px solid #999;border-radius:20px;padding:2px 10px;font-size:11px}' +
       '@media print{.noprint{display:none}}</style></head><body>' +
-      '<div class="head"><div><span class="logo">👁 ' + I18n.t('بصير — عيون المالك') + '</span></div>' +
+      '<div class="head"><div><span class="logo"><img src="' + esc(LOGO_SRC) + '" alt=""> ' + I18n.t('بصير — عيون المالك') + '</span></div>' +
       '<div class="muted">' + I18n.t('تاريخ الإصدار: ') + todayStr() + '</div></div>' +
       bodyHtml +
       '<p class="muted" style="margin-top:26px;border-top:1px solid #ccc;padding-top:10px">' + I18n.t('وثيقة مُصدَّرة آلياً من منصة بصير — Bassir Owner Eyes Platform') + '</p>' +

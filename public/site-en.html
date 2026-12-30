@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bassir — Owner Eyes | Visual construction project monitoring platform</title>
   <meta name="description" content="Bassir is a Saudi platform for visual construction project monitoring: a progress map on your drawings, 3D BIM/IFC models, a health index and documented approvals — for real-estate developers and government entities.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁</text></svg>">
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/logo/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/logo/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/logo/apple-touch-icon.png">
   <style>
     :root{
       --bg:#0b0e14; --bg2:#0f131c; --panel:#121724; --border:#1f2635;
@@ -23,7 +26,8 @@
     nav{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
     nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
     .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
-    .logo .eye{font-size:26px}
+    .logo .eye img{height:26px;width:auto;display:block}
+    .logo.footer-logo img{height:22px;width:auto;display:inline;vertical-align:middle}
     .logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:600}
     .nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
     .nav-links .lnk{padding:8px 12px;color:var(--muted);font-size:14px;font-weight:600;border-radius:8px}
@@ -125,7 +129,7 @@
 <body>
   <nav>
     <div class="wrap">
-      <a class="logo" href="#top"><span class="eye">👁</span><span>Bassir<small>OWNER EYES</small></span></a>
+      <a class="logo" href="#top"><span class="eye"><img src="/img/logo/logo-mark.png" alt=""></span><span>Bassir<small>OWNER EYES</small></span></a>
       <div class="nav-links">
         <a class="lnk" href="#product">Platform</a>
         <a class="lnk" href="#solutions">Solutions</a>
@@ -294,7 +298,7 @@
 
   <footer>
     <div class="wrap">
-      <div><div class="logo">👁 <span>Bassir — Owner Eyes</span></div><div style="margin-top:8px">© <span class="num">2026</span> Bassir Business — All rights reserved.</div></div>
+      <div><div class="logo footer-logo"><img src="/img/logo/logo-mark.png" alt=""> <span>Bassir — Owner Eyes</span></div><div style="margin-top:8px">© <span class="num">2026</span> Bassir Business — All rights reserved.</div></div>
       <div class="foot-links">
         <a href="#product">Platform</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
         <a href="/app">Client login</a>

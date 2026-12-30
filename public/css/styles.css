@@ -66,7 +66,8 @@ html, body {
   box-shadow: var(--shadow);
 }
 
-.login-logo { text-align: center; margin-bottom: 8px; font-size: 44px; }
+.login-logo { text-align: center; margin-bottom: 8px; }
+.login-logo img { height: 52px; width: auto; filter: drop-shadow(0 0 16px rgba(0, 145, 130, .35)); }
 .login-title { text-align: center; font-size: 26px; font-weight: 800; letter-spacing: .5px; }
 .login-title small { display: block; color: var(--accent); font-size: 13px; font-weight: 600; margin-top: 6px; letter-spacing: 2px; }
 .login-sub { text-align: center; color: var(--muted); font-size: 13px; margin: 10px 0 26px; line-height: 1.8; }
@@ -93,7 +94,8 @@ html, body {
 }
 
 .brand { display: flex; align-items: center; gap: 12px; padding: 6px 10px 20px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-.brand .eye { font-size: 30px; filter: drop-shadow(0 0 12px rgba(224, 164, 88, .6)); }
+.brand .eye { display: inline-flex; }
+.brand .eye img { height: 32px; width: auto; filter: drop-shadow(0 0 10px rgba(0, 145, 130, .45)); }
 .brand b { font-size: 19px; display: block; }
 .brand small { color: var(--accent); font-size: 10.5px; letter-spacing: 1.5px; }
 

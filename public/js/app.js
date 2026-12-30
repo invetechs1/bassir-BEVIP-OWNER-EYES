@@ -5,6 +5,8 @@
   const VS = window.ViewsShared, VR = window.ViewsRoles, VM = window.ViewsModules, VH = window.ViewsHandover, VX = window.ViewsExtra, VP = window.ViewsPlatform || {};
   const esc = VS.esc;
   const t = I18n.t;
+  // شعار بصير: ملف حقيقي على الخادم، أو نسخة base64 ذاتية الاكتفاء يحقنها tools/build-demo.js في نسخة الديمو المستقلة
+  const LOGO_SRC = (typeof window !== 'undefined' && window.BASSIR_LOGO_DATA_URI) || '/img/logo/logo-mark.png';
 
   I18n.registerDict({
     'عين المالك': "Owner's Eye",
@@ -296,7 +298,7 @@
   function renderLogin(msg) {
     app.innerHTML =
       '<div class="login-wrap">' + langSwitchHtml('login-lang-switch') + '<div class="login-card">' +
-      '<div class="login-logo" id="lg-logo" title="بصير">👁</div>' +
+      '<div class="login-logo" id="lg-logo" title="بصير"><img src="' + LOGO_SRC + '" alt="بصير" draggable="false"></div>' +
       '<div class="login-title">بصير <small>BASSIR · OWNER EYES</small></div>' +
       '<div class="login-sub">' + t('عينك على مشروعك — منصة الرؤية البصرية التي تربط المالك بالاستشاري والمقاول<br>وترى بها تقدم مشروعك كما لو كنت في الموقع') + '</div>' +
       (msg ? '<div class="pill p-danger" style="display:block;text-align:center;margin-bottom:12px;padding:10px">' + esc(msg) + '</div>' : '') +
@@ -413,7 +415,7 @@
     };
 
     function sidebarHtml() {
-      let html = '<div class="brand"><span class="eye">👁</span><div><b>بصير</b><small>OWNER EYES</small></div></div>';
+      let html = '<div class="brand"><span class="eye"><img src="' + LOGO_SRC + '" alt="بصير" draggable="false"></span><div><b>بصير</b><small>OWNER EYES</small></div></div>';
       html += langSwitchHtml();
       // رابط «كل المشاريع» فوق القائمة كمستوى أعلى، لا كعنصر قائمة (§9-1/14)
       if (projectsPage && rawS.projects.length > 1) {
